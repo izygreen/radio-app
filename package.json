@@ -1,0 +1,1 @@
+{"name":"radio-app","version":"1.0.0","scripts":{"deploy":"gh-pages -d ."}}
