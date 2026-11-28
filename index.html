@@ -319,8 +319,19 @@ const store = {
 };
 let favs = store.get('favs', []);
 const isFav = s => favs.some(f=>f.id===s.id);
-const bad = new Set(store.get('bad', []));   // stations that failed on this device
-function markBad(s){ if (!s?.id) return; bad.add(s.id); store.set('bad', [...bad].slice(-500)); }
+/* Stations that failed on this device are hidden for a day, then tried again.
+   Favorites are never hidden, and nothing is hidden while offline (tunnels, no reception). */
+const BAD_MS = 24*3600*1000;
+const badMap = (()=>{ const v = store.get('bad2', {}); const now = Date.now();
+  return Object.fromEntries(Object.entries(v).filter(([,t])=>now - t < BAD_MS)); })();
+const bad = { has: id => !!badMap[id] && !favs.some(f=>f.id===id) };
+function markBad(s){
+  if (!s?.id || isFav(s) || !navigator.onLine) return;
+  badMap[s.id] = Date.now(); store.set('bad2', badMap);
+}
+/* ask the browser to keep this app's data (favorites) even when the phone runs low on space */
+function keepData(){ try{ navigator.storage?.persist?.(); }catch(e){} }
+if (favs.length) keepData();
 
 /* ---------- UI helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -364,8 +375,8 @@ $('list').addEventListener('click', e=>{
 });
 function toggleFav(s){
   if (isFav(s)) favs = favs.filter(f=>f.id!==s.id); else favs.push(s);
-  store.set('favs', favs); renderCarFavs();
-  toast(isFav(s) ? 'נשמר אצלך ❤️' : 'הוסר מהמועדפים');
+  store.set('favs', favs); renderCarFavs(); keepData();
+  toast(isFav(s) ? `נשמר אצלך ❤️ (${favs.length} תחנות)` : 'הוסר מהמועדפים');
 }
 
 let loadSeq = 0;
@@ -419,7 +430,7 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
-    note.textContent = favs.length ? 'המועדפים שלך מופיעים גם במצב רכב.' : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
+    note.textContent = favs.length ? `שמרת ${favs.length} תחנות – בלי הגבלה. הן נשמרות בטלפון ומופיעות גם במצב רכב.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
     render(favs);
   }
 }
