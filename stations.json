@@ -10823,6 +10823,316 @@
 "bitrate": 0,
 "clicks": 85
 }
+],
+"UAE": [
+{
+"id": "2e0dc72a-7adf-49f5-aa7d-d6212175e6c5",
+"name": "Exclusively Shakira",
+"url": "https://streaming.exclusive.radio/er-app/shakira/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=300,quality=60/https://manager.uber.radio/static/uploads/station/7cd12f20-f694-4d65-8171-6ddd7c9f0b38.jpg",
+"country": "AE",
+"tags": "🇪🇸 ספרדית · שאקירה, לטיני ודאנס-פופ",
+"bitrate": 128,
+"clicks": 6
+},
+{
+"id": "cf31588a-9edd-41f3-aad8-d6e297ac1468",
+"name": "Exclusively Enrique Iglesias",
+"url": "https://streaming.exclusive.radio/er/enriqueiglesias/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🇪🇸 ספרדית · אנריקה איגלסיאס, לטיני דאנס",
+"bitrate": 128,
+"clicks": 1
+},
+{
+"id": "60230359-2565-4eb6-ab8e-c7bf3da18d4a",
+"name": "Exclusively Bad Bunny",
+"url": "https://streaming.exclusive.radio/er-app/badbunny/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/709df609-f0bb-4040-98ea-218713355f58.jpg",
+"country": "AE",
+"tags": "🇪🇸 ספרדית · באד באני, רגאטון",
+"bitrate": 128,
+"clicks": 3
+},
+{
+"id": "7b12f985-c6d6-42a1-ba75-221531eae0f2",
+"name": "Exclusively Santana",
+"url": "https://streaming.exclusive.radio/er/santana/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🇪🇸 לטיני · סנטנה, רוק לטיני",
+"bitrate": 128,
+"clicks": 9
+},
+{
+"id": "3a8242b5-a042-466f-b1ad-45ebe013602a",
+"name": "DJ Radio Dubai",
+"url": "https://listen.radioking.com/radio/623812/stream/685903",
+"hls": false,
+"icon": "",
+"country": "AE",
+"tags": "💃 דאנס · דובאי, מוזיקה בלי הפסקה",
+"bitrate": 192,
+"clicks": 8
+},
+{
+"id": "b8364655-93e3-4442-b5ff-1fbe4fdbb3a6",
+"name": "Dance Machine",
+"url": "https://edm.streeemer.com/listen/edm/radio.aac",
+"hls": false,
+"icon": "",
+"country": "AE",
+"tags": "💃 דאנס · להיטי דאנס",
+"bitrate": 64,
+"clicks": 3
+},
+{
+"id": "0a675d12-9cb9-49fd-8bee-4c8767750350",
+"name": "Exclusively Avicii",
+"url": "https://streaming.exclusive.radio/er-app/avicii/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/9611ee32-05fc-45ae-b808-b9ece6924bdc.jpg",
+"country": "AE",
+"tags": "💃 דאנס · אביצ׳י, EDM",
+"bitrate": 128,
+"clicks": 2
+},
+{
+"id": "9ff6e5f6-9257-4b82-8997-58f54bebe814",
+"name": "Exclusively Calvin Harris",
+"url": "https://streaming.exclusive.radio/er-app/calvinharris/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/627a0028-940e-4769-86f4-59007fe99780.jpg",
+"country": "AE",
+"tags": "💃 דאנס · קלווין האריס, EDM",
+"bitrate": 128,
+"clicks": 0
+},
+{
+"id": "a3f97919-2519-4e58-b0b4-386d1402e367",
+"name": "Exclusively Daft Punk",
+"url": "https://streaming.exclusive.radio/er/daftpunk/icecast.audio",
+"hls": false,
+"icon": "https://s1.qwant.com/thumbr/474x417/3/3/21b782748f67f388be3191f5da59cac34ecf41b4f9ed1aed813ee1bf42b5c9/OIP.yaVwX9A_nE0thDI2xIa-IAHaGh.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.yaVwX9A_nE0thDI2xIa-IAHaGh%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+"country": "AE",
+"tags": "💃 דאנס · דאפט פאנק, אלקטרוני",
+"bitrate": 128,
+"clicks": 0
+},
+{
+"id": "a1c12682-93d0-4fd8-9f3b-a6c3265f0234",
+"name": "Exclusively Dua Lipa",
+"url": "https://streaming.exclusive.radio/er-app/dualipa/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/fea8173f-a85c-4052-8ee4-ca03a71e094d.jpg",
+"country": "AE",
+"tags": "🎤 פופ דאנס · דואה ליפה",
+"bitrate": 128,
+"clicks": 4
+},
+{
+"id": "94dea394-0c3e-4002-96a9-b990a6be6f22",
+"name": "Exclusively Lady Gaga",
+"url": "https://nl4.mystreaming.net/er-app/ladygaga/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/09783d18-4d0e-4086-ada7-b237d4b72913.jpg",
+"country": "AE",
+"tags": "🎤 פופ דאנס · ליידי גאגא",
+"bitrate": 128,
+"clicks": 3
+},
+{
+"id": "319a9758-9b6b-4aa6-8415-432e43c46d1e",
+"name": "Exclusively Madonna",
+"url": "https://streaming.exclusive.radio/er/madonna/icecast.audio",
+"hls": false,
+"icon": "https://manager.uber.radio/static/uploads/brand/af0845bf-87b2-4abd-a401-8e0029bb2696.png",
+"country": "AE",
+"tags": "🎤 פופ דאנס · מדונה",
+"bitrate": 128,
+"clicks": 12
+},
+{
+"id": "02639ad0-b482-4abd-a342-434435d20bd0",
+"name": "Exclusively Britney Spears",
+"url": "https://streaming.exclusive.radio/er/britney/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ דאנס · בריטני ספירס",
+"bitrate": 128,
+"clicks": 5
+},
+{
+"id": "778f2c5c-c1f7-43b3-b942-3609222fe56c",
+"name": "Exclusively Kylie Minogue",
+"url": "https://streaming.exclusive.radio/er-app/kylie/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ דאנס · קיילי מינוג",
+"bitrate": 128,
+"clicks": 1
+},
+{
+"id": "c374fc26-5b40-4384-ae0e-1e5ebf038edc",
+"name": "Exclusively Pet Shop Boys",
+"url": "https://streaming.exclusive.radio/er/petshopboys/icecast.audio",
+"hls": false,
+"icon": "",
+"country": "AE",
+"tags": "🎤 פופ דאנס · פט שופ בויז",
+"bitrate": 128,
+"clicks": 7
+},
+{
+"id": "5c10f556-c26f-4b19-bb63-bff43aa626d4",
+"name": "Exclusively The Weeknd",
+"url": "https://streaming.exclusive.radio/er/theweeknd/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ · דה וויקנד",
+"bitrate": 128,
+"clicks": 3
+},
+{
+"id": "b074ff52-ccdb-4580-bd57-9d6170220774",
+"name": "Exclusively Ariana Grande",
+"url": "https://streaming.exclusive.radio/er-app/arianagrande/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/a849f6da-317a-4e8c-955a-e1e5ec19ad51.jpg",
+"country": "AE",
+"tags": "🎤 פופ · אריאנה גרנדה",
+"bitrate": 128,
+"clicks": 3
+},
+{
+"id": "466f7d53-e589-49ed-85f7-c63b626a6ecc",
+"name": "Exclusively Bruno Mars",
+"url": "https://streaming.exclusive.radio/er-app/brunomars/icecast.audio",
+"hls": false,
+"icon": "https://you.radio/cdn-cgi/image/width=400,quality=75/https://manager.uber.radio/static/uploads/station/d10e6b20-1005-4932-9d8b-562678cc111e.jpg",
+"country": "AE",
+"tags": "🎤 פופ · ברונו מארס",
+"bitrate": 128,
+"clicks": 2
+},
+{
+"id": "79dd25b0-0f7a-41eb-a9ff-a373b7abb553",
+"name": "Exclusively Justin Bieber",
+"url": "https://streaming.exclusive.radio/er/justinbieber/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ · ג׳סטין ביבר",
+"bitrate": 128,
+"clicks": 0
+},
+{
+"id": "fa171cd5-79b0-4f0b-86a2-4d97d2b409bc",
+"name": "Exclusively Christina Aguilera",
+"url": "https://streaming.exclusive.radio/er/christinaaguilera/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ · כריסטינה אגילרה",
+"bitrate": 128,
+"clicks": 0
+},
+{
+"id": "4be3d384-ec90-4c2f-ab84-35365dce5f77",
+"name": "Exclusively George Michael",
+"url": "https://streaming.exclusive.radio/er/georgemichael/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ · ג׳ורג׳ מייקל",
+"bitrate": 128,
+"clicks": 8
+},
+{
+"id": "4ad6f53f-bad7-4fb4-8e85-ba4a01ed9e16",
+"name": "Exclusively Whitney Houston",
+"url": "https://streaming.exclusive.radio/er/whitneyhouston/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ · וויטני יוסטון",
+"bitrate": 128,
+"clicks": 1
+},
+{
+"id": "e160390d-2e3a-42b0-8bdc-eb0d8be48d7b",
+"name": "Exclusively Backstreet Boys",
+"url": "https://streaming.exclusive.radio/er/backstreetboys/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ · בקסטריט בויז",
+"bitrate": 128,
+"clicks": 2
+},
+{
+"id": "a233d9b0-e7a9-4a46-a713-a31a5b3a3cf6",
+"name": "Exclusively Depeche Mode",
+"url": "https://streaming.exclusive.radio/er/depechemode/icecast.audio",
+"hls": false,
+"icon": "https://s2.qwant.com/thumbr/474x474/c/7/639b274b2bd476723d0162a161c6952c31b4ad5ba6d6f8ef76c1d9dfa101c7/OIP.VhZ8btSxfFH-1DVnQMo7LAHaHa.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.VhZ8btSxfFH-1DVnQMo7LAHaHa%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+"country": "AE",
+"tags": "🎤 פופ אלקטרוני · דפש מוד",
+"bitrate": 128,
+"clicks": 1
+},
+{
+"id": "b577d001-7e85-434d-bd32-0fd998d606d8",
+"name": "Exclusively Coldplay",
+"url": "https://streaming.exclusive.radio/er/coldplay/icecast.audio",
+"hls": false,
+"icon": "",
+"country": "AE",
+"tags": "🎤 פופ · קולדפליי",
+"bitrate": 128,
+"clicks": 7
+},
+{
+"id": "751c4733-6b5a-4abb-8b31-198afb27f3a2",
+"name": "Exclusively Adele",
+"url": "https://streaming.exclusive.radio/er/adele/icecast.audio",
+"hls": false,
+"icon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+"country": "AE",
+"tags": "🎤 פופ · אדל",
+"bitrate": 128,
+"clicks": 0
+},
+{
+"id": "a3e82fa0-d282-41e3-a935-b97c4af30131",
+"name": "Boomerang 2000s",
+"url": "https://drive.uber.radio/uber/boomerang2000s/icecast.audio",
+"hls": false,
+"icon": "",
+"country": "AE",
+"tags": "🎤 להיטי שנות ה-2000",
+"bitrate": 128,
+"clicks": 2
+},
+{
+"id": "16781c80-fd0a-4868-bbd4-32603d851a71",
+"name": "Love Radio - 2000s",
+"url": "https://drive.uber.radio/uber/lr2000s/icecast.audio",
+"hls": false,
+"icon": "",
+"country": "AE",
+"tags": "🎤 פופ של שנות ה-2000",
+"bitrate": 128,
+"clicks": 2
+}
 ]
 }
 }

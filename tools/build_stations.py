@@ -82,6 +82,38 @@ US10 = [
     ("SomaFM Groove Salad", "US", "רגוע · צ׳ילאאוט ודאונטמפו"),
     ("Smooth Jazz CD101.9", "US", "רגוע · סמות׳ ג׳אז"),
 ]
+# UAE: non-stop music (no hosts talking), mostly Dubai's Exclusive Radio network. Spanish first, then dance, then pop.
+UAE = [
+    ("Exclusively Shakira", "", "🇪🇸 ספרדית · שאקירה, לטיני ודאנס-פופ"),
+    ("Exclusively Enrique Iglesias", "AE", "🇪🇸 ספרדית · אנריקה איגלסיאס, לטיני דאנס"),
+    ("Exclusively Bad Bunny", "", "🇪🇸 ספרדית · באד באני, רגאטון"),
+    ("Exclusively Santana", "AE", "🇪🇸 לטיני · סנטנה, רוק לטיני"),
+    ("DJ Radio Dubai", "AE", "💃 דאנס · דובאי, מוזיקה בלי הפסקה"),
+    ("Dance Machine", "AE", "💃 דאנס · להיטי דאנס"),
+    ("Exclusively Avicii", "", "💃 דאנס · אביצ׳י, EDM"),
+    ("Exclusively Calvin Harris", "", "💃 דאנס · קלווין האריס, EDM"),
+    ("Exclusively Daft Punk", "AE", "💃 דאנס · דאפט פאנק, אלקטרוני"),
+    ("Exclusively Dua Lipa", "", "🎤 פופ דאנס · דואה ליפה"),
+    ("Exclusively Lady Gaga", "AE", "🎤 פופ דאנס · ליידי גאגא"),
+    ("Exclusively Madonna", "AE", "🎤 פופ דאנס · מדונה"),
+    ("Exclusively Britney Spears", "AE", "🎤 פופ דאנס · בריטני ספירס"),
+    ("Exclusively Kylie Minogue", "", "🎤 פופ דאנס · קיילי מינוג"),
+    ("Exclusively Pet Shop Boys", "AE", "🎤 פופ דאנס · פט שופ בויז"),
+    ("Exclusively The Weeknd", "AE", "🎤 פופ · דה וויקנד"),
+    ("Exclusively Ariana Grande", "", "🎤 פופ · אריאנה גרנדה"),
+    ("Exclusively Bruno Mars", "", "🎤 פופ · ברונו מארס"),
+    ("Exclusively Justin Bieber", "AE", "🎤 פופ · ג׳סטין ביבר"),
+    ("Exclusively Christina Aguilera", "AE", "🎤 פופ · כריסטינה אגילרה"),
+    ("Exclusively George Michael", "AE", "🎤 פופ · ג׳ורג׳ מייקל"),
+    ("Exclusively Whitney Houston", "AE", "🎤 פופ · וויטני יוסטון"),
+    ("Exclusively Backstreet Boys", "AE", "🎤 פופ · בקסטריט בויז"),
+    ("Exclusively Depeche Mode", "AE", "🎤 פופ אלקטרוני · דפש מוד"),
+    ("Exclusively Coldplay", "AE", "🎤 פופ · קולדפליי"),
+    ("Exclusively Adele", "AE", "🎤 פופ · אדל"),
+    ("Boomerang 2000s", "AE", "🎤 להיטי שנות ה-2000"),
+    ("Love Radio - 2000s", "AE", "🎤 פופ של שנות ה-2000"),
+]
+
 # Stations not in the open directory: stream taken from the station's own site
 MANUAL_IL = [
     {"id": "manual-995", "name": "רדיו 99.5 חם אש", "url": "https://995.livecdn.biz/995fm", "hls": False,
@@ -292,6 +324,7 @@ def main():
     lists["party"] = party()
     lists.update(party_more())
     lists["us10"] = named(US10)
+    lists["UAE"] = [dict(s, name=s["name"].lstrip("+ ").strip(), country="AE") for s in named(UAE)]
     lists["AZ"] = top(f"/json/stations/search?countrycode=US&state=Arizona&{Q}", fetch=100)
     lists["gems"] = named(GEMS)
     lists["clean"] = named(CLEAN)
