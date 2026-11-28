@@ -541,55 +541,110 @@ $('q').addEventListener('input', e=>{
 /* ---------- playback ---------- */
 function setState(s){
   state = s;
-  const icon = s==='loading' ? ICON_LOAD : s==='playing' ? ICON_PAUSE : ICON_PLAY;
+  const icon = (s==='loading' || s==='reconnect') ? ICON_LOAD : s==='playing' ? ICON_PAUSE : ICON_PLAY;
   $('play').innerHTML = icon; $('cPlay').innerHTML = icon; $('hPlay').innerHTML = icon;
   const isEp = current?.kind==='ep';
   $('pLive').classList.toggle('on', s==='playing' && !isEp);
   $('pLive').hidden = isEp;
-  const txt = s==='loading' ? 'מתחבר…' : s==='playing' ? (isEp ? '🎙️ '+(current.tags||'הסכת') : 'שידור חי')
+  const txt = s==='loading' ? 'מתחבר…'
+    : s==='reconnect' ? (navigator.onLine ? 'החיבור נפל – מתחבר מחדש…' : 'אין קליטה – ימשיך לבד כשתחזור')
+    : s==='playing' ? (isEp ? '🎙️ '+(current.tags||'הסכת') : 'שידור חי')
     : s==='error' ? (isEp ? 'הפרק לא זמין כרגע' : 'התחנה לא זמינה כרגע') : (current ? 'מושהה' : 'שידור חי');
   $('pSub').textContent = txt; $('cSub').textContent = txt;
   $('hK').textContent = isEp ? '🎙️ הסכת' : s==='playing' ? '● בשידור חי עכשיו' : current ? 'התחנה שלך' : 'מה שומעים עכשיו?';
   document.querySelectorAll('.st.playing').forEach(el=>el.classList.toggle('live', s==='playing'));
-  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = s==='playing' ? 'playing' : 'paused';
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = (s==='playing' || s==='reconnect') ? 'playing' : 'paused';
 }
-function teardown(){ if (hls){ hls.destroy(); hls = null; } clearTimeout(play._timer); }
+function teardown(){ if (hls){ hls.destroy(); hls = null; } clearTimeout(play._timer); clearTimeout(retryT); }
+
+/* ---- keep playing until the listener presses stop ----
+   wantPlay: the listener wants sound. everPlayed: this station already played since it was chosen,
+   so a failure now is a dropped connection (tunnel, weak signal, server hiccup) -> reconnect the
+   same station, forever, until stop. Only a station that never started is skipped. */
+let wantPlay = false, everPlayed = false, retries = 0, retryT = null, lastT = 0, lastMove = Date.now(), userPause = false;
+function attach(s){
+  const url = s.url;
+  if ((s.hls || /\.m3u8(\?|$)/i.test(url)) && !audio.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()){
+    hls = new Hls({manifestLoadingMaxRetry:6, levelLoadingMaxRetry:6, fragLoadingMaxRetry:6});
+    hls.loadSource(url); hls.attachMedia(audio);
+    hls.on(Hls.Events.ERROR, (_, d)=>{
+      if (!d.fatal) return;
+      if (d.type === Hls.ErrorTypes.MEDIA_ERROR){ try{ hls.recoverMediaError(); return; }catch(e){} }
+      onFail();
+    });
+  } else {
+    const resume = s.kind==='ep' ? audio.currentTime : 0;
+    audio.src = url;
+    if (resume > 5) audio.addEventListener('loadedmetadata', ()=>{ audio.currentTime = resume; }, {once:true});
+  }
+  audio.play().catch(err=>{ if (err.name!=='AbortError') onFail(); });
+}
 function play(s, list){
   if (!s) return;
   if (list) queue = list.slice();
   current = s; store.set('last', s);
   teardown();
+  wantPlay = true; userPause = false; everPlayed = false; retries = 0;
   document.body.classList.toggle('ep-mode', s.kind==='ep');
   setState('loading');
-  const url = s.url;
-  if ((s.hls || /\.m3u8(\?|$)/i.test(url)) && !audio.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()){
-    hls = new Hls(); hls.loadSource(url); hls.attachMedia(audio);
-    hls.on(Hls.Events.ERROR, (_, d)=>{ if (d.fatal) onFail(); });
-  } else { audio.src = url; }
-  audio.play().catch(err=>{ if (err.name!=='AbortError') onFail(); });
-  play._timer = setTimeout(()=>{ if (state==='loading' && current===s) onFail(); }, 15000);
+  attach(s);
+  play._timer = setTimeout(()=>{ if (state==='loading' && current===s && !everPlayed) onFail(); }, 15000);
   updateNow();
 }
-/* a station that does not play: hide it from now on and jump to the next one */
+function reconnect(why){
+  if (!wantPlay || !current) return;
+  const s = current;
+  clearTimeout(retryT);
+  setState('reconnect');
+  if (!navigator.onLine){ return; }            // the 'online' event picks it up again
+  const wait = Math.min(15000, 1000 * 2 ** Math.min(retries, 4));
+  retries++;
+  retryT = setTimeout(()=>{
+    if (!wantPlay || current !== s) return;
+    if (hls){ hls.destroy(); hls = null; }
+    lastMove = Date.now();
+    attach(s);
+  }, wait);
+}
+window.addEventListener('online', ()=>{ if (wantPlay && state!=='playing'){ retries = 0; reconnect('online'); } });
+window.addEventListener('offline', ()=>{ if (wantPlay && everPlayed) setState('reconnect'); });
+/* watchdog: sound should be moving forward; if it froze for 12s, reconnect */
+setInterval(()=>{
+  if (!wantPlay || !everPlayed || userPause) return;
+  if (audio.currentTime !== lastT){ lastT = audio.currentTime; lastMove = Date.now(); return; }
+  if (Date.now() - lastMove > 12000 && state!=='reconnect'){ lastMove = Date.now(); reconnect('stall'); }
+}, 3000);
+/* a call or another app paused us: when it's over, carry on */
+audio.addEventListener('pause', ()=>{
+  if (!wantPlay || userPause || audio.ended) return;
+  setState('paused');
+  setTimeout(()=>{ if (wantPlay && !userPause && audio.paused) audio.play().catch(()=>{}); }, 1500);
+});
+document.addEventListener('visibilitychange', ()=>{
+  if (document.visibilityState==='visible' && wantPlay && !userPause && audio.paused && state!=='reconnect') audio.play().catch(()=>reconnect('resume'));
+});
+/* a station that never started: hide it for a day and jump to the next one */
 function onFail(){
+  if (wantPlay && everPlayed){ reconnect('drop'); return; }
   if (state==='error') return;
   const s = current;
-  if (s?.kind==='ep'){ setState('error'); toast('הפרק לא נטען – נסו שוב או פרק אחר'); return; }
+  if (s?.kind==='ep'){ setState('error'); wantPlay = false; toast('הפרק לא נטען – נסו שוב או פרק אחר'); return; }
+  if (!navigator.onLine){ reconnect('offline'); return; }
   markBad(s); setState('error');
   if (++fails <= 5 && queue.length > 1){
     toast(`"${s?.name}" לא עונה – עוברים לתחנה הבאה`);
     setTimeout(()=>{ if (current===s) step(1, true); }, 900);
-  } else { toast('התחנה לא זמינה כרגע – נסו תחנה אחרת'); fails = 0; }
+  } else { toast('התחנה לא זמינה כרגע – נסו תחנה אחרת'); fails = 0; wantPlay = false; }
   if (shown.some(x=>x.id===s?.id)) render(shown.filter(x=>x.id!==s.id), ranked);
 }
 function toggle(){
   if (!current){ const first = shown[0] || favs[0]; if (first) play(first, shown.length?shown:favs); return; }
   if (current.kind==='ep' && audio.getAttribute('src')===current.url && state!=='error'){
-    if (state==='playing' || state==='loading'){ audio.pause(); savePos(); setState('paused'); }
-    else { audio.play().catch(()=>onFail()); }
+    if (state==='playing' || state==='loading' || state==='reconnect'){ userPause = true; wantPlay = false; clearTimeout(retryT); audio.pause(); savePos(); setState('paused'); }
+    else { userPause = false; wantPlay = true; audio.play().catch(()=>onFail()); }
     return;
   }
-  if (state==='playing' || state==='loading'){ teardown(); audio.pause(); audio.removeAttribute('src'); audio.load(); setState('paused'); }
+  if (state==='playing' || state==='loading' || state==='reconnect'){ userPause = true; wantPlay = false; teardown(); audio.pause(); audio.removeAttribute('src'); audio.load(); setState('paused'); }
   else { fails = 0; play(current); }
 }
 function step(d, auto){
@@ -601,7 +656,7 @@ function step(d, auto){
   i = ((i + d) % list.length + list.length) % list.length;
   play(list[i]);
 }
-audio.addEventListener('playing', ()=>{ fails = 0; clearTimeout(play._timer); setState('playing'); });
+audio.addEventListener('playing', ()=>{ fails = 0; everPlayed = true; retries = 0; lastMove = Date.now(); clearTimeout(play._timer); clearTimeout(retryT); setState('playing'); });
 /* podcast episodes: seek bar, resume where you stopped */
 function savePos(){
   if (current?.kind!=='ep' || !audio.currentTime) return;
@@ -621,7 +676,7 @@ audio.addEventListener('timeupdate', ()=>{
   if (Date.now() - lastSave > 5000){ lastSave = Date.now(); savePos(); }
   if ('mediaSession' in navigator && d) try{ navigator.mediaSession.setPositionState({duration:d, position:Math.min(audio.currentTime,d), playbackRate:1}); }catch(e){}
 });
-audio.addEventListener('ended', ()=>{ if (current?.kind==='ep'){ delete pos[current.url]; store.set('pos', pos); setState('paused'); } });
+audio.addEventListener('ended', ()=>{ if (current?.kind!=='ep'){ reconnect('ended'); return; } if (current?.kind==='ep'){ wantPlay = false; delete pos[current.url]; store.set('pos', pos); setState('paused'); } });
 let seeking = false;
 $('seekR').addEventListener('input', ()=>{ seeking = true; const d = audio.duration||current?.dur||0; $('tCur').textContent = fmtT($('seekR').value/100*d); });
 $('seekR').addEventListener('change', ()=>{ const d = audio.duration||current?.dur||0; if (d) audio.currentTime = $('seekR').value/100*d; seeking = false; savePos(); });
@@ -630,6 +685,7 @@ $('back15').onclick = ()=>jump(-15); $('fwd30').onclick = ()=>jump(30);
 window.addEventListener('pagehide', savePos);
 audio.addEventListener('waiting',()=>{ if(state==='playing') setState('loading'); });
 audio.addEventListener('error', ()=>{ if (!hls && current && audio.getAttribute('src')) onFail(); });
+audio.addEventListener('stalled', ()=>{ /* the watchdog decides; stalled alone is often harmless */ });
 
 function updateNow(){
   const s = current;
@@ -650,9 +706,10 @@ function updateNow(){
 /* steering-wheel / Bluetooth / lock-screen buttons */
 if ('mediaSession' in navigator){
   const ms = navigator.mediaSession;
-  ms.setActionHandler('play', ()=>{ if(state!=='playing') toggle(); });
-  ms.setActionHandler('pause', ()=>{ if(state==='playing') toggle(); });
-  try{ ms.setActionHandler('stop', ()=>{ if(state==='playing') toggle(); }); }catch(e){}
+  const busy = ()=> state==='playing' || state==='loading' || state==='reconnect';
+  ms.setActionHandler('play', ()=>{ if(!busy()) toggle(); });
+  ms.setActionHandler('pause', ()=>{ if(busy()) toggle(); });
+  try{ ms.setActionHandler('stop', ()=>{ if(busy()) toggle(); }); }catch(e){}
   ms.setActionHandler('nexttrack', ()=>step(1));
   ms.setActionHandler('previoustrack', ()=>step(-1));
   try{ ms.setActionHandler('seekbackward', ()=>jump(-15)); ms.setActionHandler('seekforward', ()=>jump(30));
