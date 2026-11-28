@@ -22,7 +22,7 @@
     --grad-2:linear-gradient(135deg,var(--violet),var(--pink));
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;color:var(--text);font-family:Rubik,"Segoe UI",Arial,sans-serif}
+  html,body{margin:0;color:var(--text);font-family:Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;max-width:100%}
   body{background:var(--bg);min-height:100vh;padding-bottom:130px;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
     background:
@@ -42,11 +42,11 @@
   .logo-mark svg{width:24px;height:24px}
   .logo b{font-size:23px;font-weight:900;letter-spacing:-.5px}
   .logo b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);
+  .search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);
     border-radius:999px;padding:0 16px;transition:border-color .2s}
   .search:focus-within{border-color:var(--pink)}
   .search svg{width:18px;height:18px;opacity:.6;flex:none}
-  .search input{flex:1;background:none;border:0;outline:0;color:var(--text);padding:12px 0;font:inherit;font-size:16px;min-width:0}
+  .search input{flex:1;width:100%;background:none;border:0;outline:0;color:var(--text);padding:12px 0;font:inherit;font-size:16px;min-width:0}
   .search input::placeholder{color:var(--muted)}
   .carbtn{background:var(--grad-2);font-weight:700;border-radius:999px;padding:11px 18px;white-space:nowrap;
     box-shadow:0 6px 20px rgba(124,92,255,.4)}
