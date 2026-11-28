@@ -94,6 +94,9 @@
   .name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
   .sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
   .fav{font-size:22px;padding:8px;color:rgba(255,255,255,.22);flex:none;transition:transform .2s,color .2s}
+  .mv{display:flex;flex-direction:column;gap:4px;flex:none}
+  .mv button{width:34px;height:28px;border-radius:9px;background:var(--glass-2);font-size:12px;color:#fff}
+  .mv button:disabled{opacity:.25;cursor:default}
   .fav.on{color:var(--orange);transform:scale(1.15)}
   .eq{display:none;gap:3px;align-items:flex-end;height:18px;flex:none}
   .st.playing.live .eq{display:flex}
@@ -154,32 +157,47 @@
     .hero .play-xl{width:54px;height:54px}
   }
 
-  /* car mode */
-  .car{position:fixed;inset:0;z-index:50;background:#07031a;display:none;flex-direction:column;overflow:hidden;
-    padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom))}
+  /* car mode: now playing + big controls on top, a large grid of favorites to tap */
+  .car{position:fixed;inset:0;z-index:50;background:#07031a;display:none;overflow:hidden;gap:12px;
+    grid-template-columns:1fr;grid-template-rows:auto auto auto auto 1fr;
+    grid-template-areas:"top" "now" "ctrls" "fh" "favs";
+    padding:calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
   .car::before{content:"";position:absolute;inset:0;background:var(--car-img,none) center/cover;filter:blur(60px) saturate(1.8);opacity:.3;z-index:-1}
-  .car.show{display:flex}
-  .car-top{display:flex;justify-content:space-between;align-items:center}
+  .car.show{display:grid}
+  .car-top{grid-area:top;display:flex;justify-content:space-between;align-items:center}
   .car-top button{font-size:18px;padding:12px 22px;border-radius:999px;background:var(--glass-2);font-weight:700}
   .clock{font-size:30px;font-weight:800;color:#fff;opacity:.75}
-  .car-now{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;min-height:0}
-  .car-now .ico{width:min(32vh,210px);height:min(32vh,210px);border-radius:34px;font-size:80px;box-shadow:0 0 0 4px rgba(255,255,255,.08),0 20px 60px rgba(255,61,139,.35)}
-  .car-name{font-size:clamp(28px,6vw,54px);font-weight:900;line-height:1.1}
-  .car-sub{font-size:20px;color:var(--muted);margin-top:6px}
-  .car-ctrls{display:flex;justify-content:center;align-items:center;gap:clamp(16px,6vw,56px);margin:10px 0 18px}
-  .car-ctrls .cbtn{width:96px;height:96px}
-  .car-ctrls .cbtn svg{width:46px;height:46px}
-  .car-ctrls .cbtn.big{width:132px;height:132px}
-  .car-ctrls .cbtn.big svg{width:64px;height:64px}
-  .car-favs{display:flex;gap:12px;overflow-x:auto;padding:4px 2px}
-  .car-favs button{flex:none;width:130px;padding:12px;border-radius:20px;background:var(--glass);border:1px solid var(--line);
-    display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:15px}
-  .car-favs button.playing{border-color:var(--pink);background:rgba(255,61,139,.15)}
-  .car-favs .ico{width:64px;height:64px}
-  .car-favs span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .car-now{grid-area:now;display:flex;align-items:center;gap:16px;min-width:0}
+  .car-now > div:last-child{min-width:0}
+  .car-now .ico{width:84px;height:84px;border-radius:22px;font-size:36px;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 12px 36px rgba(255,61,139,.35)}
+  .car-name{font-size:clamp(22px,5.5vw,36px);font-weight:900;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .car-sub{font-size:18px;color:var(--muted);margin-top:4px}
+  .car-ctrls{grid-area:ctrls;display:flex;justify-content:center;align-items:center;gap:clamp(18px,7vw,48px)}
+  .car-ctrls .cbtn{width:84px;height:84px}
+  .car-ctrls .cbtn svg{width:40px;height:40px}
+  .car-ctrls .cbtn.big{width:112px;height:112px}
+  .car-ctrls .cbtn.big svg{width:54px;height:54px}
+  .car-fh{grid-area:fh;font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .car-fh small{font-size:14px;font-weight:500;color:var(--muted)}
+  .car-favs{grid-area:favs;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;
+    overflow-y:auto;align-content:start;min-height:0;padding:2px 2px 6px;overscroll-behavior:contain}
+  .car-favs button{position:relative;min-height:128px;padding:14px 10px;border-radius:22px;background:var(--glass);border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17px;min-width:0}
+  .car-favs button:active{transform:scale(.96)}
+  .car-favs button.playing{border:2px solid var(--pink);background:rgba(255,61,139,.18)}
+  .car-favs .ico{width:68px;height:68px;border-radius:18px;flex:none}
+  .car-favs span{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .car-favs .num{position:absolute;top:8px;right:10px;font-size:13px;font-weight:800;color:var(--muted)}
+  @media (orientation:landscape){
+    .car{grid-template-columns:minmax(260px,38%) 1fr;grid-template-rows:auto auto 1fr;column-gap:20px;
+      grid-template-areas:"top fh" "now favs" "ctrls favs"}
+    .car-fh{align-self:center}
+    .car-ctrls{align-self:center}
+  }
   @media (orientation:landscape) and (max-height:520px){
-    .car-now{flex-direction:row;gap:28px} .car-now .ico{width:26vh;height:26vh}
-    .car-ctrls{margin:4px 0 8px} .car-ctrls .cbtn{width:80px;height:80px} .car-ctrls .cbtn.big{width:104px;height:104px}
+    .car-now .ico{width:64px;height:64px} .car-sub{font-size:15px}
+    .car-ctrls .cbtn{width:72px;height:72px} .car-ctrls .cbtn.big{width:96px;height:96px}
+    .car-favs{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))} .car-favs button{min-height:110px;padding:10px 8px;gap:6px} .car-favs .ico{width:56px;height:56px}
   }
   .toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);background:#fff;color:#1a0b2e;font-weight:700;
     padding:12px 20px;border-radius:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
@@ -255,6 +273,7 @@
     <button class="cbtn big" id="cPlay" aria-label="נגן/השהה"></button>
     <button class="cbtn" id="cNext" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
   </div>
+  <div class="car-fh"><span id="carFhT">המועדפים שלי</span><small id="carFhS"></small></div>
   <div class="car-favs" id="carFavs"></div>
 </div>
 
@@ -365,10 +384,18 @@ function render(list, isRanked){
       <div class="meta"><div class="name">${esc(s.name)}</div>
         <div class="sub">${flag(s.country)} ${ranked&&s.clicks?`🔥 ${fmtK(s.clicks)} · `:''}${esc(s.tags||s.country)}</div></div>
       <span class="eq"><i></i><i></i><i></i><i></i></span>
+      ${tab==='favs' && list===favs ? `<span class="mv">
+        <button data-mv="${i}" data-d="-1" aria-label="להזיז למעלה" ${i===0?'disabled':''}>▲</button>
+        <button data-mv="${i}" data-d="1" aria-label="להזיז למטה" ${i===list.length-1?'disabled':''}>▼</button></span>` : ''}
       <button class="fav ${isFav(s)?'on':''}" data-fav="${i}" aria-label="מועדף">♥</button>
     </div>`).join('');
 }
 $('list').addEventListener('click', e=>{
+  const mv = e.target.closest('[data-mv]');
+  if (mv){ e.stopPropagation(); const i = +mv.dataset.mv, j = i + +mv.dataset.d;
+    if (j < 0 || j >= favs.length) return;
+    [favs[i], favs[j]] = [favs[j], favs[i]]; store.set('favs', favs); render(favs); renderCarFavs();
+    document.querySelector(`[data-mv="${j}"][data-d="${mv.dataset.d}"]`)?.focus(); return; }
   const f = e.target.closest('[data-fav]');
   if (f){ e.stopPropagation(); const s = shown[+f.dataset.fav]; toggleFav(s); f.classList.toggle('on', isFav(s)); if(tab==='favs') render(favs); return; }
   const c = e.target.closest('.st'); if (c){ fails = 0; play(shown[+c.dataset.i], shown); }
@@ -430,7 +457,7 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
-    note.textContent = favs.length ? `שמרת ${favs.length} תחנות – בלי הגבלה. הן נשמרות בטלפון ומופיעות גם במצב רכב.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
+    note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במצב רכב, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
     render(favs);
   }
 }
@@ -640,9 +667,12 @@ $('vol').oninput = e=>{ audio.volume = +e.target.value; store.set('vol', audio.v
 /* ---------- car mode ---------- */
 let wake = null;
 function renderCarFavs(){
-  const list = playable(favs.length ? favs : shown.slice(0,12));
+  const fallback = verifiedData?.lists?.il_top || shown.filter(s=>s.kind!=='ep');
+  const list = playable(favs.length ? favs : fallback.slice(0,12));
+  $('carFhT').textContent = favs.length ? 'המועדפים שלי' : 'המובילות בארץ';
+  $('carFhS').textContent = favs.length ? `${favs.length} תחנות` : 'לחצו ♥ ליד תחנה כדי שתופיע כאן';
   $('carFavs').innerHTML = list.map((s,i)=>`<button data-c="${i}" class="${current&&current.id===s.id?'playing':''}">
-    <div class="ico">${icoHTML(s)}</div><span>${esc(s.name)}</span></button>`).join('');
+    ${favs.length?`<span class="num">${i+1}</span>`:''}<div class="ico">${icoHTML(s)}</div><span>${esc(s.name)}</span></button>`).join('');
   $('carFavs').onclick = e=>{ const b=e.target.closest('[data-c]'); if(b){ fails=0; play(list[+b.dataset.c], list); } };
 }
 async function carMode(on){
