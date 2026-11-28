@@ -447,7 +447,7 @@ async function showTab(t, sub){
     const k = sub || store.get('party','party'); store.set('party', k);
     title.textContent = 'מסיבות 🎉'; chips(PARTY, k, 'y');
     note.textContent = PARTY.find(x=>x[0]===k)[2];
-    load(async()=>(await lists())[k] || [], k!=='party');
+    load(async()=>(await lists())[k] || [], k!=='party' && k!=='p_line');
   } else if (t==='clean'){
     title.textContent = 'בלי פרסומות';
     note.textContent = 'תחנות ציבוריות ונתמכות-מאזינים שמשדרות בלי פרסומות (או כמעט בלי). באפליקציה עצמה אין אף פעם פרסומות.';
@@ -467,6 +467,7 @@ $('chips').addEventListener('click', e=>{ const b=e.target.closest('button'); if
   const d=b.dataset; showTab(d.w?'world':d.l?'il':d.p?'pods':d.y?'party':'genres', d.w||d.l||d.p||d.y||d.g); });
 const PARTY = [
   ['party','🔥 הכי חמים','40 ערוצי המסיבות הכי טובים: טראנס, האוס, טכנו ו-EDM, מאיביזה, אמסטרדם ולונדון.'],
+  ['p_line','〰️ Line party','פרוגרסיב, מלודי האוס וטכנו, טראנס ופסייטראנס – התחנות שבחרת: Frisky, Afterhours, Sunshine Live, RadiOzora, Psyndora ועוד.'],
   ['p_trance','🌀 טראנס ופסיי','טראנס, פסייטראנס, פרוגרסיב ו-Vocal Trance.'],
   ['genre_dance','💃 דאנס','להיטי דאנס ומועדונים.'],
   ['p_house','🎛️ האוס וטכנו','דיפ האוס, טק האוס, טכנו ו-EDM.'],

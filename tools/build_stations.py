@@ -256,6 +256,31 @@ def top(path, n=TOP_N, fetch=80):
     return [to_app(s) for s in verified(candidates(api(f"{path}{'&' if '?' in path else '?'}limit={fetch}")), n)]
 
 
+# Line party: hand-picked progressive / melodic / psy channels (name, country, description)
+LINE_PARTY = [
+    ("Frisky", "US", "Progressive House עמוק, סטים ארוכים"),
+    ("ah.fm", "", "Progressive Trance, ASOT"),
+    ("ETN.fm", "CA", "טראנס ופרוגרסיב"),
+    ("Pure fm berlin", "DE", "Progressive House ו-Trance"),
+    ("Ibiza Global Radio", "ES", "Melodic, Deep ו-Afro House"),
+    ("Sunshine Live", "DE", "טכנו ומלודי טכנו"),
+    ("sunshine live - Melodic Techno", "DE", "מלודי טכנו"),
+    ("TranceBase.FM", "DE", "Progressive ו-Uplifting Trance"),
+    ("InsomniaFM", "IE", "Progressive ו-Trance"),
+    ("Trance Athena", "GR", "טראנס מלודי ופרוגרסיבי"),
+    ("Club FM GR", "GR", "Dark Progressive, Techno"),
+    ("ProgressiveUA", "UA", "Deep ו-Progressive House"),
+    ("Radio Ozora", "HU", "פסייטראנס מפסטיבל אוזורה"),
+    ("Psyndora Psytrance", "GR", "פסייטראנס"),
+    ("Bluffphonica", "AT", "Forest ו-Psytrance"),
+    ("joint radio Beat", "IL", "טראנס ואלקטרוני"),
+]
+MANUAL_LINE_PARTY = [
+    {"id": "manual-psystation", "name": "PsyStation - Classic Goa Psy Trance",
+     "url": "https://play.adtonos.com/psystation-classic-goa-psy-trance", "hls": False, "icon": "",
+     "country": "DE", "tags": "גואה ופסייטראנס קלאסי", "bitrate": 0, "clicks": 0},
+]
+
 PARTY_TAGS = ["trance", "psytrance", "dance", "edm", "house", "techno", "club", "electronic", "progressive trance"]
 PARTY_PICKS = ["Intense Radio", "Ibiza Global Radio", "Pure Ibiza Radio", "Ibiza Live Radio", "Capital Dance",
                "Kiss FM Ibiza", "1.FM Amsterdam Trance", "Trance.FM", "Psyndora Psytrance", "Radio Schizoid",
@@ -323,6 +348,7 @@ def main():
     lists["genre_mizrahi"] = manual + lists["genre_mizrahi"]
     lists["party"] = party()
     lists.update(party_more())
+    lists["p_line"] = named(LINE_PARTY) + [m for m in MANUAL_LINE_PARTY if probe(m["url"])]
     lists["us10"] = named(US10)
     lists["UAE"] = [dict(s, name=s["name"].lstrip("+ ").strip(), country="AE") for s in named(UAE)]
     lists["AZ"] = top(f"/json/stations/search?countrycode=US&state=Arizona&{Q}", fetch=100)

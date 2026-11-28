@@ -11133,6 +11133,195 @@
 "bitrate": 128,
 "clicks": 2
 }
+],
+"p_line": [
+{
+"id": "961787d1-0601-11e8-ae97-52543be04c81",
+"name": "Frisky",
+"url": "https://stream2.friskyradio.com/frisky_mp3_hi",
+"hls": false,
+"icon": "https://s3.amazonaws.com/media.friskyradio.com/favicon.png",
+"country": "US",
+"tags": "Progressive House עמוק, סטים ארוכים",
+"bitrate": 96,
+"clicks": 133
+},
+{
+"id": "8bdd623c-da6e-45d1-8abc-be946111738d",
+"name": "Afterhours.fm (AH.FM)",
+"url": "https://eu.ah.fm/live",
+"hls": false,
+"icon": "https://forums.ah.fm/data/assets/logo/favicon.png",
+"country": "NL",
+"tags": "Progressive Trance, ASOT",
+"bitrate": 192,
+"clicks": 7
+},
+{
+"id": "90f951b9-3efe-4eb5-b709-bc7d6df26f3d",
+"name": "ETN.fm",
+"url": "http://8.43.48.6:8130/",
+"hls": false,
+"icon": "",
+"country": "CA",
+"tags": "טראנס ופרוגרסיב",
+"bitrate": 320,
+"clicks": 3
+},
+{
+"id": "d465c2ee-2ff1-4efd-91f1-80ed323c407a",
+"name": "Pure fm berlin",
+"url": "https://s4.radionetz.de/purefm-bln.mp3",
+"hls": false,
+"icon": "",
+"country": "DE",
+"tags": "Progressive House ו-Trance",
+"bitrate": 128,
+"clicks": 6
+},
+{
+"id": "960e4940-0601-11e8-ae97-52543be04c81",
+"name": "Ibiza Global Radio",
+"url": "http://ibizaglobalradio.streaming-pro.com:8024/",
+"hls": false,
+"icon": "",
+"country": "ES",
+"tags": "Melodic, Deep ו-Afro House",
+"bitrate": 0,
+"clicks": 130
+},
+{
+"id": "960d063e-0601-11e8-ae97-52543be04c81",
+"name": "Sunshine Live",
+"url": "https://stream.sunshine-live.de/live/mp3-192/stream.sunshine-live.de/",
+"hls": false,
+"icon": "",
+"country": "DE",
+"tags": "טכנו ומלודי טכנו",
+"bitrate": 0,
+"clicks": 136
+},
+{
+"id": "f4ebd0d3-ee82-46ed-b6df-0da93098d012",
+"name": "sunshine live - Melodic Techno",
+"url": "https://stream.sunshine-live.de/melodic-techno/mp3-128/stream.sunshine-live.de/",
+"hls": false,
+"icon": "",
+"country": "DE",
+"tags": "מלודי טכנו",
+"bitrate": 0,
+"clicks": 26
+},
+{
+"id": "342a0e53-ab9b-11e9-88f4-52543be04c81",
+"name": "TranceBase.FM",
+"url": "https://listen.trancebase.fm/tunein-aac-hd-pls",
+"hls": false,
+"icon": "https://www.trancebase.fm/media/icons/trb/apple-touch-icon.png",
+"country": "DE",
+"tags": "Progressive ו-Uplifting Trance",
+"bitrate": 256,
+"clicks": 77
+},
+{
+"id": "3305af2f-65b0-11e8-b15b-52543be04c81",
+"name": "Insomnia FM",
+"url": "http://635.cloudrad.io:8092/;stream",
+"hls": false,
+"icon": "",
+"country": "IE",
+"tags": "Progressive ו-Trance",
+"bitrate": 128,
+"clicks": 0
+},
+{
+"id": "47f14c6e-741e-42fe-980b-98a6d1615225",
+"name": "Trance Athena Radio",
+"url": "http://cast.streams.ovh:8008/stream",
+"hls": false,
+"icon": "https://static.wixstatic.com/media/7f073d_18cffe2308b44af8836433bfe6f16f2a.png/v1/crop/x_0,y_7,w_483,h_442/fill/w_102,h_109,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/7f073d_18cffe2308b44af8836433bfe6f16f2a.png",
+"country": "GR",
+"tags": "טראנס מלודי ופרוגרסיבי",
+"bitrate": 320,
+"clicks": 9
+},
+{
+"id": "07034f53-f75e-4beb-b72f-1d8571c44bc0",
+"name": "Club FM GR",
+"url": "https://stream-32.zeno.fm/z8cp1nqwhnruv",
+"hls": false,
+"icon": "https://zeno.fm/_next/image/?url=https%3A%2F%2Fimages.zeno.fm%2F1_VuaWf-x0NqMtgdnI3cfYNddylU1cHVFL_pnISaw3o%2Frs%3Afit%3A240%3A240%2Fg%3Ace%3A0%3A0%2FaHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zL2FneHpmbnBsYm04dGMzUmhkSE55TWdzU0NrRjFkR2hEYkdsbGJuUVlnSURnZ2FQcW9nc01DeElPVTNSaGRHbHZibEJ5YjJacGJHVVlnSURnd1pLNzlRb01vZ0VFZW1WdWJ3L2ltYWdlLz9yZXNpemU9MjQweDI0MCZ1cGRhdGVkPTE2NjIwNDc2MTMwMDA.webp&w=1920&q=75",
+"country": "GR",
+"tags": "Dark Progressive, Techno",
+"bitrate": 192,
+"clicks": 14
+},
+{
+"id": "b94b5e28-8fb4-445f-81c3-ad8526fc34b9",
+"name": "ProgressiveUA",
+"url": "http://92.5.38.24:8000/radio.mp3",
+"hls": false,
+"icon": "",
+"country": "UA",
+"tags": "Deep ו-Progressive House",
+"bitrate": 320,
+"clicks": 14
+},
+{
+"id": "e0ca736a-0930-423d-a3dd-518350f81d29",
+"name": "Radio Ozora",
+"url": "https://trance.out.airtime.pro/trance_a",
+"hls": false,
+"icon": "",
+"country": "HU",
+"tags": "פסייטראנס מפסטיבל אוזורה",
+"bitrate": 192,
+"clicks": 3
+},
+{
+"id": "354fa604-a85f-4542-8767-9e7a0bc949ce",
+"name": "Psyndora Psytrance",
+"url": "https://cast.magicstreams.gr/sc/psyndora/stream",
+"hls": false,
+"icon": "https://www.psyndora.com/images/favicon-192x192.png",
+"country": "GR",
+"tags": "פסייטראנס",
+"bitrate": 128,
+"clicks": 19
+},
+{
+"id": "1f62c7ee-e712-48c3-b493-f69a951ac84f",
+"name": "Bluffphonica",
+"url": "https://bluffphonica.stream.laut.fm/bluffphonica",
+"hls": false,
+"icon": "",
+"country": "AT",
+"tags": "Forest ו-Psytrance",
+"bitrate": 128,
+"clicks": 1
+},
+{
+"id": "0324180d-596a-4b6b-a486-67e606e23d36",
+"name": "Joint Radio Beat",
+"url": "https://jointil.com/stream-beat",
+"hls": false,
+"icon": "https://www.jointil.com/broadcast/images/joint.radio350X350.png",
+"country": "IL",
+"tags": "טראנס ואלקטרוני",
+"bitrate": 320,
+"clicks": 14
+},
+{
+"id": "manual-psystation",
+"name": "PsyStation - Classic Goa Psy Trance",
+"url": "https://play.adtonos.com/psystation-classic-goa-psy-trance",
+"hls": false,
+"icon": "",
+"country": "DE",
+"tags": "גואה ופסייטראנס קלאסי",
+"bitrate": 0,
+"clicks": 0
+}
 ]
 }
 }

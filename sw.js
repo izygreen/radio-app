@@ -1,6 +1,6 @@
 // Minimal service worker: makes the app installable and opens the shell offline.
 // Station lists and podcasts always come fresh from the network when online.
-const CACHE = 'galim-v1';
+const CACHE = 'galim-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
