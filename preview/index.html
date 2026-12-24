@@ -1285,7 +1285,6 @@ f(); renderSides(); syncNow();
       <g id="pzLeds"></g>
       <path d="M450 652 L1150 652 L1170 900 L430 900 Z" fill="#030207"/>
       <line x1="452" y1="676" x2="1148" y2="676" class="strip"/>
-      <text x="800" y="760" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="800" font-size="26" letter-spacing="14" fill="rgba(255,255,255,.16)">LINE TEAM FAB28</text>
     </svg>
     <div class="pz-fog"></div>
     <svg class="pz-crowd pzb" id="pzBack" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"></svg>
@@ -1309,7 +1308,7 @@ f(); renderSides(); syncNow();
   const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', P = $('party');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rnd = 7; const R = ()=> (rnd = (rnd * 16807) % 2147483647) / 2147483647;
-  function crowd(svg, n, base, sc, fill){
+  function crowd(svg, n, base, sc, fill, armsOk){
     let h = '';
     for (let i=0;i<n;i++){
       const x = (i + .5) * 1600 / n + (R()-.5) * 40, y = base + (R()-.5) * 18, s = sc * (.88 + R()*.24), d = -(R()*1.2).toFixed(2);
@@ -1317,7 +1316,7 @@ f(); renderSides(); syncNow();
       const up = R();
       const arm = (side)=>{ const sx = x + side*30*s, sy = y + 44*s, ex = x + side*(30 + R()*28)*s, ey = y - (55 + R()*45)*s;
         return `<g class="a" style="animation-delay:${(-(R()*2)).toFixed(2)}s"><path d="M${sx} ${sy} Q${sx + side*16*s} ${(sy+ey)/2} ${ex} ${ey}" stroke="${fill}" stroke-width="${16*s}" stroke-linecap="round" fill="none"/></g>`; };
-      if (up < .2) arms = arm(-1) + arm(1); else if (up < .45) arms = arm(R() < .5 ? -1 : 1);
+      if (!armsOk) arms = ''; else if (up < .2) arms = arm(-1) + arm(1); else if (up < .45) arms = arm(R() < .5 ? -1 : 1);
       h += `<g class="p" style="animation-delay:${d}s">${arms}<ellipse cx="${x}" cy="${y}" rx="${17*s}" ry="${20*s}" fill="${fill}"/>`+
            `<path d="M${x-44*s} 320 L${x-42*s} ${y+52*s} Q${x-38*s} ${y+28*s} ${x} ${y+24*s} Q${x+38*s} ${y+28*s} ${x+42*s} ${y+52*s} L${x+44*s} 320 Z" fill="${fill}"/></g>`;
     }
@@ -1327,8 +1326,8 @@ f(); renderSides(); syncNow();
     if (P.dataset.built) return; P.dataset.built = 1;
     let f = ''; for (let i=0;i<11;i++){ const x = -300 + i * 220; f += `<line x1="800" y1="560" x2="${x}" y2="-60"/>`; } $('pzFanG').innerHTML = f;
     let l = ''; for (let i=0;i<8;i++) l += `<rect class="led" x="${758 + i*11}" y="598" width="7" height="10" rx="1.5" style="animation-delay:${(-(i%4)*.12).toFixed(2)}s;opacity:${.35 + (i%3)*.2}"/>`; $('pzLeds').innerHTML = l;
-    crowd($('pzBack'), 24, 175, 1, '#0b0814');
-    crowd($('pzFront'), 13, 150, 1.85, '#000');
+    crowd($('pzBack'), 24, 175, 1, '#0b0814', true);
+    crowd($('pzFront'), 13, 200, 1.85, '#000', false);
   }
   const ICON_VOL = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
   const ICON_MUTE = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm15.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z"/></svg>';
