@@ -323,11 +323,6 @@
     .vrow{display:flex;align-items:center;gap:10px;width:100%}
     .vrow input{flex:1;accent-color:var(--pink);min-width:0}
     .vrow .cbtn.mute{width:44px;height:44px;flex:none}
-    .sleep2{width:100%}
-    .sleep2 p{margin:0 0 7px;font-size:13px;font-weight:700}
-    .sleep2 div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-    .sleep2 button{padding:8px 0;border-radius:11px;background:rgba(255,255,255,.09);font-size:12.5px;font-weight:700}
-    .sleep2 button.on{background:var(--grad)}
   }
   @media (min-width:1400px) and (max-height:820px){ .team .clk{font-size:44px} .team .nm2{font-size:24px} .bigdisc{width:min(150px,18vh)} }
   @media (prefers-reduced-motion:reduce){.team .nm2,.bigdisc::after{animation:none!important}}
@@ -429,7 +424,6 @@
     <div class="sn" id="sName">בחרו תחנה</div><div class="ss" id="sSub"></div>
     <canvas id="sideWave" aria-hidden="true"></canvas>
     <div class="vrow"><button class="cbtn mute" id="sMute" aria-label="השתקה"></button><input type="range" id="sVol" min="0" max="1" step="0.01" aria-label="עוצמה"></div>
-    <div class="sleep2"><p>😴 טיימר שינה</p><div id="sSleep"><button data-m="0" class="on">כבוי</button><button data-m="15">15 דק׳</button><button data-m="30">30 דק׳</button><button data-m="60">שעה</button></div></div>
   </div>
 </aside>
 <div class="toast" id="toast"></div>
@@ -973,17 +967,6 @@ $('sMute').onclick = ()=>$('mute').click();
 const sv = $('sVol'); sv.value = audio.volume;
 sv.oninput = ()=>{ audio.volume = +sv.value; $('vol').value = sv.value; store.set('vol', audio.volume); };
 audio.addEventListener('volumechange', ()=>{ sv.value = audio.volume; });
-/* sleep timer */
-let sleepT = null;
-$('sSleep').addEventListener('click', e=>{
-  const b = e.target.closest('[data-m]'); if (!b) return;
-  document.querySelectorAll('#sSleep button').forEach(x=>x.classList.toggle('on', x===b));
-  clearTimeout(sleepT); const m = +b.dataset.m;
-  if (m){ sleepT = setTimeout(()=>{ if (state==='playing'||state==='loading'||state==='reconnect') toggle();
-      document.querySelectorAll('#sSleep button').forEach(x=>x.classList.toggle('on', x.dataset.m==='0')); toast('טיימר השינה כיבה את הרדיו'); }, m*60000);
-    toast(`הרדיו ייכבה בעוד ${m===60?'שעה':m+' דקות'}`); }
-  else toast('טיימר השינה כבוי');
-});
 /* big clock */
 const clk = ()=>{ const d = new Date();
   $('sClock').textContent = d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
