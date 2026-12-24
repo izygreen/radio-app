@@ -27,7 +27,7 @@
 {
 "id": "c2b724db-9ddb-41e2-b190-324014c55467",
 "name": "Kan Bet",
-"url": "https://28563.live.streamtheworld.com/KAN_BET.mp3",
+"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_BET.mp3",
 "hls": false,
 "icon": "https://www.kan.org.il/media/wgtfcyp2/%D7%91-%D7%9C%D7%95%D7%92%D7%95-%D7%9C%D7%91%D7%9F-2.svg",
 "country": "IL",
@@ -49,7 +49,7 @@
 {
 "id": "e8c19fc3-7409-4999-a9dd-b3d81cf934ed",
 "name": "KAN Gimel כאן גימל",
-"url": "https://27873.live.streamtheworld.com/KAN_GIMMEL.mp3",
+"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_GIMMEL.mp3",
 "hls": false,
 "icon": "",
 "country": "IL",
@@ -315,7 +315,7 @@
 {
 "id": "c2b724db-9ddb-41e2-b190-324014c55467",
 "name": "Kan Bet",
-"url": "https://28563.live.streamtheworld.com/KAN_BET.mp3",
+"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_BET.mp3",
 "hls": false,
 "icon": "https://www.kan.org.il/media/wgtfcyp2/%D7%91-%D7%9C%D7%95%D7%92%D7%95-%D7%9C%D7%91%D7%9F-2.svg",
 "country": "IL",
@@ -337,7 +337,7 @@
 {
 "id": "e8c19fc3-7409-4999-a9dd-b3d81cf934ed",
 "name": "KAN Gimel כאן גימל",
-"url": "https://27873.live.streamtheworld.com/KAN_GIMMEL.mp3",
+"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_GIMMEL.mp3",
 "hls": false,
 "icon": "",
 "country": "IL",
@@ -4886,6 +4886,17 @@
 ],
 "genre_80s": [
 {
+"id": "new-u80s",
+"name": "SomaFM Underground 80s",
+"url": "https://ice5.somafm.com/u80s-128-mp3",
+"hls": false,
+"icon": "",
+"country": "US",
+"tags": "80s, synthpop",
+"bitrate": 128,
+"clicks": 0
+},
+{
 "id": "c4077677-dc2f-11e9-a8ba-52543be04c81",
 "name": "Heart 80s",
 "url": "https://media-ssl.musicradio.com/Heart80sMP3",
@@ -8533,6 +8544,28 @@
 ],
 "party": [
 {
+"id": "new-beatblender",
+"name": "SomaFM Beat Blender",
+"url": "https://ice5.somafm.com/beatblender-128-mp3",
+"hls": false,
+"icon": "",
+"country": "US",
+"tags": "deep house",
+"bitrate": 128,
+"clicks": 0
+},
+{
+"id": "new-poptron",
+"name": "SomaFM PopTron",
+"url": "https://ice5.somafm.com/poptron-128-mp3",
+"hls": false,
+"icon": "",
+"country": "US",
+"tags": "electropop, dance",
+"bitrate": 128,
+"clicks": 0
+},
+{
 "id": "af6f51b1-0ca9-11ea-a87e-52543be04c81",
 "name": "Intense Radio - We love Dance 256K",
 "url": "https://secure.live-streams.nl/main",
@@ -9307,6 +9340,17 @@
 ],
 "p_house": [
 {
+"id": "new-beatblender",
+"name": "SomaFM Beat Blender",
+"url": "https://ice5.somafm.com/beatblender-128-mp3",
+"hls": false,
+"icon": "",
+"country": "US",
+"tags": "deep house",
+"bitrate": 128,
+"clicks": 0
+},
+{
 "id": "af6f51b1-0ca9-11ea-a87e-52543be04c81",
 "name": "Intense Radio - We love Dance 256K",
 "url": "https://secure.live-streams.nl/main",
@@ -9638,6 +9682,17 @@
 }
 ],
 "p_hits": [
+{
+"id": "new-poptron",
+"name": "SomaFM PopTron",
+"url": "https://ice5.somafm.com/poptron-128-mp3",
+"hls": false,
+"icon": "",
+"country": "US",
+"tags": "electropop, dance",
+"bitrate": 128,
+"clicks": 0
+},
 {
 "id": "caaa4c5a-16c8-11e9-a80b-52543be04c81",
 "name": "Chocolate FM",
@@ -10595,7 +10650,7 @@
 {
 "id": "e8c19fc3-7409-4999-a9dd-b3d81cf934ed",
 "name": "KAN Gimel כאן גימל",
-"url": "https://27873.live.streamtheworld.com/KAN_GIMMEL.mp3",
+"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_GIMMEL.mp3",
 "hls": false,
 "icon": "",
 "country": "IL",
@@ -10606,7 +10661,7 @@
 {
 "id": "c2b724db-9ddb-41e2-b190-324014c55467",
 "name": "Kan Bet",
-"url": "https://28563.live.streamtheworld.com/KAN_BET.mp3",
+"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_BET.mp3",
 "hls": false,
 "icon": "https://www.kan.org.il/media/wgtfcyp2/%D7%91-%D7%9C%D7%95%D7%92%D7%95-%D7%9C%D7%91%D7%9F-2.svg",
 "country": "IL",
@@ -11310,17 +11365,6 @@
 "tags": "טראנס ואלקטרוני",
 "bitrate": 320,
 "clicks": 14
-},
-{
-"id": "manual-psystation",
-"name": "PsyStation - Classic Goa Psy Trance",
-"url": "https://play.adtonos.com/psystation-classic-goa-psy-trance",
-"hls": false,
-"icon": "",
-"country": "DE",
-"tags": "גואה ופסייטראנס קלאסי",
-"bitrate": 0,
-"clicks": 0
 }
 ]
 }
