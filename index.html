@@ -202,41 +202,6 @@
   .toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);background:#fff;color:#1a0b2e;font-weight:700;
     padding:12px 20px;border-radius:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  /* ---- Line team banner ---- */
-  .lt{position:relative;overflow:hidden;border-radius:26px;margin:0 0 16px;padding:16px 20px 18px;direction:ltr;text-align:center;
-    background:linear-gradient(120deg,#1a0b3d 0%,#3a0f5e 45%,#5c1450 100%);isolation:isolate;
-    box-shadow:0 12px 34px rgba(124,92,255,.35), inset 0 0 0 1px rgba(255,255,255,.10)}
-  .lt::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;z-index:-1;
-    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--orange),var(--cyan));background-size:300% 100%;
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-    animation:ltb 6s linear infinite}
-  @keyframes ltb{to{background-position:300% 0}}
-  .lt svg.w{position:absolute;inset:auto 0 0 0;width:100%;height:58%;z-index:-1;opacity:.55}
-  .lt .by{font-size:11px;font-weight:500;letter-spacing:.6px;color:rgba(255,255,255,.72);margin-bottom:4px}
-  .lt .by b{font-weight:700;color:#fff}
-  .lt .nm{font-size:clamp(24px,7.4vw,46px);font-weight:900;line-height:1.05;letter-spacing:-.5px;white-space:nowrap;
-    background:linear-gradient(90deg,#fff 0%,#ffd1e4 35%,var(--orange) 70%,#fff 100%);background-size:200% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:lts 5s ease-in-out infinite alternate;
-    filter:drop-shadow(0 4px 14px rgba(255,61,139,.45))}
-  .lt .nm span{color:transparent}
-  @keyframes lts{to{background-position:100% 0}}
-  .lt .eq{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:16px;margin-top:8px}
-  .lt .eq i{width:4px;border-radius:2px;background:var(--grad);animation:lte 1s ease-in-out infinite alternate}
-  .lt .eq i:nth-child(odd){animation-duration:.7s}.lt .eq i:nth-child(3n){animation-duration:1.3s}
-  @keyframes lte{from{height:4px}to{height:16px}}
-  @media (prefers-reduced-motion:reduce){.lt::before,.lt .nm,.lt .eq i{animation:none}.lt .eq i{height:10px}}
-
-  .cbtn.mute{background:transparent;border:1.5px solid var(--glass-2)}
-  .cbtn.mute.on{background:var(--pink);border-color:var(--pink)}
-  @media (max-width:420px){
-    .player{gap:8px;padding:10px}
-    .player .ico{width:44px;height:44px}
-    .ctrls{gap:4px}
-    .player .cbtn:not(.big){width:36px;height:36px}
-    .player .cbtn.big{width:50px;height:50px}
-    .player .cbtn svg{width:20px;height:20px}
-  }
 </style>
 </head>
 <body>
@@ -259,21 +224,12 @@
 </header>
 
 <main>
-  <section class="lt" aria-label="Line team FAB28">
-    <svg class="w" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 40 Q50 10 100 35 T200 32 T300 30 T400 28 V60 H0Z" fill="rgba(255,61,139,.35)"/>
-      <path d="M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z" fill="rgba(124,92,255,.45)"/>
-    </svg>
-    <div class="by">created by <b>Izhar Shatzky Green</b></div>
-    <div class="nm">Line team FAB28</div>
-    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </section>
   <section class="hero" id="hero">
     <div class="ico" id="hIco">♪</div>
     <div class="hero-m">
       <div class="hero-k" id="hK">מה שומעים עכשיו?</div>
       <div class="hero-n" id="hName">בחרו תחנה ותתחילו לזוז</div>
-      <div class="hero-s" id="hSub"></div>
+      <div class="hero-s" id="hSub">מוזיקה בעברית, אנגלית וספרדית · בלי פרסומות באפליקציה</div>
     </div>
     <button class="play-xl" id="hPlay" aria-label="נגן/השהה"></button>
   </section>
@@ -296,7 +252,6 @@
     <button class="cbtn" id="prev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
     <button class="cbtn big" id="play" aria-label="נגן/השהה"></button>
     <button class="cbtn" id="next" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-    <button class="cbtn mute" id="mute" aria-label="השתקה" aria-pressed="false"></button>
   </div>
   <input class="vol" id="vol" type="range" min="0" max="1" step="0.01" aria-label="עוצמה">
 </div>
@@ -815,12 +770,5 @@ const last = store.get('last', null);
 if (last){ current = last; document.body.classList.toggle('ep-mode', last.kind==='ep'); updateNow(); setState('paused'); }
 showTab('il');
 </script>
-<script>{const n=document.querySelector('.lt .nm');const fit=()=>{if(!n)return;n.style.fontSize='';let s=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&s>16){s-=1;n.style.fontSize=s+'px';}};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);}</script>
-<script>{const a=document.getElementById('audio'),b=document.getElementById('mute');
-const on='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
-const off='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm18.7 1.1-1.4-1.4L18 11l-2.3-2.3-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4L18 13.8l2.3 2.3 1.4-1.4-2.3-2.3z"/></svg>';
-let m=false;try{m=localStorage.getItem('muted')==='1'}catch(e){}
-const draw=()=>{a.muted=m;b.innerHTML=m?off:on;b.classList.toggle('on',m);b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',m?'ביטול השתקה':'השתקה');};
-b.onclick=()=>{m=!m;try{localStorage.setItem('muted',m?'1':'0')}catch(e){}draw();};draw();}</script>
 </body>
 </html>
