@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה 6 · גלים רדיו</title>
+<title>הדמיה 7 · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 <link rel="icon" href="../icon-192.png">
@@ -280,10 +280,61 @@
   .player .cbtn.mute{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.35)}
   .player .cbtn.mute.on{background:var(--pink);border-color:var(--pink);box-shadow:0 0 18px rgba(255,46,136,.6)}
   @media (prefers-reduced-motion:reduce){.hero .ico::after,.player .ico::after{animation:none!important}}
+  /* ===== side panels on wide computer screens ===== */
+  .side{display:none}
+  @media (min-width:1400px){
+    .top,nav,main{max-width:min(1200px, calc(100vw - 700px))}
+    .lt{display:none}
+    .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:18px;bottom:112px;width:310px;z-index:15;overflow:hidden}
+    .side-r{right:20px}.side-l{left:20px}
+    .panel{background:rgba(20,10,44,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:16px;min-height:0}
+    .panel h3{margin:0 0 10px;font-size:16px;font-weight:900}
+    .panel h3 small{font-weight:500;color:var(--muted);font-size:12px;margin-inline-start:6px}
+    .plist{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+    .side-r .panel{display:flex;flex-direction:column}
+    .side-r .panel:first-child{flex:1 1 60%}.side-r .panel:last-child{flex:1 1 40%}
+    .pitem{display:flex;align-items:center;gap:10px;padding:7px;border-radius:14px;text-align:right;width:100%;border:1px solid transparent}
+    .pitem:hover{background:var(--glass-2)}
+    .pitem.on{border-color:transparent;background:linear-gradient(100deg,#2a1152,#3a0f38) padding-box,var(--neon) border-box}
+    .pitem .ico{width:40px;height:40px;border-radius:12px;font-size:16px}
+    .pitem span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:14px}
+    .pempty{color:var(--muted);font-size:13px;line-height:1.5}
+    /* team corner */
+    .team{text-align:center;direction:ltr;padding:18px 12px;border:1.5px solid transparent;
+      background:linear-gradient(150deg,#1d0f45,#12082b 55%,#2a0a2e) padding-box,var(--neon) border-box;box-shadow:0 0 30px rgba(123,77,255,.35)}
+    .team .clk{font-size:58px;font-weight:900;line-height:1;letter-spacing:1px;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(34,227,255,.45)}
+    .team .dt{color:var(--muted);font-size:13px;margin:6px 0 12px;direction:rtl}
+    .team .nm2{font-size:30px;font-weight:900;text-transform:uppercase;white-space:nowrap;line-height:1.1;
+      background:linear-gradient(90deg,#22e3ff,#a98bff,#ff5aa3,#ffc15a,#22e3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+      animation:shine2 6s linear infinite;filter:drop-shadow(0 0 14px rgba(123,77,255,.6))}
+    @keyframes shine2{to{background-position:-200% 0}}
+    .team .by2{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+    .team .by2 b{color:#fff}
+    /* now playing panel */
+    .now{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden;position:relative}
+    .bigdisc{width:min(190px,22vh);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b12 0 2px,#1c1c28 3px 4px);
+      display:grid;place-items:center;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.05)}
+    .bigdisc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 30deg,rgba(255,255,255,.18) 50deg,transparent 75deg 210deg,rgba(255,255,255,.13) 232deg,transparent 260deg)}
+    .is-playing .bigdisc::after{animation:spin 2.8s linear infinite}
+    .bigdisc .ico{width:50%;height:50%;border-radius:50%;font-size:30px;position:relative;z-index:1}
+    .now .sn{font-size:19px;font-weight:900;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .now .ss{color:var(--muted);font-size:13px;margin-top:-6px}
+    #sideWave{width:100%;height:44px;flex:none}
+    .vrow{display:flex;align-items:center;gap:10px;width:100%}
+    .vrow input{flex:1;accent-color:var(--pink);min-width:0}
+    .vrow .cbtn.mute{width:44px;height:44px;flex:none}
+    .sleep2{width:100%}
+    .sleep2 p{margin:0 0 7px;font-size:13px;font-weight:700}
+    .sleep2 div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .sleep2 button{padding:8px 0;border-radius:11px;background:rgba(255,255,255,.09);font-size:12.5px;font-weight:700}
+    .sleep2 button.on{background:var(--grad)}
+  }
+  @media (min-width:1400px) and (max-height:820px){ .team .clk{font-size:44px} .team .nm2{font-size:24px} .bigdisc{width:min(150px,18vh)} }
+  @media (prefers-reduced-motion:reduce){.team .nm2,.bigdisc::after{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="mock-tag">הדמיה 6</div>
+<div class="mock-tag">הדמיה 7</div>
 <header>
   <div class="top">
     <div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div><b>גלים<span>.</span></b></div>
@@ -367,6 +418,20 @@
   <div class="car-favs" id="carFavs"></div>
 </div>
 
+<aside class="side side-r" aria-label="מועדפים ואחרונות">
+  <div class="panel"><h3>❤️ המועדפים שלי <small id="sFavN"></small></h3><div class="plist" id="sFavs"></div></div>
+  <div class="panel"><h3>🕘 שמעת לאחרונה</h3><div class="plist" id="sRecent"></div></div>
+</aside>
+<aside class="side side-l" aria-label="פינת הצוות ומה מתנגן">
+  <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div><div class="nm2">Line team FAB28</div><div class="by2">created by <b>Izhar Shatzky Green</b></div></div>
+  <div class="panel now">
+    <div class="bigdisc"><div class="ico" id="sIco">♪</div></div>
+    <div class="sn" id="sName">בחרו תחנה</div><div class="ss" id="sSub"></div>
+    <canvas id="sideWave" aria-hidden="true"></canvas>
+    <div class="vrow"><button class="cbtn mute" id="sMute" aria-label="השתקה"></button><input type="range" id="sVol" min="0" max="1" step="0.01" aria-label="עוצמה"></div>
+    <div class="sleep2"><p>😴 טיימר שינה</p><div id="sSleep"><button data-m="0" class="on">כבוי</button><button data-m="15">15 דק׳</button><button data-m="30">30 דק׳</button><button data-m="60">שעה</button></div></div>
+  </div>
+</aside>
 <div class="toast" id="toast"></div>
 <audio id="audio" preload="none"></audio>
 
@@ -875,5 +940,67 @@ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r
 [['rgba(34,227,255,.55)',1,0],['rgba(123,77,255,.6)',1.5,2],['rgba(255,46,136,.6)',2.1,4]].forEach(([col,k,p])=>{x.beginPath();x.moveTo(0,h);
 for(let i=0;i<=w;i+=6)x.lineTo(i,h*.55+Math.sin(i/w*6.28*k+t*2+p)*h*(on?.22:.06));x.lineTo(w,h);x.fillStyle=col;x.globalAlpha=.55;x.fill();x.globalAlpha=1;});}
 if(!still)requestAnimationFrame(f);}f();}</script>
+<script>
+{
+const wide = matchMedia('(min-width:1400px)');
+/* recent stations: a new key, so nothing stored before changes */
+let recent = store.get('recent', []);
+function pushRecent(s){ if (!s || s.kind==='ep') return; recent = [s, ...recent.filter(x=>x.id!==s.id)].slice(0, 12); store.set('recent', recent); }
+function item(s, i, key){ return `<button class="pitem ${current&&current.id===s.id?'on':''}" data-${key}="${i}"><div class="ico">${icoHTML(s)}</div><span>${esc(s.name)}</span></button>`; }
+function renderSides(){
+  const f = playable(favs);
+  $('sFavN').textContent = f.length ? f.length+' תחנות' : '';
+  $('sFavs').innerHTML = f.length ? f.map((s,i)=>item(s,i,'sf')).join('') : '<div class="pempty">לחצו ♥ ליד תחנה, והיא תופיע כאן. אפשר להחליף תחנה בלחיצה בלי לגלול.</div>';
+  const r = playable(recent);
+  $('sRecent').innerHTML = r.length ? r.map((s,i)=>item(s,i,'sr')).join('') : '<div class="pempty">התחנות שתשמעו יופיעו כאן.</div>';
+  $('sFavs').onclick = e=>{ const b=e.target.closest('[data-sf]'); if(b){ fails=0; play(f[+b.dataset.sf], f); } };
+  $('sRecent').onclick = e=>{ const b=e.target.closest('[data-sr]'); if(b){ fails=0; play(r[+b.dataset.sr], r); } };
+}
+function syncNow(){
+  const s = current;
+  $('sName').textContent = s ? s.name : 'בחרו תחנה';
+  $('sSub').textContent = $('pSub').textContent;
+  $('sIco').innerHTML = s ? icoHTML(s) : '♪';
+  $('sMute').innerHTML = $('mute').innerHTML; $('sMute').classList.toggle('on', $('mute').classList.contains('on'));
+}
+const _play = play; play = function(s, list){ _play(s, list); pushRecent(s); renderSides(); };
+const _updateNow = updateNow; updateNow = function(){ _updateNow(); syncNow(); };
+const _setState = setState; setState = function(st){ _setState(st); syncNow(); };
+const _toggleFav = toggleFav; toggleFav = function(s){ _toggleFav(s); renderSides(); };
+new MutationObserver(syncNow).observe($('mute'), {attributes:true, childList:true});
+$('sMute').onclick = ()=>$('mute').click();
+/* one volume for both sliders */
+const sv = $('sVol'); sv.value = audio.volume;
+sv.oninput = ()=>{ audio.volume = +sv.value; $('vol').value = sv.value; store.set('vol', audio.volume); };
+audio.addEventListener('volumechange', ()=>{ sv.value = audio.volume; });
+/* sleep timer */
+let sleepT = null;
+$('sSleep').addEventListener('click', e=>{
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  document.querySelectorAll('#sSleep button').forEach(x=>x.classList.toggle('on', x===b));
+  clearTimeout(sleepT); const m = +b.dataset.m;
+  if (m){ sleepT = setTimeout(()=>{ if (state==='playing'||state==='loading'||state==='reconnect') toggle();
+      document.querySelectorAll('#sSleep button').forEach(x=>x.classList.toggle('on', x.dataset.m==='0')); toast('טיימר השינה כיבה את הרדיו'); }, m*60000);
+    toast(`הרדיו ייכבה בעוד ${m===60?'שעה':m+' דקות'}`); }
+  else toast('טיימר השינה כבוי');
+});
+/* big clock */
+const clk = ()=>{ const d = new Date();
+  $('sClock').textContent = d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  $('sDate').textContent = d.toLocaleDateString('he-IL',{weekday:'long', day:'numeric', month:'long'}); };
+clk(); setInterval(clk, 10000);
+/* waves in the side panel */
+const c = $('sideWave'); let t = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function f(){ if (wide.matches){ const on = document.body.classList.contains('is-playing'); if (on) t += .035;
+    const r = c.getBoundingClientRect(), d = devicePixelRatio||1;
+    if (r.width){ if (c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){ c.width=Math.round(r.width*d); c.height=Math.round(r.height*d); }
+      const x = c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,r.width,r.height); const w=r.width, h=r.height;
+      [['rgba(34,227,255,.55)',1,0],['rgba(123,77,255,.6)',1.5,2],['rgba(255,46,136,.6)',2.1,4]].forEach(([col,k,p])=>{ x.beginPath(); x.moveTo(0,h);
+        for (let i=0;i<=w;i+=5) x.lineTo(i, h*.5+Math.sin(i/w*6.28*k+t*2+p)*h*(on?.35:.08)); x.lineTo(w,h); x.fillStyle=col; x.globalAlpha=.55; x.fill(); x.globalAlpha=1; }); } }
+  if (!still) requestAnimationFrame(f); }
+f(); renderSides(); syncNow();
+}
+</script>
 </body>
+
 </html>
