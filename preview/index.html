@@ -1338,7 +1338,8 @@ f(); renderSides(); syncNow();
     $('pdName').textContent = s ? s.name : 'בחרו תחנה';
     $('pdSub').textContent = s ? (s.tags || '').split(/\s*[,·]\s*/).filter(Boolean).slice(0,3).join(' · ') : '';
     $('pdK').textContent = state==='playing' ? 'בשידור חי' : state==='loading' || state==='reconnect' ? 'מתחבר' : 'מושהה';
-    $('pdPlay').innerHTML = $('play').innerHTML;
+    const on = state==='playing' || state==='loading' || state==='reconnect';
+    $('pdPlay').innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
     const a = $('audio'); $('pdMute').innerHTML = a && a.muted ? ICON_MUTE : ICON_VOL;
   }
   let wl = null;
