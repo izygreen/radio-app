@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06040f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>גלים רדיו</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0620; --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.11); --line:rgba(255,255,255,.09);
+    --text:#fff; --muted:#a99fc9;
+    --pink:#ff3d8b; --orange:#ff9a3d; --violet:#7c5cff; --cyan:#2ee6d6;
+    --grad:linear-gradient(135deg,var(--pink),var(--orange));
+    --grad-2:linear-gradient(135deg,var(--violet),var(--pink));
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;color:var(--text);font-family:Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;max-width:100%}
+  body{background:var(--bg);min-height:100vh;padding-bottom:130px;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(40% 35% at 85% 5%, rgba(124,92,255,.45), transparent 70%),
+      radial-gradient(35% 30% at 5% 30%, rgba(255,61,139,.32), transparent 70%),
+      radial-gradient(40% 35% at 60% 95%, rgba(255,154,61,.22), transparent 70%);
+    animation:drift 22s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate(-4%,3%) scale(1.08)}}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+  header{position:sticky;top:0;z-index:10;padding:14px 16px 0;
+    background:linear-gradient(var(--bg) 60%, rgba(11,6,32,.0));backdrop-filter:blur(6px)}
+  .top{display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;
+    box-shadow:0 6px 20px rgba(255,61,139,.45)}
+  .logo-mark svg{width:24px;height:24px}
+  .logo b{font-size:23px;font-weight:900;letter-spacing:-.5px}
+  .logo b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);
+    border-radius:999px;padding:0 16px;transition:border-color .2s}
+  .search:focus-within{border-color:var(--pink)}
+  .search svg{width:18px;height:18px;opacity:.6;flex:none}
+  .search input{flex:1;width:100%;background:none;border:0;outline:0;color:var(--text);padding:12px 0;font:inherit;font-size:16px;min-width:0}
+  .search input::placeholder{color:var(--muted)}
+  .carbtn{background:var(--grad-2);font-weight:700;border-radius:999px;padding:11px 18px;white-space:nowrap;
+    box-shadow:0 6px 20px rgba(124,92,255,.4)}
+  nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none;max-width:1200px;margin:0 auto}
+  nav::-webkit-scrollbar{display:none}
+  nav button{padding:10px 18px;border-radius:999px;background:var(--glass);white-space:nowrap;font-weight:700;
+    border:1px solid var(--line);transition:transform .15s}
+  nav button:active{transform:scale(.95)}
+  nav button.on{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgba(255,61,139,.35)}
+
+  main{padding:6px 16px 16px;max-width:1200px;margin:0 auto}
+  .hero{display:flex;align-items:center;gap:18px;padding:18px;border-radius:26px;margin-bottom:18px;
+    background:var(--glass);border:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:var(--hero-img,none) center/cover;filter:blur(40px) saturate(1.6);opacity:.35;z-index:-1}
+  .hero .ico{width:92px;height:92px;border-radius:22px;font-size:36px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .hero-k{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--orange);text-transform:uppercase}
+  .hero-n{font-size:clamp(20px,4vw,30px);font-weight:900;line-height:1.15;margin:4px 0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .hero-s{color:var(--muted);font-size:14px}
+  .hero-m{flex:1;min-width:0}
+  .hero .play-xl{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none;
+    box-shadow:0 8px 24px rgba(255,61,139,.5)}
+  .hero .play-xl svg{width:30px;height:30px;fill:#fff}
+
+  .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 2px 12px}
+  .section-h h2{margin:0;font-size:22px;font-weight:900}
+  .note{color:var(--muted);font-size:14px;margin:0 2px 14px;line-height:1.5}
+  .chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips[hidden]{display:none}
+  .chips button{padding:8px 15px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;white-space:nowrap;font-weight:500}
+  .chips button.on{background:#fff;color:#1a0b2e;font-weight:800;border-color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .st{display:flex;align-items:center;gap:13px;background:var(--glass);border:1px solid var(--line);border-radius:20px;
+    padding:11px;text-align:right;transition:transform .15s,background .15s,border-color .15s;min-height:78px;position:relative;cursor:pointer}
+  .st:hover{background:var(--glass-2);transform:translateY(-2px)}
+  .st.playing{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,61,139,.18),rgba(255,154,61,.10))}
+  .rank{position:absolute;top:-7px;right:-5px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--grad);
+    font-weight:900;font-size:13px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,61,139,.45);z-index:1}
+  .rank.gold{background:linear-gradient(135deg,#ffd84d,#ff9a3d);color:#3a1d00}
+  .ico{width:56px;height:56px;border-radius:15px;flex:none;background:var(--grad-2);
+    display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;overflow:hidden}
+  .ico img{width:100%;height:100%;object-fit:cover;background:#fff}
+  .meta{flex:1;min-width:0}
+  .name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+  .sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+  .fav{font-size:22px;padding:8px;color:rgba(255,255,255,.22);flex:none;transition:transform .2s,color .2s}
+  .mv{display:flex;flex-direction:column;gap:4px;flex:none}
+  .mv button{width:34px;height:28px;border-radius:9px;background:var(--glass-2);font-size:12px;color:#fff}
+  .mv button:disabled{opacity:.25;cursor:default}
+  .fav.on{color:var(--orange);transform:scale(1.15)}
+  .eq{display:none;gap:3px;align-items:flex-end;height:18px;flex:none}
+  .st.playing.live .eq{display:flex}
+  .eq i{width:4px;border-radius:2px;background:var(--grad);animation:eq .9s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+  @keyframes eq{0%,100%{height:4px}50%{height:18px}}
+  /* podcasts */
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .pod{text-align:right;cursor:pointer;position:relative;transition:transform .15s}
+  .pod:hover{transform:translateY(-3px)}
+  .pod img,.pod .ph{width:100%;aspect-ratio:1;border-radius:20px;object-fit:cover;display:block;background:var(--grad-2);
+    box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .pod .rank{top:8px;right:8px}
+  .pod .name{margin-top:9px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:15px}
+  .pod .sub{margin-top:3px}
+  .show-h{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+  .show-h img{width:130px;height:130px;border-radius:22px;object-fit:cover;flex:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .show-h h3{margin:0 0 6px;font-size:clamp(20px,4vw,28px);font-weight:900;line-height:1.15}
+  .back{padding:9px 16px;border-radius:999px;background:var(--glass-2);font-weight:700;margin-bottom:14px}
+  .eps{display:flex;flex-direction:column;gap:10px}
+  .ep{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--glass);border:1px solid var(--line);cursor:pointer;text-align:right}
+  .ep:hover{background:var(--glass-2)}
+  .ep.playing{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,61,139,.18),rgba(255,154,61,.10))}
+  .ep .pbtn{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none}
+  .ep .pbtn svg{width:20px;height:20px;fill:#fff}
+  .ep .t{font-weight:700;line-height:1.35}
+  .ep .bar{height:4px;border-radius:2px;background:var(--glass-2);margin-top:8px;overflow:hidden}
+  .ep .bar i{display:block;height:100%;background:var(--grad)}
+  .seek{display:none;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted);direction:ltr}
+  body.ep-mode .seek{display:flex}
+  .seek input{flex:1;accent-color:var(--pink);min-width:0}
+  .seek button{font-size:12px;font-weight:800;padding:3px 7px;border-radius:8px;background:var(--glass-2);color:#fff}
+  @media (max-width:640px){ .show-h img{width:96px;height:96px} .pgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))} }
+  .empty,.loading{color:var(--muted);text-align:center;padding:50px 0;grid-column:1/-1}
+  .loading::before{content:"";display:block;width:34px;height:34px;margin:0 auto 12px;border-radius:50%;
+    border:3px solid var(--glass-2);border-top-color:var(--pink);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* floating player */
+  .player{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:1000px;margin:0 auto;
+    background:rgba(28,16,58,.82);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;
+    padding:10px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .player .ico{width:52px;height:52px;border-radius:14px}
+  .pmeta{flex:1;min-width:0}
+  .ctrls{display:flex;align-items:center;gap:6px}
+  .cbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass-2);transition:transform .12s}
+  .cbtn:active{transform:scale(.9)}
+  .cbtn svg{width:22px;height:22px;fill:currentColor}
+  .cbtn.big{width:56px;height:56px;background:var(--grad);box-shadow:0 6px 20px rgba(255,61,139,.5)}
+  .cbtn.big svg{width:28px;height:28px}
+  .vol{width:110px;accent-color:var(--pink)}
+  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-left:6px;vertical-align:middle}
+  .live-dot.on{background:#ff3d5a;box-shadow:0 0 0 0 rgba(255,61,90,.7);animation:ping 1.5s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(255,61,90,0)}100%{box-shadow:0 0 0 0 rgba(255,61,90,0)}}
+  @media (max-width:640px){
+    .vol{display:none} .logo b{display:none} .carbtn{padding:11px 13px}
+    .player .cbtn:not(.big){width:40px;height:40px} .hero .ico{width:72px;height:72px} .hero{padding:14px;gap:14px}
+    .hero .play-xl{width:54px;height:54px}
+  }
+
+  /* car mode: now playing + big controls on top, a large grid of favorites to tap */
+  .car{position:fixed;inset:0;z-index:50;background:#07031a;display:none;overflow:hidden;gap:12px;
+    grid-template-columns:1fr;grid-template-rows:auto auto auto auto 1fr;
+    grid-template-areas:"top" "now" "ctrls" "fh" "favs";
+    padding:calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
+  .car::before{content:"";position:absolute;inset:0;background:var(--car-img,none) center/cover;filter:blur(60px) saturate(1.8);opacity:.3;z-index:-1}
+  .car.show{display:grid}
+  .car-top{grid-area:top;display:flex;justify-content:space-between;align-items:center}
+  .car-top button{font-size:18px;padding:12px 22px;border-radius:999px;background:var(--glass-2);font-weight:700}
+  .clock{font-size:30px;font-weight:800;color:#fff;opacity:.75}
+  .car-now{grid-area:now;display:flex;align-items:center;gap:16px;min-width:0}
+  .car-now > div:last-child{min-width:0}
+  .car-now .ico{width:84px;height:84px;border-radius:22px;font-size:36px;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 12px 36px rgba(255,61,139,.35)}
+  .car-name{font-size:clamp(22px,5.5vw,36px);font-weight:900;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .car-sub{font-size:18px;color:var(--muted);margin-top:4px}
+  .car-ctrls{grid-area:ctrls;display:flex;justify-content:center;align-items:center;gap:clamp(18px,7vw,48px)}
+  .car-ctrls .cbtn{width:84px;height:84px}
+  .car-ctrls .cbtn svg{width:40px;height:40px}
+  .car-ctrls .cbtn.big{width:112px;height:112px}
+  .car-ctrls .cbtn.big svg{width:54px;height:54px}
+  .car-fh{grid-area:fh;font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .car-fh small{font-size:14px;font-weight:500;color:var(--muted)}
+  .car-favs{grid-area:favs;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;
+    overflow-y:auto;align-content:start;min-height:0;padding:2px 2px 6px;overscroll-behavior:contain}
+  .car-favs button{position:relative;min-height:128px;padding:14px 10px;border-radius:22px;background:var(--glass);border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17px;min-width:0}
+  .car-favs button:active{transform:scale(.96)}
+  .car-favs button.playing{border:2px solid var(--pink);background:rgba(255,61,139,.18)}
+  .car-favs .ico{width:68px;height:68px;border-radius:18px;flex:none}
+  .car-favs span{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .car-favs .num{position:absolute;top:8px;right:10px;font-size:13px;font-weight:800;color:var(--muted)}
+  @media (orientation:landscape){
+    .car{grid-template-columns:minmax(260px,38%) 1fr;grid-template-rows:auto auto 1fr;column-gap:20px;
+      grid-template-areas:"top fh" "now favs" "ctrls favs"}
+    .car-fh{align-self:center}
+    .car-ctrls{align-self:center}
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    .car-now .ico{width:64px;height:64px} .car-sub{font-size:15px}
+    .car-ctrls .cbtn{width:72px;height:72px} .car-ctrls .cbtn.big{width:96px;height:96px}
+    .car-favs{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))} .car-favs button{min-height:110px;padding:10px 8px;gap:6px} .car-favs .ico{width:56px;height:56px}
+  }
+  .toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);background:#fff;color:#1a0b2e;font-weight:700;
+    padding:12px 20px;border-radius:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---- Line team banner ---- */
+  .lt{position:relative;overflow:hidden;border-radius:26px;margin:0 0 16px;padding:16px 20px 18px;direction:ltr;text-align:center;
+    background:linear-gradient(120deg,#1a0b3d 0%,#3a0f5e 45%,#5c1450 100%);isolation:isolate;
+    box-shadow:0 12px 34px rgba(124,92,255,.35), inset 0 0 0 1px rgba(255,255,255,.10)}
+  .lt::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;z-index:-1;
+    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--orange),var(--cyan));background-size:300% 100%;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    animation:ltb 6s linear infinite}
+  @keyframes ltb{to{background-position:300% 0}}
+  .lt svg.w{position:absolute;inset:auto 0 0 0;width:100%;height:58%;z-index:-1;opacity:.55}
+  .lt .by{font-size:11px;font-weight:500;letter-spacing:.6px;color:rgba(255,255,255,.72);margin-bottom:4px}
+  .lt .by b{font-weight:700;color:#fff}
+  .lt .nm{font-size:clamp(24px,7.4vw,46px);font-weight:900;line-height:1.05;letter-spacing:-.5px;white-space:nowrap;
+    background:linear-gradient(90deg,#fff 0%,#ffd1e4 35%,var(--orange) 70%,#fff 100%);background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:lts 5s ease-in-out infinite alternate;
+    filter:drop-shadow(0 4px 14px rgba(255,61,139,.45))}
+  .lt .nm span{color:transparent}
+  @keyframes lts{to{background-position:100% 0}}
+  .lt .eq{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:16px;margin-top:8px}
+  .lt .eq i{width:4px;border-radius:2px;background:var(--grad);animation:lte 1s ease-in-out infinite alternate}
+  .lt .eq i:nth-child(odd){animation-duration:.7s}.lt .eq i:nth-child(3n){animation-duration:1.3s}
+  @keyframes lte{from{height:4px}to{height:16px}}
+  @media (prefers-reduced-motion:reduce){.lt::before,.lt .nm,.lt .eq i{animation:none}.lt .eq i{height:10px}}
+
+  .cbtn.mute{background:transparent;border:1.5px solid var(--glass-2)}
+  .cbtn.mute.on{background:var(--pink);border-color:var(--pink)}
+  @media (max-width:420px){
+    .player{gap:8px;padding:10px}
+    .player .ico{width:44px;height:44px}
+    .ctrls{gap:4px}
+    .player .cbtn:not(.big){width:36px;height:36px}
+    .player .cbtn.big{width:50px;height:50px}
+    .player .cbtn svg{width:20px;height:20px}
+  }
+  /* ===== new look (Line team FAB28) ===== */
+  :root{--bg:#06040f;--pink:#ff2e88;--orange:#ffa13d;--violet:#7b4dff;--cyan:#22e3ff;--muted:#b4acd6;
+    --grad:linear-gradient(135deg,#ff2e88,#ffa13d);--grad-2:linear-gradient(135deg,#7b4dff,#ff2e88);
+    --neon:linear-gradient(90deg,#22e3ff,#7b4dff,#ff2e88,#ffa13d);--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.1)}
+  body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
+  body::before{background:
+      radial-gradient(45% 35% at 90% 0%, rgba(123,77,255,.42), transparent 70%),
+      radial-gradient(40% 35% at 0% 35%, rgba(255,46,136,.3), transparent 70%),
+      radial-gradient(45% 35% at 80% 100%, rgba(11,188,214,.28), transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+  .brand{text-align:center;padding:calc(14px + env(safe-area-inset-top)) 16px 2px;direction:ltr}
+  .brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .brand small b{color:#fff;font-weight:700}
+  .brand h1{margin:2px 0 0;font-size:clamp(24px,7.6vw,40px);font-weight:900;line-height:1.15;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px;
+    background:linear-gradient(90deg,#22e3ff,#a98bff,#ff5aa3,#ffc15a,#22e3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;filter:drop-shadow(0 0 14px rgba(123,77,255,.55))}
+  @keyframes shine{to{background-position:-200% 0}}
+  header{padding:8px 16px 10px;background:linear-gradient(var(--bg) 75%,transparent)}
+  .top{max-width:720px}
+  .carbtn{background:linear-gradient(135deg,#7b4dff,#ff2e88);font-weight:800}
+  main{max-width:720px}
+  /* hero: neon frame, record disc, waves */
+  .hero{border:1.5px solid transparent;background:linear-gradient(150deg,#1d0f45,#12082b 55%,#2a0a2e) padding-box,var(--neon) border-box;
+    box-shadow:0 0 34px rgba(123,77,255,.38);border-radius:28px;padding:16px 16px 36px;isolation:isolate}
+  .hero::before{display:none}
+  #heroWave{position:absolute;left:0;bottom:0;width:100%;height:52px;z-index:0;pointer-events:none}
+  .hero > *:not(canvas){position:relative;z-index:1}
+  .hero .ico,.full .disc{border-radius:50%;background:repeating-radial-gradient(circle,#0b0b12 0 2px,#1c1c28 3px 4px);position:relative;box-shadow:0 8px 26px rgba(0,0,0,.55)}
+  .hero .ico{width:86px;height:86px;font-size:22px}
+  .hero .ico::after,.full .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 30deg,rgba(255,255,255,.18) 50deg,transparent 75deg 210deg,rgba(255,255,255,.13) 232deg,transparent 260deg)}
+  .is-playing .hero .ico::after,.is-playing .full .disc::after,.is-playing .player .ico::after{animation:spin 2.8s linear infinite}
+  .hero .ico img{width:54%;height:54%;border-radius:50%;position:relative;z-index:1}
+  .hero-k{color:#ff5c8a;font-size:11px;letter-spacing:.5px}
+  .hero-n{font-size:clamp(20px,5.6vw,28px)}
+  .hero .play-xl{box-shadow:0 6px 22px rgba(255,46,136,.55)}
+  /* favorites rail */
+  #rail:empty{display:none}
+  #rail h3{font-size:17px;font-weight:900;margin:0 2px 10px}
+  .rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:2px 16px}
+  .rail::-webkit-scrollbar{display:none}
+  .story{flex:none;width:70px;text-align:center}
+  .story .ring{width:64px;height:64px;border-radius:50%;padding:2.5px;background:var(--neon);margin:0 auto}
+  .story .ring .ico{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);font-size:20px}
+  .story small{display:block;font-size:11.5px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e7e2ff}
+  /* rows */
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:9px}
+  .st{border-radius:20px;padding:10px;min-height:72px}
+  .st .ico{width:52px;height:52px;border-radius:16px}
+  .st.playing{border-color:transparent;background:linear-gradient(100deg,#2a1152,#3a0f38) padding-box,var(--neon) border-box;box-shadow:0 0 22px rgba(255,46,136,.35)}
+  .eq i{background:var(--neon)}
+  .fav.on{color:var(--pink);text-shadow:0 0 12px var(--pink)}
+  .chips button.on{box-shadow:0 0 18px rgba(255,255,255,.35)}
+  /* podium for the top 3 */
+  .podium{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:3px}
+  .st.tile{flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:140px;min-height:0;padding:10px 6px;text-align:center;border:1px solid rgba(255,255,255,.18);overflow:hidden}
+  .st.tile:hover{transform:translateY(-2px)}
+  .st.tile.playing{outline:3px solid #fff;outline-offset:-3px;box-shadow:0 0 22px rgba(255,46,136,.45)}
+  .tile .n{position:absolute;top:7px;right:9px;font-size:13px;font-weight:900;background:rgba(0,0,0,.32);border-radius:999px;min-width:22px;line-height:22px}
+  .tile .tico{width:54px;height:54px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:24px;font-weight:900;background:rgba(0,0,0,.18);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .tile .tico img{width:100%;height:100%;object-fit:cover;background:#fff}
+  .tile b{font-size:13.5px;line-height:1.2;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  /* dock: mini player + bottom nav */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:560px;margin:0 auto;padding:26px 10px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,var(--bg) 34%)}
+  .player{position:static;max-width:none;margin:0 0 8px;background:rgba(36,18,74,.94);border:1px solid rgba(255,255,255,.16);border-radius:22px;
+    padding:8px 10px;gap:10px;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+  .player .ico{width:48px;height:48px;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b12 0 2px,#1c1c28 3px 4px);position:relative;font-size:16px}
+  .player .ico img{width:56%;height:56%;border-radius:50%}
+  .player .ico::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 30deg,rgba(255,255,255,.18) 50deg,transparent 75deg 210deg,rgba(255,255,255,.13) 232deg,transparent 260deg)}
+  .ctrls{gap:6px}
+  .ctrls #play{order:1}.ctrls #mute{order:2}.ctrls #next{order:3}.ctrls #prev{order:0}
+  .player .cbtn.big{width:50px;height:50px}
+  .cbtn.mute{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.35)}
+  .player .cbtn.mute{width:50px;height:50px}
+  .player .cbtn.mute svg,.full .cbtn.mute svg{width:28px;height:28px}
+  .cbtn.mute.on{background:var(--pink);border-color:var(--pink);box-shadow:0 0 18px rgba(255,46,136,.6)}
+  .vol{display:none}
+  #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;max-width:none;overflow:visible;padding:6px;
+    background:rgba(14,9,32,.96);border:1px solid var(--line);border-radius:22px}
+  #tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:16px;font-size:11.5px;font-weight:600;
+    color:var(--muted);background:none;border:0;box-shadow:none;white-space:nowrap}
+  #tabs button span{font-size:20px;line-height:1.2}
+  #tabs button.on{color:#fff;background:linear-gradient(135deg,rgba(123,77,255,.55),rgba(255,46,136,.55));box-shadow:none}
+  @media (max-width:420px){
+    .player{gap:8px;padding:8px}
+    .ctrls{gap:5px}
+    .ctrls #prev{display:none}
+    .player .cbtn:not(.big){width:42px;height:42px}
+    .player .cbtn.big,.player .cbtn.mute{width:48px;height:48px}
+    .player .ico{width:44px;height:44px}
+    .hero .ico{width:74px;height:74px}
+  }
+  /* full-screen player */
+  .full{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 60% at 50% 18%,#35146e,#0d0624 60%,#05030f);display:none;flex-direction:column;align-items:center;
+    padding:calc(14px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+  .full.show{display:flex}
+  .full > *{flex:none}
+  .ftop{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center}
+  .pill{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px}
+  .stage{position:relative;width:min(78vw,36vh,300px);aspect-ratio:1;margin:auto 0 0;display:grid;place-items:center}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  .full .disc{width:70%;height:70%;display:grid;place-items:center}
+  .full .disc .ico{width:52%;height:52%;border-radius:50%;background:var(--grad-2);font-size:clamp(24px,8vw,36px);position:relative;z-index:1}
+  .fn{font-size:26px;font-weight:900;text-align:center;margin-top:10px;max-width:440px;overflow-wrap:anywhere;line-height:1.2}
+  .fs{color:var(--muted);font-size:14px;margin-top:4px;text-align:center}
+  .fctrls{display:flex;align-items:center;gap:clamp(10px,4vw,24px);margin:18px 0 auto}
+  .fctrls .cbtn{width:60px;height:60px}.fctrls .cbtn svg{width:30px;height:30px}
+  .fctrls .cbtn.big{width:86px;height:86px}.fctrls .cbtn.big svg{width:44px;height:44px}
+  .sleep{width:100%;max-width:440px;margin-top:18px;padding:12px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+  .sleep p{font-size:14px;font-weight:700;margin:0 0 9px}
+  .sleep div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .sleep button{padding:10px 0;border-radius:12px;background:rgba(255,255,255,.09);font-size:13.5px;font-weight:700}
+  .sleep button.on{background:var(--grad)}
+  @media (prefers-reduced-motion:reduce){.brand h1,body::before,.hero .ico::after,.full .disc::after,.player .ico::after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="brand"><small>created by <b>Izhar Shatzky Green</b></small><h1 id="brandT">Line team FAB28</h1></div>
+<header>
+  <div class="top">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="חפשו תחנה או סגנון…" autocomplete="off"></label>
+    <button class="carbtn" id="carOpen">🚗 רכב</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <canvas id="heroWave" aria-hidden="true"></canvas>
+    <div class="ico" id="hIco">♪</div>
+    <div class="hero-m">
+      <div class="hero-k" id="hK">מה שומעים עכשיו?</div>
+      <div class="hero-n" id="hName">בחרו תחנה ותתחילו לזוז</div>
+      <div class="hero-s" id="hSub"></div>
+    </div>
+    <button class="play-xl" id="hPlay" aria-label="נגן/השהה"></button>
+  </section>
+  <div id="rail"></div>
+  <div class="section-h"><h2 id="title">ישראל</h2></div>
+  <div id="chips" class="chips" hidden></div>
+  <p id="note" class="note"></p>
+  <div id="list" class="grid"></div>
+</main>
+
+<div class="dock">
+<div class="player" id="player">
+  <div class="ico" id="pIco">♪</div>
+  <div class="pmeta">
+    <div class="name" id="pName">גלים רדיו</div>
+    <div class="sub"><span class="live-dot" id="pLive"></span><span id="pSub">שידור חי</span></div>
+    <div class="seek"><button id="back15">-15</button><span id="tCur">0:00</span>
+      <input type="range" id="seekR" min="0" max="100" step="1" value="0" aria-label="מיקום בפרק">
+      <span id="tDur">0:00</span><button id="fwd30">+30</button></div>
+  </div>
+  <div class="ctrls">
+    <button class="cbtn" id="prev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+    <button class="cbtn big" id="play" aria-label="נגן/השהה"></button>
+    <button class="cbtn" id="next" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="cbtn mute" id="mute" aria-label="השתקה" aria-pressed="false"></button>
+  </div>
+  <input class="vol" id="vol" type="range" min="0" max="1" step="0.01" aria-label="עוצמה">
+</div>
+  <nav id="tabs">
+    <button data-tab="il" class="on"><span>🇮🇱</span>ישראל</button>
+    <button data-tab="world"><span>🌍</span>עולם</button>
+    <button data-tab="party"><span>🎉</span>מסיבות</button>
+    <button data-tab="pods"><span>🎙️</span>הסכתים</button>
+    <button data-tab="favs"><span>❤️</span>שלי</button>
+  </nav>
+</div>
+
+<div class="car" id="car">
+  <div class="car-top">
+    <button id="carClose">✕ יציאה</button>
+    <div class="clock" id="clock"></div>
+  </div>
+  <div class="car-now">
+    <div class="ico" id="cIco">♪</div>
+    <div>
+      <div class="car-name" id="cName">בחרו תחנה</div>
+      <div class="car-sub" id="cSub"></div>
+    </div>
+  </div>
+  <div class="car-ctrls">
+    <button class="cbtn" id="cPrev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+    <button class="cbtn big" id="cPlay" aria-label="נגן/השהה"></button>
+    <button class="cbtn" id="cNext" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+  </div>
+  <div class="car-fh"><span id="carFhT">המועדפים שלי</span><small id="carFhS"></small></div>
+  <div class="car-favs" id="carFavs"></div>
+</div>
+
+
+<div class="full" id="full" aria-hidden="true">
+  <div class="ftop"><button class="pill" id="fClose">✕ סגירה</button><button class="pill" id="fFav">♡ שמירה</button></div>
+  <div class="stage"><canvas id="ring" aria-hidden="true"></canvas><div class="disc"><div class="ico" id="fIco">♪</div></div></div>
+  <div class="fn" id="fName"></div><div class="fs" id="fSub"></div>
+  <div class="fctrls">
+    <button class="cbtn" id="fPrev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+    <button class="cbtn big" id="fPlay" aria-label="נגן/השהה"></button>
+    <button class="cbtn" id="fNext" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="cbtn mute" id="fMute" aria-label="השתקה"></button>
+  </div>
+  <div class="sleep"><p>😴 טיימר שינה</p><div id="sleep"><button data-m="0" class="on">כבוי</button><button data-m="15">15 דק׳</button><button data-m="30">30 דק׳</button><button data-m="60">שעה</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ---------- verified station lists (built by tools/build_stations.py) ---------- */
+let verifiedData = null;
+async function lists(){
+  if (!verifiedData){
+    const r = await fetch('stations.json', {cache:'no-cache'});
+    if (!r.ok) throw new Error('no stations.json');
+    verifiedData = await r.json();
+  }
+  return verifiedData.lists;
+}
+/* live directory, used only for free-text search */
+const MIRRORS = ['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info',
+                 'https://fi1.api.radio-browser.info','https://nl1.api.radio-browser.info'];
+async function api(path){
+  for (const base of MIRRORS){
+    try{
+      const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 9000);
+      const r = await fetch(base + path, {signal:ctl.signal}); clearTimeout(t);
+      if (r.ok) return await r.json();
+    }catch(e){}
+  }
+  throw new Error('no api');
+}
+const needHttps = location.protocol === 'https:';
+const OK_LANG = /english|spanish|español|espanol|castellano|hebrew|עברית/i;
+const FOREIGN = /[Ѐ-ӿ؀-ۿ一-鿿Ͱ-Ͽ぀-ヿ가-힯]/;
+const LANG_CC = new Set(['US','GB','AR','ES','MX','CO','CL','AU','IE','IL','NZ','PE','UY','VE']);
+function fromApi(list){
+  const seen = new Set();
+  return (list||[]).filter(s=>{
+    const u = s.url_resolved || s.url; if (!u || FOREIGN.test(s.name)) return false;
+    const lang = (s.language||'').trim();
+    if (lang ? !OK_LANG.test(lang) : !LANG_CC.has(s.countrycode)) return false;
+    const k = s.name.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true;
+  }).map(s=>({id:s.stationuuid,name:s.name.trim(),url:s.url_resolved||s.url,hls:!!s.hls,
+    icon:s.favicon||'',country:s.countrycode||'',tags:(s.tags||'').split(',').slice(0,3).join(' · '),
+    bitrate:s.bitrate||0, clicks:s.clickcount||0}));
+}
+const playable = list => (list||[]).filter(s=>!bad.has(s.id) && (!needHttps || s.url.startsWith('https:')));
+
+const IL = [['il_top','🏆 25 המובילות בארץ'],['il_all','כל התחנות']];
+const WORLD = [['world_top','🏆 25 המובילות בעולם'],['us10','⭐ הכי טובות בארה״ב'],['gems','💎 יחידי סגולה'],
+  ['US','🇺🇸 ארה״ב'],['AZ','🌵 אריזונה'],['UAE','🇦🇪 אמירויות'],['GB','🇬🇧 אנגליה'],['AR','🇦🇷 ארגנטינה'],['ES','🇪🇸 ספרד'],['MX','🇲🇽 מקסיקו'],
+  ['CO','🇨🇴 קולומביה'],['CL','🇨🇱 צ׳ילה'],['CA','🇨🇦 קנדה'],['AU','🇦🇺 אוסטרליה'],['IE','🇮🇪 אירלנד'],['clean','✨ בלי פרסומות'],['genres','🎧 סגנונות']];
+const GENRES = [['pop','פופ'],['rock','רוק'],['dance','דאנס'],['80s','שנות ה-80'],['90s','שנות ה-90'],
+  ['oldies','נוסטלגיה'],['hip hop','היפ הופ'],['reggaeton','רגאטון'],['latin','לטיני'],['mizrahi','מזרחית'],
+  ['chillout','צ׳ילאאוט'],['lounge','לאונג׳'],['jazz','ג׳אז'],['blues','בלוז'],['country','קאנטרי'],
+  ['reggae','רגאיי'],['classical','קלאסי']];
+const RANKED = new Set(['il_top','world_top',...WORLD.slice(3).map(w=>w[0]).filter(k=>k!=='UAE'&&k!=='clean'&&k!=='genres')]);
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let favs = store.get('favs', []);
+const isFav = s => favs.some(f=>f.id===s.id);
+/* Stations that failed on this device are hidden for a day, then tried again.
+   Favorites are never hidden, and nothing is hidden while offline (tunnels, no reception). */
+const BAD_MS = 24*3600*1000;
+const badMap = (()=>{ const v = store.get('bad2', {}); const now = Date.now();
+  return Object.fromEntries(Object.entries(v).filter(([,t])=>now - t < BAD_MS)); })();
+const bad = { has: id => !!badMap[id] && !favs.some(f=>f.id===id) };
+function markBad(s){
+  if (!s?.id || isFav(s) || !navigator.onLine) return;
+  badMap[s.id] = Date.now(); store.set('bad2', badMap);
+}
+/* ask the browser to keep this app's data (favorites) even when the phone runs low on space */
+function keepData(){ try{ navigator.storage?.persist?.(); }catch(e){} }
+if (favs.length) keepData();
+
+/* ---------- UI helpers ---------- */
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+const ICON_LOAD = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="30 20"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></circle></svg>';
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function icoHTML(s){
+  const letter = esc((s?.name||'♪').replace(/^[^\p{L}\p{N}]+/u,'').charAt(0).toUpperCase() || '♪');
+  if (s?.icon) return `<img src="${esc(s.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${letter}'))">`;
+  return letter;
+}
+const TG=[['#ff2e88','#7b4dff'],['#ff9a2e','#ff2e6a'],['#00c2d8','#4a3dff'],['#12b886','#0a6cff'],['#b23bff','#ff4d9d'],['#f5a400','#e0431b']];
+function tileGrad(n){ let x=0; for (const c of String(n||'')) x=(x*31+c.codePointAt(0))>>>0; const g=TG[x%TG.length]; return `linear-gradient(145deg,${g[0]},${g[1]})`; }
+function flag(cc){ return cc && cc.length===2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt())) : ''; }
+const fmtK = n => n>=1000 ? (n/1000).toFixed(1).replace('.0','')+'K' : n;
+
+/* ---------- state ---------- */
+let current = null, queue = [], shown = [], hls = null, state = 'idle', ranked = false;
+let tab = 'il', fails = 0;
+
+function render(list, isRanked){
+  shown = list; ranked = !!isRanked;
+  const el = $('list'); el.className = 'grid';
+  if (!list.length){ el.innerHTML = '<div class="empty">לא נמצאו תחנות</div>'; return; }
+  const podium = ranked && tab!=='favs' && list.length > 3;
+  el.innerHTML = (podium ? `<div class="podium">${list.slice(0,3).map((s,i)=>`<div class="st tile ${current&&current.id===s.id?'playing':''}" data-i="${i}" role="button" tabindex="0" style="background:${tileGrad(s.name)}"><span class="n">${i+1}</span><span class="tico">${icoHTML(s)}</span><b>${esc(s.name)}</b></div>`).join('')}</div>` : '') + list.map((s,i)=>(podium && i<3) ? '' : `
+    <div class="st ${current&&current.id===s.id?'playing'+(state==='playing'?' live':''):''}" data-i="${i}" role="button" tabindex="0">
+      ${ranked?`<span class="rank ${i<3?'gold':''}">${i+1}</span>`:''}
+      <div class="ico">${icoHTML(s)}</div>
+      <div class="meta"><div class="name">${esc(s.name)}</div>
+        <div class="sub">${flag(s.country)} ${ranked&&s.clicks?`🔥 ${fmtK(s.clicks)} · `:''}${esc(s.tags||s.country)}</div></div>
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+      ${tab==='favs' && list===favs ? `<span class="mv">
+        <button data-mv="${i}" data-d="-1" aria-label="להזיז למעלה" ${i===0?'disabled':''}>▲</button>
+        <button data-mv="${i}" data-d="1" aria-label="להזיז למטה" ${i===list.length-1?'disabled':''}>▼</button></span>` : ''}
+      <button class="fav ${isFav(s)?'on':''}" data-fav="${i}" aria-label="מועדף">♥</button>
+    </div>`).join('');
+}
+$('list').addEventListener('click', e=>{
+  const mv = e.target.closest('[data-mv]');
+  if (mv){ e.stopPropagation(); const i = +mv.dataset.mv, j = i + +mv.dataset.d;
+    if (j < 0 || j >= favs.length) return;
+    [favs[i], favs[j]] = [favs[j], favs[i]]; store.set('favs', favs); render(favs); renderCarFavs();
+    document.querySelector(`[data-mv="${j}"][data-d="${mv.dataset.d}"]`)?.focus(); return; }
+  const f = e.target.closest('[data-fav]');
+  if (f){ e.stopPropagation(); const s = shown[+f.dataset.fav]; toggleFav(s); f.classList.toggle('on', isFav(s)); if(tab==='favs') render(favs); return; }
+  const c = e.target.closest('.st'); if (c){ fails = 0; play(shown[+c.dataset.i], shown); }
+});
+function toggleFav(s){
+  if (isFav(s)) favs = favs.filter(f=>f.id!==s.id); else favs.push(s);
+  store.set('favs', favs); renderCarFavs(); keepData();
+  toast(isFav(s) ? `נשמר אצלך ❤️ (${favs.length} תחנות)` : 'הוסר מהמועדפים');
+}
+
+let loadSeq = 0;
+async function load(fn, isRanked){
+  const my = ++loadSeq;
+  $('list').innerHTML = '<div class="loading">טוען תחנות…</div>';
+  try{ const list = playable(await fn()); if (my===loadSeq) render(list, isRanked); }
+  catch(e){ if (my===loadSeq) $('list').innerHTML = '<div class="empty">אין חיבור כרגע. בדקו אינטרנט ונסו שוב.</div>'; }
+}
+function chips(items, on, attr){
+  $('chips').hidden = false;
+  $('chips').innerHTML = items.map(([k,he])=>`<button data-${attr}="${k}" class="${k===on?'on':''}">${he}</button>`).join('');
+}
+
+async function showTab(t, sub){
+  tab = t;
+  const navT = (t==='clean'||t==='genres') ? 'world' : t;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===navT));
+  $('chips').hidden = true;
+  const note = $('note'), title = $('title');
+  if (t==='il'){
+    const k = sub || store.get('il','il_top'); store.set('il', k);
+    title.textContent = 'ישראל'; chips(IL, k, 'l');
+    note.textContent = k==='il_top' ? 'התחנות הכי מושמעות בארץ, לפי האזנות ב-24 השעות האחרונות.' : 'כל התחנות הישראליות שבדקנו שעובדות.';
+    load(async()=>(await lists())[k], k==='il_top');
+  } else if (t==='world'){
+    if (sub==='clean' || sub==='genres') return showTab(sub);
+    const k = sub || store.get('world','world_top'); store.set('world', k);
+    title.textContent = 'עולם'; chips(WORLD, k, 'w');
+    note.textContent = k==='world_top' ? 'הלהיטים של העולם: 25 התחנות הכי מבוקשות כרגע, באנגלית ובספרדית.'
+      : k==='us10' ? 'התחנות הכי טובות בארה״ב: פופ ורוק משנות ה-70, 80, 90, 2000 ועד היום, וגם מוזיקה רגועה.'
+      : k==='UAE' ? 'איחוד האמירויות: מוזיקה בלי הפסקה ובלי שדרנים – ספרדית ולטיני, דאנס ופופ דאנס. רובן מרשת Exclusive Radio מדובאי, ערוץ לכל אמן.'
+      : k==='AZ' ? 'התחנות הכי מושמעות באריזונה (פיניקס, טוסון, סקוטסדייל ועוד), מסודרות לפי ביקוש.'
+      : k==='gems' ?'תחנות מערביות נדירות ואיכותיות, שאנשי מוזיקה בכל העולם מאזינים להן.'
+      : `רק התחנות עם הכי הרבה מאזינים ב${WORLD.find(x=>x[0]===k)[1].replace(/^\S+\s/,'')}, מסודרות לפי ביקוש.`;
+    load(async()=>(await lists())[k], RANKED.has(k));
+  } else if (t==='pods'){
+    const k = sub || store.get('pods','il'); store.set('pods', k);
+    title.textContent = 'הסכתים'; chips(PODS, k, 'p');
+    note.textContent = 'ההסכתים הכי מושמעים כרגע, עם הפרקים האחרונים. ממשיכים מאיפה שעצרתם.';
+    loadPods(k);
+  } else if (t==='party'){
+    const k = sub || store.get('party','party'); store.set('party', k);
+    title.textContent = 'מסיבות 🎉'; chips(PARTY, k, 'y');
+    note.textContent = PARTY.find(x=>x[0]===k)[2];
+    load(async()=>(await lists())[k] || [], k!=='party' && k!=='p_line');
+  } else if (t==='clean'){
+    title.textContent = 'בלי פרסומות'; chips(WORLD, 'clean', 'w');
+    note.textContent = 'תחנות ציבוריות ונתמכות-מאזינים שמשדרות בלי פרסומות (או כמעט בלי). באפליקציה עצמה אין אף פעם פרסומות.';
+    load(async()=>(await lists()).clean);
+  } else if (t==='genres'){
+    const g = sub || store.get('genre','pop'); store.set('genre', g);
+    title.textContent = 'סגנונות'; chips(GENRES, g, 'g'); note.textContent = '';
+    load(async()=>(await lists())['genre_'+g] || [], true);
+  } else if (t==='favs'){
+    title.textContent = 'התחנות שלי';
+    note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במצב רכב, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
+    render(favs);
+  }
+}
+$('tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ $('q').value=''; showTab(b.dataset.tab); }});
+$('chips').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return;
+  const d=b.dataset; showTab(d.w?'world':d.l?'il':d.p?'pods':d.y?'party':'genres', d.w||d.l||d.p||d.y||d.g); });
+const PARTY = [
+  ['party','🔥 הכי חמים','40 ערוצי המסיבות הכי טובים: טראנס, האוס, טכנו ו-EDM, מאיביזה, אמסטרדם ולונדון.'],
+  ['p_line','〰️ Line party','פרוגרסיב, מלודי האוס וטכנו, טראנס ופסייטראנס – התחנות שבחרת: Frisky, Afterhours, Sunshine Live, RadiOzora, Psyndora ועוד.'],
+  ['p_trance','🌀 טראנס ופסיי','טראנס, פסייטראנס, פרוגרסיב ו-Vocal Trance.'],
+  ['genre_dance','💃 דאנס','להיטי דאנס ומועדונים.'],
+  ['p_house','🎛️ האוס וטכנו','דיפ האוס, טק האוס, טכנו ו-EDM.'],
+  ['p_hits','📈 להיטים חמים','טופ 40 וכל הלהיטים של עכשיו.'],
+  ['genre_hip hop','🎤 היפ הופ','היפ הופ וראפ.'],
+  ['genre_reggaeton','🌴 רגאטון','רגאטון ולטיני.']];
+
+/* ---------- podcasts (built by tools/build_podcasts.py; every episode checked) ---------- */
+const PODS = [['il','🇮🇱 ישראל'],['us','🇺🇸 ארה״ב'],['gb','🇬🇧 אנגליה'],['es','🇪🇸 ספרד'],['mx','🇲🇽 מקסיקו']];
+let podData = null, podShows = [], openShow = null;
+const pos = store.get('pos', {});          // episode url -> seconds listened
+const fmtT = s => { s = Math.max(0, Math.floor(s||0)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h+':'+String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+const fmtD = ts => ts ? new Date(ts*1000).toLocaleDateString('he-IL',{day:'numeric',month:'short'}) : '';
+async function loadPods(k){
+  const my = ++loadSeq; $('list').className = ''; $('list').innerHTML = '<div class="loading">טוען הסכתים…</div>';
+  try{
+    if (!podData) podData = await (await fetch('../podcasts.json',{cache:'no-cache'})).json();
+    if (my!==loadSeq) return;
+    podShows = podData.lists[k] || []; openShow = null; renderPods();
+  }catch(e){ if (my===loadSeq) $('list').innerHTML = '<div class="empty">ההסכתים לא נטענו. נסו שוב.</div>'; }
+}
+function renderPods(){
+  shown = []; $('list').className = 'pgrid';
+  $('list').innerHTML = podShows.map((p,i)=>`<div class="pod" data-p="${i}" role="button" tabindex="0">
+    <span class="rank ${i<3?'gold':''}">${i+1}</span>
+    <img src="${esc(p.art)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+    <div class="name">${esc(p.name)}</div><div class="sub">${esc(p.author)}</div></div>`).join('');
+}
+function renderShow(p){
+  openShow = p; shown = []; $('list').className = '';
+  $('chips').hidden = true; $('note').textContent = '';
+  const eps = p.episodes;
+  $('list').innerHTML = `<button class="back" id="podBack">→ חזרה להסכתים</button>
+    <div class="show-h"><img src="${esc(p.art)}" alt="" referrerpolicy="no-referrer">
+      <div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.author)}${p.genre?' · '+esc(p.genre):''}</div></div></div>
+    <div class="eps">${eps.map((e,i)=>{ const done = pos[e.url] && e.dur ? Math.min(100, pos[e.url]/e.dur*100) : 0;
+      return `<div class="ep ${current&&current.id==='ep:'+e.url?'playing':''}" data-e="${i}" role="button" tabindex="0">
+        <span class="pbtn">${ICON_PLAY}</span>
+        <div class="meta"><div class="t">${esc(e.title)}</div>
+          <div class="sub">${fmtD(e.date)}${e.dur?' · '+Math.round(e.dur/60)+' דק׳':''}${pos[e.url]>30?' · המשך מ-'+fmtT(pos[e.url]):''}</div>
+          ${done?`<div class="bar"><i style="width:${done}%"></i></div>`:''}</div></div>`; }).join('')}</div>`;
+  $('podBack').onclick = ()=>{ showTab('pods'); scrollTo({top:0}); };
+  scrollTo({top:0, behavior:'smooth'});
+}
+const epStation = (p, e) => ({id:'ep:'+e.url, kind:'ep', name:e.title, url:e.url, icon:p.art, country:p.country==='gb'?'GB':p.country.toUpperCase(), tags:p.name, dur:e.dur});
+$('list').addEventListener('click', e=>{
+  const pd = e.target.closest('[data-p]'); if (pd){ e.stopImmediatePropagation(); renderShow(podShows[+pd.dataset.p]); return; }
+  const ep = e.target.closest('[data-e]');
+  if (ep && openShow){ e.stopImmediatePropagation();
+    const list = openShow.episodes.map(x=>epStation(openShow, x));
+    play(list[+ep.dataset.e], list); renderShow(openShow); }
+}, true);
+
+let qT;
+$('q').addEventListener('input', e=>{
+  clearTimeout(qT); const v = e.target.value.trim();
+  if (!v){ showTab(tab); return; }
+  qT = setTimeout(()=>{
+    document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on'));
+    $('chips').hidden = true; $('title').textContent = 'חיפוש';
+    $('note').textContent = `תוצאות עבור "${v}" · תחנה שלא תעבוד תדלג אוטומטית ותוסתר`;
+    load(async()=>{
+      const Q = 'hidebroken=true&order=clickcount&reverse=true';
+      const [a, b] = await Promise.all([
+        api(`/json/stations/search?name=${encodeURIComponent(v)}&${Q}&limit=80`).catch(()=>[]),
+        api(`/json/stations/search?tag=${encodeURIComponent(v.toLowerCase())}&${Q}&limit=40`).catch(()=>[])]);
+      return fromApi([...a, ...b]);
+    });
+  }, 400);
+});
+
+/* ---------- playback ---------- */
+function setState(s){
+  state = s;
+  document.body.classList.toggle('is-playing', s==='playing');
+  const icon = (s==='loading' || s==='reconnect') ? ICON_LOAD : s==='playing' ? ICON_PAUSE : ICON_PLAY;
+  $('play').innerHTML = icon; $('cPlay').innerHTML = icon; $('hPlay').innerHTML = icon;
+  const isEp = current?.kind==='ep';
+  $('pLive').classList.toggle('on', s==='playing' && !isEp);
+  $('pLive').hidden = isEp;
+  const txt = s==='loading' ? 'מתחבר…'
+    : s==='reconnect' ? (navigator.onLine ? 'החיבור נפל – מתחבר מחדש…' : 'אין קליטה – ימשיך לבד כשתחזור')
+    : s==='playing' ? (isEp ? '🎙️ '+(current.tags||'הסכת') : 'שידור חי')
+    : s==='error' ? (isEp ? 'הפרק לא זמין כרגע' : 'התחנה לא זמינה כרגע') : (current ? 'מושהה' : 'שידור חי');
+  $('pSub').textContent = txt; $('cSub').textContent = txt;
+  $('hK').textContent = isEp ? '🎙️ הסכת' : s==='playing' ? '● בשידור חי עכשיו' : current ? 'התחנה שלך' : 'מה שומעים עכשיו?';
+  document.querySelectorAll('.st.playing').forEach(el=>el.classList.toggle('live', s==='playing'));
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = (s==='playing' || s==='reconnect') ? 'playing' : 'paused';
+}
+function teardown(){ if (hls){ hls.destroy(); hls = null; } clearTimeout(play._timer); clearTimeout(retryT); }
+
+/* ---- keep playing until the listener presses stop ----
+   wantPlay: the listener wants sound. everPlayed: this station already played since it was chosen,
+   so a failure now is a dropped connection (tunnel, weak signal, server hiccup) -> reconnect the
+   same station, forever, until stop. Only a station that never started is skipped. */
+let wantPlay = false, everPlayed = false, retries = 0, retryT = null, lastT = 0, lastMove = Date.now(), userPause = false;
+function attach(s){
+  const url = s.url;
+  if ((s.hls || /\.m3u8(\?|$)/i.test(url)) && !audio.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()){
+    hls = new Hls({manifestLoadingMaxRetry:6, levelLoadingMaxRetry:6, fragLoadingMaxRetry:6});
+    hls.loadSource(url); hls.attachMedia(audio);
+    hls.on(Hls.Events.ERROR, (_, d)=>{
+      if (!d.fatal) return;
+      if (d.type === Hls.ErrorTypes.MEDIA_ERROR){ try{ hls.recoverMediaError(); return; }catch(e){} }
+      onFail();
+    });
+  } else {
+    const resume = s.kind==='ep' ? audio.currentTime : 0;
+    audio.src = url;
+    if (resume > 5) audio.addEventListener('loadedmetadata', ()=>{ audio.currentTime = resume; }, {once:true});
+  }
+  audio.play().catch(err=>{ if (err.name!=='AbortError') onFail(); });
+}
+function play(s, list){
+  if (!s) return;
+  if (list) queue = list.slice();
+  current = s; store.set('last', s);
+  teardown();
+  wantPlay = true; userPause = false; everPlayed = false; retries = 0;
+  document.body.classList.toggle('ep-mode', s.kind==='ep');
+  setState('loading');
+  attach(s);
+  play._timer = setTimeout(()=>{ if (state==='loading' && current===s && !everPlayed) onFail(); }, 15000);
+  updateNow();
+}
+function reconnect(why){
+  if (!wantPlay || !current) return;
+  const s = current;
+  clearTimeout(retryT);
+  setState('reconnect');
+  if (!navigator.onLine){ return; }            // the 'online' event picks it up again
+  const wait = Math.min(15000, 1000 * 2 ** Math.min(retries, 4));
+  retries++;
+  retryT = setTimeout(()=>{
+    if (!wantPlay || current !== s) return;
+    if (hls){ hls.destroy(); hls = null; }
+    lastMove = Date.now();
+    attach(s);
+  }, wait);
+}
+window.addEventListener('online', ()=>{ if (wantPlay && state!=='playing'){ retries = 0; reconnect('online'); } });
+window.addEventListener('offline', ()=>{ if (wantPlay && everPlayed) setState('reconnect'); });
+/* watchdog: sound should be moving forward; if it froze for 12s, reconnect */
+setInterval(()=>{
+  if (!wantPlay || !everPlayed || userPause) return;
+  if (audio.currentTime !== lastT){ lastT = audio.currentTime; lastMove = Date.now(); return; }
+  if (Date.now() - lastMove > 12000 && state!=='reconnect'){ lastMove = Date.now(); reconnect('stall'); }
+}, 3000);
+/* a call or another app paused us: when it's over, carry on */
+audio.addEventListener('pause', ()=>{
+  if (!wantPlay || userPause || audio.ended) return;
+  setState('paused');
+  setTimeout(()=>{ if (wantPlay && !userPause && audio.paused) audio.play().catch(()=>{}); }, 1500);
+});
+document.addEventListener('visibilitychange', ()=>{
+  if (document.visibilityState==='visible' && wantPlay && !userPause && audio.paused && state!=='reconnect') audio.play().catch(()=>reconnect('resume'));
+});
+/* a station that never started: hide it for a day and jump to the next one */
+function onFail(){
+  if (wantPlay && everPlayed){ reconnect('drop'); return; }
+  if (state==='error') return;
+  const s = current;
+  if (s?.kind==='ep'){ setState('error'); wantPlay = false; toast('הפרק לא נטען – נסו שוב או פרק אחר'); return; }
+  if (!navigator.onLine){ reconnect('offline'); return; }
+  markBad(s); setState('error');
+  if (++fails <= 5 && queue.length > 1){
+    toast(`"${s?.name}" לא עונה – עוברים לתחנה הבאה`);
+    setTimeout(()=>{ if (current===s) step(1, true); }, 900);
+  } else { toast('התחנה לא זמינה כרגע – נסו תחנה אחרת'); fails = 0; wantPlay = false; }
+  if (shown.some(x=>x.id===s?.id)) render(shown.filter(x=>x.id!==s.id), ranked);
+}
+function toggle(){
+  if (!current){ const first = shown[0] || favs[0]; if (first) play(first, shown.length?shown:favs); return; }
+  if (current.kind==='ep' && audio.getAttribute('src')===current.url && state!=='error'){
+    if (state==='playing' || state==='loading' || state==='reconnect'){ userPause = true; wantPlay = false; clearTimeout(retryT); audio.pause(); savePos(); setState('paused'); }
+    else { userPause = false; wantPlay = true; audio.play().catch(()=>onFail()); }
+    return;
+  }
+  if (state==='playing' || state==='loading' || state==='reconnect'){ userPause = true; wantPlay = false; teardown(); audio.pause(); audio.removeAttribute('src'); audio.load(); setState('paused'); }
+  else { fails = 0; play(current); }
+}
+function step(d, auto){
+  if (!auto) fails = 0;
+  const list = playable((document.body.dataset.car==='1' && favs.length) ? favs : (queue.length ? queue : shown));
+  if (!list.length) return;
+  let i = current ? list.findIndex(s=>s.id===current.id) : -1;
+  if (i<0 && auto) i = queue.findIndex(s=>s.id===current.id) - 1;
+  i = ((i + d) % list.length + list.length) % list.length;
+  play(list[i]);
+}
+audio.addEventListener('playing', ()=>{ fails = 0; everPlayed = true; retries = 0; lastMove = Date.now(); clearTimeout(play._timer); clearTimeout(retryT); setState('playing'); });
+/* podcast episodes: seek bar, resume where you stopped */
+function savePos(){
+  if (current?.kind!=='ep' || !audio.currentTime) return;
+  pos[current.url] = audio.currentTime;
+  const keys = Object.keys(pos); if (keys.length > 300) delete pos[keys[0]];
+  store.set('pos', pos);
+}
+let lastSave = 0;
+audio.addEventListener('loadedmetadata', ()=>{
+  if (current?.kind==='ep'){ const p = pos[current.url]; if (p > 5 && p < (audio.duration||1e9) - 10) audio.currentTime = p; }
+});
+audio.addEventListener('timeupdate', ()=>{
+  if (current?.kind!=='ep') return;
+  const d = isFinite(audio.duration) ? audio.duration : (current.dur||0);
+  $('tCur').textContent = fmtT(audio.currentTime); $('tDur').textContent = fmtT(d);
+  if (!seeking) $('seekR').value = d ? audio.currentTime / d * 100 : 0;
+  if (Date.now() - lastSave > 5000){ lastSave = Date.now(); savePos(); }
+  if ('mediaSession' in navigator && d) try{ navigator.mediaSession.setPositionState({duration:d, position:Math.min(audio.currentTime,d), playbackRate:1}); }catch(e){}
+});
+audio.addEventListener('ended', ()=>{ if (current?.kind!=='ep'){ reconnect('ended'); return; } if (current?.kind==='ep'){ wantPlay = false; delete pos[current.url]; store.set('pos', pos); setState('paused'); } });
+let seeking = false;
+$('seekR').addEventListener('input', ()=>{ seeking = true; const d = audio.duration||current?.dur||0; $('tCur').textContent = fmtT($('seekR').value/100*d); });
+$('seekR').addEventListener('change', ()=>{ const d = audio.duration||current?.dur||0; if (d) audio.currentTime = $('seekR').value/100*d; seeking = false; savePos(); });
+const jump = s => { if (current?.kind==='ep') audio.currentTime = Math.max(0, audio.currentTime + s); };
+$('back15').onclick = ()=>jump(-15); $('fwd30').onclick = ()=>jump(30);
+window.addEventListener('pagehide', savePos);
+audio.addEventListener('waiting',()=>{ if(state==='playing') setState('loading'); });
+audio.addEventListener('error', ()=>{ if (!hls && current && audio.getAttribute('src')) onFail(); });
+audio.addEventListener('stalled', ()=>{ /* the watchdog decides; stalled alone is often harmless */ });
+
+function updateNow(){
+  const s = current;
+  $('pName').textContent = s.name; $('cName').textContent = s.name; $('hName').textContent = s.name;
+  $('hSub').textContent = [flag(s.country), s.tags].filter(Boolean).join(' ');
+  $('pIco').innerHTML = icoHTML(s); $('cIco').innerHTML = icoHTML(s); $('hIco').innerHTML = icoHTML(s);
+  const img = s.icon ? `url("${s.icon.replace(/"/g,'')}")` : 'none';
+  $('hero').style.setProperty('--hero-img', img); $('car').style.setProperty('--car-img', img);
+  document.title = `${s.name} · גלים`;
+  document.querySelectorAll('.st').forEach(el=>{
+    const on = shown[+el.dataset.i]?.id===s.id; el.classList.toggle('playing', on); el.classList.toggle('live', on && state==='playing'); });
+  renderCarFavs();
+  if ('mediaSession' in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: 'גלים רדיו · שידור חי',
+      album: s.tags || '', artwork: s.icon ? [{src:s.icon, sizes:'512x512'}] : [] });
+  }
+}
+/* steering-wheel / Bluetooth / lock-screen buttons */
+if ('mediaSession' in navigator){
+  const ms = navigator.mediaSession;
+  const busy = ()=> state==='playing' || state==='loading' || state==='reconnect';
+  ms.setActionHandler('play', ()=>{ if(!busy()) toggle(); });
+  ms.setActionHandler('pause', ()=>{ if(busy()) toggle(); });
+  try{ ms.setActionHandler('stop', ()=>{ if(busy()) toggle(); }); }catch(e){}
+  ms.setActionHandler('nexttrack', ()=>step(1));
+  ms.setActionHandler('previoustrack', ()=>step(-1));
+  try{ ms.setActionHandler('seekbackward', ()=>jump(-15)); ms.setActionHandler('seekforward', ()=>jump(30));
+       ms.setActionHandler('seekto', d=>{ if (current?.kind==='ep') audio.currentTime = d.seekTime; }); }catch(e){}
+}
+$('play').onclick = toggle; $('cPlay').onclick = toggle; $('hPlay').onclick = toggle;
+$('next').onclick = ()=>step(1); $('cNext').onclick = ()=>step(1);
+$('prev').onclick = ()=>step(-1); $('cPrev').onclick = ()=>step(-1);
+audio.volume = store.get('vol', 1); $('vol').value = audio.volume;
+$('vol').oninput = e=>{ audio.volume = +e.target.value; store.set('vol', audio.volume); };
+
+/* ---------- car mode ---------- */
+let wake = null;
+function renderCarFavs(){
+  const fallback = verifiedData?.lists?.il_top || shown.filter(s=>s.kind!=='ep');
+  const list = playable(favs.length ? favs : fallback.slice(0,12));
+  $('carFhT').textContent = favs.length ? 'המועדפים שלי' : 'המובילות בארץ';
+  $('carFhS').textContent = favs.length ? `${favs.length} תחנות` : 'לחצו ♥ ליד תחנה כדי שתופיע כאן';
+  $('carFavs').innerHTML = list.map((s,i)=>`<button data-c="${i}" class="${current&&current.id===s.id?'playing':''}">
+    ${favs.length?`<span class="num">${i+1}</span>`:''}<div class="ico">${icoHTML(s)}</div><span>${esc(s.name)}</span></button>`).join('');
+  $('carFavs').onclick = e=>{ const b=e.target.closest('[data-c]'); if(b){ fails=0; play(list[+b.dataset.c], list); } };
+}
+async function carMode(on){
+  document.body.dataset.car = on ? '1' : '';
+  $('car').classList.toggle('show', on);
+  if (on){
+    renderCarFavs();
+    try{ wake = await navigator.wakeLock?.request('screen'); }catch(e){}
+    try{ await document.documentElement.requestFullscreen?.(); }catch(e){}
+  } else {
+    try{ wake?.release(); wake=null; }catch(e){}
+    if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  }
+}
+$('carOpen').onclick = ()=>carMode(true);
+$('carClose').onclick = ()=>carMode(false);
+document.addEventListener('visibilitychange', async()=>{
+  if (document.visibilityState==='visible' && document.body.dataset.car==='1'){
+    try{ wake = await navigator.wakeLock?.request('screen'); }catch(e){} }
+});
+const tick = ()=>{ $('clock').textContent = new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); };
+tick(); setInterval(tick, 10000);
+
+document.addEventListener('keydown', e=>{
+  if (e.target.tagName==='INPUT') return;
+  if (e.code==='Space'){ e.preventDefault(); toggle(); }
+  if (e.key==='ArrowLeft') step(1);
+  if (e.key==='ArrowRight') step(-1);
+  if (e.key==='Enter' && e.target.classList?.contains('st')) e.target.click();
+});
+
+/* ---------- start ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+setState('idle');
+const last = store.get('last', null);
+if (last){ current = last; document.body.classList.toggle('ep-mode', last.kind==='ep'); updateNow(); setState('paused'); }
+showTab('il');
+</script>
+<script>{const a=document.getElementById('audio'),b=document.getElementById('mute');
+const on='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const off='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm18.7 1.1-1.4-1.4L18 11l-2.3-2.3-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4L18 13.8l2.3 2.3 1.4-1.4-2.3-2.3z"/></svg>';
+let m=false;try{m=localStorage.getItem('muted')==='1'}catch(e){}
+const draw=()=>{a.muted=m;b.innerHTML=m?off:on;b.classList.toggle('on',m);b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',m?'ביטול השתקה':'השתקה');};
+b.onclick=()=>{m=!m;try{localStorage.setItem('muted',m?'1':'0')}catch(e){}draw();};draw();}</script>
+<script>
+{
+/* favorites rail on the Israel tab */
+function renderRail(){
+  const r = $('rail'); if (!r) return;
+  const list = playable(favs).slice(0, 12);
+  if (tab!=='il' || !list.length || $('q').value.trim()){ r.innerHTML=''; return; }
+  r.innerHTML = '<h3>ממשיכים מאיפה שעצרתם</h3><div class="rail">' + list.map((s,i)=>
+    `<button class="story" data-r="${i}"><div class="ring"><div class="ico">${icoHTML(s)}</div></div><small>${esc(s.name)}</small></button>`).join('') + '</div>';
+  r.onclick = e=>{ const b=e.target.closest('[data-r]'); if(b){ fails=0; play(list[+b.dataset.r], list); } };
+}
+const _showTab = showTab; showTab = function(t, sub){ const p = _showTab(t, sub); renderRail(); return p; };
+const _toggleFav = toggleFav; toggleFav = function(s){ _toggleFav(s); renderRail(); syncFull(); };
+$('q').addEventListener('input', ()=>setTimeout(renderRail, 450));
+
+/* full-screen player */
+const full = $('full');
+function syncFull(){
+  const s = current;
+  $('fName').textContent = s ? s.name : 'בחרו תחנה';
+  $('fSub').textContent = $('pSub').textContent;
+  $('fIco').innerHTML = s ? icoHTML(s) : '♪';
+  $('fPlay').innerHTML = $('play').innerHTML;
+  $('fFav').textContent = s && s.kind!=='ep' && isFav(s) ? '♥ נשמר' : '♡ שמירה';
+  $('fFav').hidden = !s || s.kind==='ep';
+  $('fMute').innerHTML = $('mute').innerHTML; $('fMute').classList.toggle('on', $('mute').classList.contains('on'));
+}
+const _updateNow = updateNow; updateNow = function(){ _updateNow(); syncFull(); };
+const _setState = setState; setState = function(s){ _setState(s); syncFull(); };
+new MutationObserver(syncFull).observe($('mute'), {attributes:true, childList:true});
+$('player').addEventListener('click', e=>{
+  if (e.target.closest('button,input')) return;
+  full.classList.add('show'); full.setAttribute('aria-hidden','false'); syncFull(); });
+$('fClose').onclick = ()=>{ full.classList.remove('show'); full.setAttribute('aria-hidden','true'); };
+$('fPlay').onclick = toggle; $('fNext').onclick = ()=>step(1); $('fPrev').onclick = ()=>step(-1);
+$('fMute').onclick = ()=>$('mute').click();
+$('fFav').onclick = ()=>{ if (current && current.kind!=='ep'){ toggleFav(current); if (tab==='favs') render(favs); } };
+/* sleep timer: stops the radio after the chosen minutes */
+let sleepT = null;
+$('sleep').addEventListener('click', e=>{
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  document.querySelectorAll('#sleep button').forEach(x=>x.classList.toggle('on', x===b));
+  clearTimeout(sleepT); const m = +b.dataset.m;
+  if (m){ sleepT = setTimeout(()=>{ if (state==='playing'||state==='loading'||state==='reconnect') toggle();
+      document.querySelectorAll('#sleep button').forEach(x=>x.classList.toggle('on', x.dataset.m==='0')); toast('טיימר השינה כיבה את הרדיו'); }, m*60000);
+    toast(`הרדיו ייכבה בעוד ${m===60?'שעה':m+' דקות'}`); }
+  else toast('טיימר השינה כבוי');
+});
+
+/* moving waves in the hero and a ring around the record in the full player */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fitC(c){ const r=c.getBoundingClientRect(), d=devicePixelRatio||1;
+  if (c.width!==Math.round(r.width*d) || c.height!==Math.round(r.height*d)){ c.width=Math.round(r.width*d); c.height=Math.round(r.height*d); }
+  const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,r.width,r.height); return [x,r.width,r.height]; }
+let t = 0;
+function frame(){
+  const on = document.body.classList.contains('is-playing');
+  if (on) t += .035;
+  const hw = $('heroWave');
+  if (hw && hw.offsetParent){ const [x,w,h] = fitC(hw);
+    [['rgba(34,227,255,.55)',1.0,0],['rgba(123,77,255,.6)',1.5,2],['rgba(255,46,136,.6)',2.1,4]].forEach(([col,f,p])=>{
+      x.beginPath(); x.moveTo(0,h); for (let i=0;i<=w;i+=6) x.lineTo(i, h*.55+Math.sin(i/w*6.28*f+t*2+p)*h*(on?.22:.06));
+      x.lineTo(w,h); x.fillStyle=col; x.globalAlpha=.55; x.fill(); x.globalAlpha=1; }); }
+  if (full.classList.contains('show')){ const [x,w,h] = fitC($('ring')); const R=w*.37, n=72;
+    for (let i=0;i<n;i++){ const a=i/n*6.283, len=4+(on?Math.abs(Math.sin(i*.7+t*3)*Math.cos(i*.23-t*2)):.1)*w*.11;
+      x.strokeStyle=`hsl(${190+Math.abs(Math.sin(a/2))*190},95%,62%)`; x.lineWidth=3; x.lineCap='round';
+      x.beginPath(); x.moveTo(w/2+Math.cos(a)*R,h/2+Math.sin(a)*R); x.lineTo(w/2+Math.cos(a)*(R+len),h/2+Math.sin(a)*(R+len)); x.stroke(); } }
+  if (!still) requestAnimationFrame(frame);
+}
+frame(); renderRail(); syncFull();
+/* keep the long title on one line */
+const bt = $('brandT');
+const fitT = ()=>{ bt.style.fontSize=''; let s=parseFloat(getComputedStyle(bt).fontSize); while (bt.scrollWidth>bt.clientWidth && s>16){ s-=1; bt.style.fontSize=s+'px'; } };
+fitT(); addEventListener('resize', fitT); document.fonts && document.fonts.ready.then(fitT);
+}
+</script>
+</body>
+
+</html>
