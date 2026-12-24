@@ -401,6 +401,93 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
 @media (prefers-reduced-motion:reduce){#sweep{display:none}.swap{animation:none}}
 
 
+/* ===== party mode: club ===== */
+.carbtn.partyb{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),0 0 18px color-mix(in srgb,var(--t2) 30%,transparent)}
+.carbtn.partyb svg{width:18px;height:18px;flex:none}
+@media (max-width:560px){.carbtn.partyb{padding:11px 12px}.carbtn.partyb span{display:none}}
+.pbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border-radius:14px;padding:11px;font:700 15px Rubik,Arial,sans-serif;color:#fff;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.pbig svg{width:18px;height:18px}
+body.party-open{overflow:hidden}
+.party{--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
+.party[hidden]{display:none}
+.pz-cam{position:absolute;inset:-4%;animation:pzcam 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes pzcam{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.07) translate(-1.2%,-.8%)}100%{transform:scale(1.04) translate(1.2%,.4%)}}
+.pz-back{position:absolute;inset:0;background:
+  radial-gradient(55% 45% at 50% 56%,color-mix(in srgb,var(--t2) 22%,transparent),transparent 70%),
+  linear-gradient(#020104,#07040e 60%,#020104)}
+.pz-glow{position:absolute;left:50%;top:52%;width:70vmax;height:50vmax;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--t2) 55%,transparent),color-mix(in srgb,var(--t3) 18%,transparent) 55%,transparent);
+  filter:blur(20px);animation:pzpulse var(--beat) ease-out infinite;mix-blend-mode:screen}
+@keyframes pzpulse{0%{opacity:.95}70%{opacity:.55}100%{opacity:.5}}
+.pz-beams{position:absolute;inset:0;mix-blend-mode:screen}
+.pz-beams i{position:absolute;top:-8%;width:26vw;height:125vh;margin-left:-13vw;transform-origin:50% 0;
+  background:linear-gradient(color-mix(in srgb,var(--c) 70%,#fff),transparent 78%);opacity:.16;filter:blur(8px);
+  clip-path:polygon(48.5% 0,51.5% 0,100% 100%,0 100%);animation:pzbeam 9s ease-in-out infinite alternate}
+.pz-beams i:nth-child(1){left:14%;--c:var(--t1);animation-duration:11s}
+.pz-beams i:nth-child(2){left:32%;--c:#fff;animation-delay:-4s;animation-direction:alternate-reverse;opacity:.1}
+.pz-beams i:nth-child(3){left:50%;--c:var(--t2);animation-duration:13s;animation-delay:-7s}
+.pz-beams i:nth-child(4){left:68%;--c:#fff;animation-delay:-2s;opacity:.1}
+.pz-beams i:nth-child(5){left:86%;--c:var(--t3);animation-duration:10s;animation-direction:alternate-reverse}
+@keyframes pzbeam{0%{transform:rotate(-22deg)}100%{transform:rotate(22deg)}}
+.pz-fan,.pz-dj{position:absolute;inset:0;width:100%;height:100%}
+.pz-fan{mix-blend-mode:screen;animation:pzfanop 16s ease-in-out infinite}
+.pz-fan g{transform-origin:800px 560px;animation:pzfan 7s ease-in-out infinite alternate}
+.pz-fan line{stroke:var(--t1);stroke-width:1.6;opacity:.75}
+@keyframes pzfan{0%{transform:rotate(-9deg) scaleX(.9)}100%{transform:rotate(9deg) scaleX(1.1)}}
+@keyframes pzfanop{0%,18%{opacity:0}30%,62%{opacity:.85}75%,100%{opacity:0}}
+.pz-dj .dj-body{animation:pzbob var(--beat) ease-in-out infinite alternate;transform-box:fill-box}
+.pz-dj .dj-arm{transform-origin:715px 505px;animation:pzarm calc(var(--beat)*2) ease-in-out infinite alternate}
+@keyframes pzbob{to{transform:translateY(7px)}}
+@keyframes pzarm{0%{transform:rotate(-4deg)}100%{transform:rotate(5deg)}}
+.pz-dj .led{fill:var(--t1);animation:pzled calc(var(--beat)*2) steps(2) infinite}
+@keyframes pzled{0%{opacity:.95}50%{opacity:.18}}
+.pz-dj .rim{stroke:color-mix(in srgb,var(--t2) 70%,#fff);stroke-width:2;fill:none;opacity:.55}
+.pz-dj .jog{stroke:var(--t1);stroke-width:2.5;fill:#05030a;filter:drop-shadow(0 0 6px var(--t1))}
+.pz-dj .jogs{transform-box:fill-box;transform-origin:center;animation:spin 1.8s linear infinite}
+.pz-dj .strip{stroke:var(--t2);stroke-width:3;filter:drop-shadow(0 0 10px var(--t2))}
+.pz-fog{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.22;
+  background:radial-gradient(40% 22% at 30% 72%,rgba(255,255,255,.55),transparent 70%),radial-gradient(45% 24% at 72% 66%,color-mix(in srgb,var(--t1) 50%,#fff),transparent 70%);
+  filter:blur(30px);animation:pzfog 20s ease-in-out infinite alternate}
+@keyframes pzfog{to{transform:translateX(6%) scale(1.1)}}
+.pz-crowd{position:absolute;left:0;right:0;bottom:0;width:100%}
+.pz-crowd.back{height:38%;opacity:.95;animation:pzpar1 26s ease-in-out infinite alternate}
+.pz-crowd.front{height:30%;filter:blur(1.2px);animation:pzpar2 26s ease-in-out infinite alternate}
+@keyframes pzpar1{to{transform:translateX(-1%)}}
+@keyframes pzpar2{to{transform:translateX(-3%)}}
+.pz-crowd g.p{transform-box:fill-box;animation:pzbob calc(var(--beat)*2) ease-in-out infinite alternate}
+.pz-crowd g.a{transform-box:fill-box;transform-origin:50% 100%;animation:pzsway calc(var(--beat)*4) ease-in-out infinite alternate}
+@keyframes pzsway{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+.pz-ui{position:absolute;inset:0;z-index:5;pointer-events:none}
+.pz-ui>*{pointer-events:auto}
+.pz-top{position:absolute;top:max(18px,env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.pz-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pz-x svg{width:16px;height:16px}
+.pz-brand{font-size:12px;letter-spacing:.42em;font-weight:700;opacity:.7}
+.pz-title{position:absolute;top:clamp(70px,11vh,130px);left:0;right:0;text-align:center;padding:0 20px}
+.pz-live{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.3em;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.pz-live b{width:7px;height:7px;border-radius:50%;background:#ff3355;box-shadow:0 0 10px #ff3355;animation:pzpulse 1.2s ease-in-out infinite}
+.pz-by{font-size:clamp(10px,1.5vh,14px);letter-spacing:.34em;font-weight:600;color:rgba(255,255,255,.72);direction:ltr}
+.pz-by b{font-weight:800;color:#fff}
+.pz-team{direction:ltr;margin-top:6px;font-size:clamp(40px,min(8.6vw,11vh),136px);font-weight:900;line-height:1;letter-spacing:.02em;white-space:nowrap;
+  background:linear-gradient(90deg,#22e3ff,#a98bff,#ff4fa0,#ffc15a,#22e3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(123,77,255,.55));animation:pzshine 8s linear infinite,pzhue 16s linear infinite}
+@keyframes pzshine{to{background-position:200% 0}}
+@keyframes pzhue{to{filter:drop-shadow(0 0 26px rgba(123,77,255,.55)) hue-rotate(360deg)}}
+.pz-now{margin-top:clamp(12px,2.2vh,24px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
+.pz-name{font-size:clamp(20px,min(3.4vw,4.6vh),46px);font-weight:800;line-height:1.1;letter-spacing:-.01em;
+  text-shadow:0 0 40px color-mix(in srgb,var(--t2) 55%,transparent),0 2px 30px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.pz-sub{margin-top:8px;font-size:clamp(12px,1.6vh,15px);color:rgba(255,255,255,.6);letter-spacing:.08em}
+.pz-bar{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;direction:ltr;
+  padding:8px 10px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14)}
+.pz-bar button{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.pz-bar button:hover{background:rgba(255,255,255,.08)}
+.pz-bar svg{width:22px;height:22px;fill:#fff}
+.pz-bar .pp{width:58px;height:58px;background:#fff}
+.pz-bar .pp svg{fill:#05030a}
+body:not(.is-playing) .party *{animation-play-state:paused!important}
+@media (max-width:700px){.pz-dj{transform:scale(1.25);transform-origin:50% 100%}.pz-crowd.back{height:30%}.pz-crowd.front{height:24%}}
+@media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -410,6 +497,7 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
     <div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div><b>גלים<span>.</span></b></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="חפשו תחנה או סגנון…" autocomplete="off"></label>
+    <button class="carbtn partyb" id="partyOpen" aria-label="מצב מסיבה"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 13l-7 8M12 13l7 8M12 13V21"/><circle cx="12" cy="9" r="3"/><path d="M5.5 4.5a9 9 0 0 1 13 0" opacity=".6"/></svg><span>מצב מסיבה</span></button>
     <button class="carbtn" id="carOpen">🚗 רכב</button>
   </div>
   <nav id="tabs">
@@ -534,6 +622,7 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
     <div class="sn" id="sName">בחרו תחנה</div><div class="ss" id="sSub"></div>
     <canvas id="sideWave" aria-hidden="true"></canvas>
     <div class="vrow"><button class="cbtn mute" id="sMute" aria-label="השתקה"></button><input type="range" id="sVol" min="0" max="1" step="0.01" aria-label="עוצמה"></div>
+    <button class="pbig" id="sParty"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 13l-7 8M12 13l7 8M12 13V21"/><circle cx="12" cy="9" r="3"/><path d="M5.5 4.5a9 9 0 0 1 13 0" opacity=".6"/></svg>מצב מסיבה</button>
   </div>
 </aside>
 <div class="toast" id="toast"></div>
@@ -1162,6 +1251,117 @@ f(); renderSides(); syncNow();
   const _p = play; play = function(s, list){ const was = current && current.id; _p(s, list); if (s){ theme(s); if (s.id !== was) swapFx(); } };
   try{ const last = JSON.parse(localStorage.getItem('last')||'null'); if (last && last.name) theme(last); }catch(e){}
 
+}
+</script>
+
+<div id="party" class="party" hidden role="dialog" aria-modal="true" aria-label="מצב מסיבה">
+  <div class="pz-cam" aria-hidden="true">
+    <div class="pz-back"></div>
+    <div class="pz-glow"></div>
+    <div class="pz-beams"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="pz-fan" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><filter id="pzgl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="pzFanG" filter="url(#pzgl)"></g></svg>
+    <svg class="pz-dj" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <g class="dj-body">
+        <path d="M712 640 C712 548 730 500 800 488 C870 500 888 548 888 640 Z" fill="#000"/>
+        <path d="M712 640 C712 548 730 500 800 488 C870 500 888 548 888 640" class="rim"/>
+        <rect x="786" y="452" width="28" height="40" rx="10" fill="#000"/>
+        <ellipse cx="800" cy="428" rx="38" ry="44" fill="#000"/>
+        <path d="M762 428 A38 44 0 0 1 838 428" class="rim"/>
+        <path d="M758 424 C758 368 842 368 842 424" fill="none" stroke="#000" stroke-width="9"/>
+        <path d="M758 424 C758 368 842 368 842 424" class="rim" stroke-width="1.5"/>
+        <rect x="748" y="410" width="18" height="34" rx="8" fill="#000"/><rect x="836" y="410" width="18" height="34" rx="8" fill="#000"/>
+        <path d="M878 512 C915 488 925 450 858 428" fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+        <path d="M878 512 C915 488 925 450 858 428" class="rim" stroke-width="1.5"/>
+        <g class="dj-arm"><path d="M722 512 C690 545 668 580 650 612" fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+        <path d="M722 512 C690 545 668 580 650 612" class="rim" stroke-width="1.5"/></g>
+      </g>
+      <path d="M470 626 L1130 626 L1150 652 L450 652 Z" fill="#06040c"/>
+      <line x1="470" y1="626" x2="1130" y2="626" class="rim"/>
+      <rect x="505" y="596" width="190" height="34" rx="6" fill="#07050e"/><rect x="905" y="596" width="190" height="34" rx="6" fill="#07050e"/>
+      <rect x="738" y="590" width="124" height="40" rx="6" fill="#07050e"/>
+      <g class="jogs"><ellipse cx="600" cy="610" rx="58" ry="11" class="jog" stroke-dasharray="40 14"/></g>
+      <g class="jogs"><ellipse cx="1000" cy="610" rx="58" ry="11" class="jog" stroke-dasharray="40 14"/></g>
+      <rect x="520" y="600" width="26" height="8" rx="2" fill="var(--t1)" opacity=".7"/><rect x="1054" y="600" width="26" height="8" rx="2" fill="var(--t1)" opacity=".7"/>
+      <g id="pzLeds"></g>
+      <path d="M450 652 L1150 652 L1170 900 L430 900 Z" fill="#030207"/>
+      <line x1="452" y1="676" x2="1148" y2="676" class="strip"/>
+      <text x="800" y="760" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="800" font-size="26" letter-spacing="14" fill="rgba(255,255,255,.16)">LINE TEAM FAB28</text>
+    </svg>
+    <div class="pz-fog"></div>
+    <svg class="pz-crowd back" id="pzBack" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"></svg>
+    <svg class="pz-crowd front" id="pzFront" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"></svg>
+  </div>
+  <div class="pz-ui">
+    <div class="pz-top">
+      <button class="pz-x" id="pdClose" aria-label="סגירת מצב מסיבה"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
+    <div class="pz-bar">
+      <button id="pdPrev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button class="pp" id="pdPlay" aria-label="נגן/השהה"></button>
+      <button id="pdNext" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <button id="pdMute" aria-label="השתקה"></button>
+    </div>
+  </div>
+</div>
+<script>
+{ /* party mode: a dark club */
+  const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', P = $('party');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rnd = 7; const R = ()=> (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+  function crowd(svg, n, base, sc, fill){
+    let h = '';
+    for (let i=0;i<n;i++){
+      const x = (i + .5) * 1600 / n + (R()-.5) * 40, y = base + (R()-.5) * 18, s = sc * (.88 + R()*.24), d = -(R()*1.2).toFixed(2);
+      let arms = '';
+      const up = R();
+      const arm = (side)=>{ const sx = x + side*30*s, sy = y + 44*s, ex = x + side*(30 + R()*28)*s, ey = y - (55 + R()*45)*s;
+        return `<g class="a" style="animation-delay:${(-(R()*2)).toFixed(2)}s"><path d="M${sx} ${sy} Q${sx + side*16*s} ${(sy+ey)/2} ${ex} ${ey}" stroke="${fill}" stroke-width="${13*s}" stroke-linecap="round" fill="none"/></g>`; };
+      if (up < .28) arms = arm(-1) + arm(1); else if (up < .55) arms = arm(R() < .5 ? -1 : 1);
+      h += `<g class="p" style="animation-delay:${d}s">${arms}<ellipse cx="${x}" cy="${y}" rx="${17*s}" ry="${20*s}" fill="${fill}"/>`+
+           `<path d="M${x-44*s} 320 L${x-42*s} ${y+52*s} Q${x-38*s} ${y+28*s} ${x} ${y+24*s} Q${x+38*s} ${y+28*s} ${x+42*s} ${y+52*s} L${x+44*s} 320 Z" fill="${fill}"/></g>`;
+    }
+    svg.innerHTML = h;
+  }
+  function build(){
+    if (P.dataset.built) return; P.dataset.built = 1;
+    let f = ''; for (let i=0;i<11;i++){ const x = -300 + i * 220; f += `<line x1="800" y1="560" x2="${x}" y2="-60"/>`; } $('pzFanG').innerHTML = f;
+    let l = ''; for (let i=0;i<8;i++) l += `<rect class="led" x="${758 + i*11}" y="598" width="7" height="10" rx="1.5" style="animation-delay:${(-(i%4)*.12).toFixed(2)}s;opacity:${.35 + (i%3)*.2}"/>`; $('pzLeds').innerHTML = l;
+    crowd($('pzBack'), 24, 175, 1, '#0b0814');
+    crowd($('pzFront'), 13, 150, 1.85, '#000');
+  }
+  const ICON_VOL = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+  const ICON_MUTE = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm15.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z"/></svg>';
+  function sync(){
+    if (P.hidden) return;
+    const s = current;
+    $('pdName').textContent = s ? s.name : 'בחרו תחנה';
+    $('pdSub').textContent = s ? (s.tags || '').split(/\s*[,·]\s*/).filter(Boolean).slice(0,3).join(' · ') : '';
+    $('pdK').textContent = state==='playing' ? 'בשידור חי' : state==='loading' || state==='reconnect' ? 'מתחבר' : 'מושהה';
+    $('pdPlay').innerHTML = $('play').innerHTML;
+    const a = $('audio'); $('pdMute').innerHTML = a && a.muted ? ICON_MUTE : ICON_VOL;
+  }
+  let wl = null;
+  async function open(){
+    build(); P.hidden = false; document.body.classList.add('party-open'); sync();
+    try{ if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen(); }catch(e){}
+    try{ if ('wakeLock' in navigator) wl = await navigator.wakeLock.request('screen'); }catch(e){}
+    if (!current) toggle();
+  }
+  function close(){
+    P.hidden = true; document.body.classList.remove('party-open');
+    try{ if (document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+    try{ wl && wl.release(); }catch(e){} wl = null;
+  }
+  ['partyOpen','sParty'].forEach(id=>{ const b = $(id); if (b) b.onclick = open; });
+  $('pdClose').onclick = close;
+  $('pdPlay').onclick = ()=>toggle();
+  $('pdPrev').onclick = ()=>step(-1); $('pdNext').onclick = ()=>step(1);
+  $('pdMute').onclick = ()=>{ $('mute').click(); setTimeout(sync, 50); };
+  document.addEventListener('keydown', e=>{ if (e.key==='Escape' && !P.hidden) close(); });
+  const _p = play; play = function(s, list){ _p(s, list); sync(); };
+  new MutationObserver(sync).observe(document.body, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', async ()=>{ if (!P.hidden && document.visibilityState==='visible' && 'wakeLock' in navigator){ try{ wl = await navigator.wakeLock.request('screen'); }catch(e){} } });
 }
 </script>
 
