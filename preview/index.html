@@ -326,20 +326,11 @@
   @media (min-width:1400px) and (max-height:820px){ .team .clk{font-size:44px} .team .nm2{font-size:24px} .bigdisc{width:min(150px,18vh)} }
   @media (prefers-reduced-motion:reduce){.team .nm2,.bigdisc::after{animation:none!important}}
   /* ===== LINE MANAGEMENT title + Kiryat Gat weather ===== */
-  .lm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:58px;margin:0 0 14px;padding:0 16px;border-radius:18px;direction:ltr;position:relative;overflow:hidden;
-    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(16,8,38,.6);border:1px solid var(--line);backdrop-filter:blur(12px)}
-  .lm::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(169,139,255,.75),rgba(34,227,255,.75),transparent)}
-  .lm-t{grid-column:2;font-weight:800;font-size:21px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;white-space:nowrap;
-    background:linear-gradient(100deg,#bfb4ff 0%,#bfb4ff 42%,#ffffff 50%,#bfb4ff 58%,#bfb4ff 100%);background-size:260% 100%;background-position:100% 0;
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:lmsweep 7s ease-in-out infinite}
-  @keyframes lmsweep{0%,55%{background-position:100% 0}100%{background-position:0% 0}}
-  .wx{grid-column:1;justify-self:start;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);direction:rtl;white-space:nowrap;font-size:13px}
+  .lt .wx{position:absolute;left:12px;bottom:10px;z-index:1;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);direction:rtl;white-space:nowrap;font-size:13px}
   .wx[hidden]{display:none}
   .wx b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
   .wx small{color:var(--muted);font-size:12px}
-  @media (max-width:560px){.lm{height:52px;padding:0 10px}.lm-t{font-size:15px;letter-spacing:.26em;padding-left:.26em}.wx{padding:4px 8px}.wx small{display:none}}
-  @media (max-width:380px){.lm-t{font-size:13px;letter-spacing:.18em}}
-  @media (prefers-reduced-motion:reduce){.lm-t{animation:none}}
+  @media (max-width:560px){.lt .wx{padding:3px 8px;left:10px;bottom:8px}.wx small{display:none}}
   /* ===== animated club scene in the now-playing card ===== */
   .hero{--cw:0px}
   .hero-m{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-inline-end:var(--cw)}
@@ -377,12 +368,13 @@
 </header>
 
 <main>
-<div class="lm" aria-label="Line management, מזג האוויר בקרית גת"><div class="wx" id="wx" hidden><span id="wxIco">🌡️</span><b id="wxT">--°</b><small>קרית גת</small></div><div class="lm-t">Line management</div></div>
+
   <section class="lt" aria-label="Line team FAB28">
     <svg class="w" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 40 Q50 10 100 35 T200 32 T300 30 T400 28 V60 H0Z" fill="rgba(255,61,139,.35)"/>
       <path d="M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z" fill="rgba(124,92,255,.45)"/>
     </svg>
+    <div class="wx" id="wx" hidden><span id="wxIco">🌡️</span><b id="wxT">--°</b><small>קרית גת</small></div>
     <div class="by">created by <b>Izhar Shatzky Green</b></div>
     <div class="nm">Line team FAB28</div>
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
