@@ -460,14 +460,14 @@ body.party-open{overflow:hidden}
 @keyframes pzfog{to{transform:translateX(6%) scale(1.1)}}
 .pz-crowd{position:absolute;left:0;right:0;bottom:0;width:100%}
 .pz-crowd.pzb{height:38%;opacity:.95;animation:pzpar1 26s ease-in-out infinite alternate}
-.pz-crowd.pzf{height:30%;filter:blur(1.2px);animation:pzpar2 26s ease-in-out infinite alternate}
+.pz-crowd.pzf{height:14%;filter:blur(1.2px);animation:pzpar2 26s ease-in-out infinite alternate}
 @keyframes pzpar1{to{transform:translateX(-1%)}}
 @keyframes pzpar2{to{transform:translateX(-3%)}}
 .pz-crowd g.p{transform-box:fill-box;animation:pzbob calc(var(--beat)*2) ease-in-out infinite alternate}
 .pz-crowd g.a{transform-box:fill-box;transform-origin:50% 100%;animation:pzsway calc(var(--beat)*4) ease-in-out infinite alternate}
 @keyframes pzsway{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
-.pz-dance{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--t1) 85%,transparent)) drop-shadow(0 0 16px color-mix(in srgb,var(--t2) 45%,transparent));animation:pzpar1 26s ease-in-out infinite alternate}
-@media (max-width:700px){.pz-dance{height:40%}}
+.pz-dance{position:absolute;left:0;right:0;bottom:6%;width:100%;height:46%;filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--t1) 85%,transparent)) drop-shadow(0 0 16px color-mix(in srgb,var(--t2) 45%,transparent));animation:pzpar1 26s ease-in-out infinite alternate}
+@media (max-width:700px){.pz-dance{height:40%;bottom:11%}}
 .pz-ui{position:absolute;inset:0;z-index:5;pointer-events:none}
 .pz-ui>*{pointer-events:auto}
 .pz-top{position:absolute;top:max(18px,env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
@@ -511,7 +511,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 @keyframes pzspk{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}75%{opacity:1;transform:scale(1) rotate(45deg)}}
 .pz-balls{--bs:clamp(96px,12vmin,150px);--bh:13vh}
 @media (max-width:700px){.pz-balls{--bs:clamp(54px,13vw,80px);--bh:32vh}}
-@media (max-width:700px){.pz-dj{top:auto;bottom:4%;height:66%}.pz-fan{top:auto;bottom:4%;height:66%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:24%}}
+@media (max-width:700px){.pz-dj{top:auto;bottom:4%;height:66%}.pz-fan{top:auto;bottom:4%;height:66%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 </style>
 </head>
@@ -1421,7 +1421,7 @@ f(); renderSides(); syncNow();
     const m = MOVES[move], d = -R()*2, dur = m.body[2];
     /* feet at 0,0, about 180 units tall */
     const arm = (side, k) => { const [a1,a2,b1,b2] = m.arms[k]; return limb(side*17, -147, 33, 31, 9, -a1, -a2, -b1, -b2, side, k ? dur : dur, d + (k ? B/2 : 0), fill); };
-    const leg = (side, k) => { const [a1,a2,b1,b2] = m.legs[k]; return limb(side*8, -92, 46, 46, 12, -a1, -a2, b1, b2, side, dur, d, fill); };
+    const leg = (side, k) => { const [a1,a2,b1,b2] = m.legs[k]; return limb(side*8, -92, 46, 46, 15, -a1, -a2, b1, b2, side, dur, d, fill); };
     return `<g transform="translate(${x} ${y}) scale(${s})"><g>${bob(-m.bobY, B, d)}<g>${rot(m.body[0]+' 0 -92', m.body[1]+' 0 -92', m.body[2]*2, d)}`+
       `${leg(-1,0)}${leg(1,1)}`+
       `<path d="M-18 -150 Q-21 -124 -11 -101 L-15 -88 L15 -88 L11 -101 Q21 -124 18 -150 Q0 -157 -18 -150Z" fill="${fill}"/>`+
