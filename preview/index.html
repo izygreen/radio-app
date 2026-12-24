@@ -410,7 +410,7 @@ body.party-open{overflow:hidden}
   display:flex;flex-direction:column;align-items:center}
 .party[hidden]{display:none}
 .party .p-haze{position:absolute;inset:-10%;background:
-  radial-gradient(45% 40% at 50% 30%,color-mix(in srgb,var(--t2) 38%,transparent),transparent 70%),
+  radial-gradient(45% 40% at 50% 30%,color-mix(in srgb,var(--t2) 26%,transparent),transparent 70%),
   radial-gradient(35% 35% at 12% 70%,color-mix(in srgb,var(--t3) 30%,transparent),transparent 70%),
   radial-gradient(35% 35% at 88% 70%,color-mix(in srgb,var(--t1) 28%,transparent),transparent 70%);
   animation:haze 6s ease-in-out infinite alternate}
@@ -447,7 +447,8 @@ body.party-open{overflow:hidden}
 .party .p-bar .pp{width:60px;height:60px;background:linear-gradient(135deg,var(--t3),var(--t2));box-shadow:0 0 24px color-mix(in srgb,var(--t3) 60%,transparent)}
 .party .p-x{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top));left:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,5,24,.55);color:#fff;font-size:18px;cursor:pointer}
 .party .p-tag{position:absolute;z-index:4;top:max(22px,env(safe-area-inset-top));right:18px;font-size:13px;font-weight:700;letter-spacing:.12em;opacity:.75}
-body:not(.is-playing) .party *,body:not(.is-playing) .party{animation-play-state:paused!important}
+body:not(.is-playing) .party *:not(.swap),body:not(.is-playing) .party{animation-play-state:paused!important}
+@media (max-width:700px){.party .p-scene{height:min(44vh,64vw)}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 </style>
 </head>
@@ -1226,7 +1227,8 @@ f(); renderSides(); syncNow();
   function swapFx(){
     if (still) return;
     const sw = $('sweep'); sw.classList.remove('go'); void sw.offsetWidth; sw.classList.add('go');
-    ['hIco','pIco','sIco','pdDisc'].forEach(id=>{ const e = $(id); if (!e) return; e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); });
+    ['hIco','pIco','sIco','pdDisc'].forEach(id=>{ const e = $(id); if (!e) return; e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); e.addEventListener('animationend', ()=>e.classList.remove('swap'), {once:true}); });
+    if (P.hidden) $('pdDisc').classList.remove('swap');
   }
   const _p = play; play = function(s, list){ const was = current && current.id; _p(s, list); if (s){ theme(s); if (s.id !== was) swapFx(); } syncParty(); };
   const _s = setState; setState = function(st){ _s(st); syncParty(); };
