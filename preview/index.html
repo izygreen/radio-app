@@ -1003,10 +1003,15 @@ f(); renderSides(); syncNow();
 <script>
 { /* live temperature in Kiryat Gat from Open-Meteo (free, no key) */
   const ico = c => c===0?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=67?'🌧️':c<=77?'🌨️':c<=82?'🌦️':'⛈️';
-  async function wx(){ try{
-      const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=31.61&longitude=34.76&current=temperature_2m,weather_code&timezone=Asia%2FJerusalem');
-      const d = (await r.json()).current;
-      $('wxT').textContent = Math.round(d.temperature_2m)+'°'; $('wxIco').textContent = ico(d.weather_code); $('wx').hidden = false;
+  const show = (t, i)=>{ $('wxT').textContent = t+'°'; $('wxIco').textContent = i; $('wx').hidden = false; };
+  async function wx(){
+    try{ /* first choice: Open-Meteo */
+      const d = (await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=31.61&longitude=34.76&current=temperature_2m,weather_code&timezone=Asia%2FJerusalem')).json()).current;
+      if (d && typeof d.temperature_2m === 'number') return show(Math.round(d.temperature_2m), ico(d.weather_code));
+    }catch(e){}
+    try{ /* backup: wttr.in */
+      const [i, t] = (await (await fetch('https://wttr.in/Kiryat+Gat?format=%c|%t&m')).text()).split('|');
+      const n = parseInt(t, 10); if (!isNaN(n)) show(n, (i||'🌡️').trim());
     }catch(e){} }
   wx(); setInterval(wx, 15*60000);
 }
