@@ -509,7 +509,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 .pz-ball .spk{transform-box:fill-box;transform-origin:50% 50%;animation:pzspk 1.9s ease-in-out infinite}
 @keyframes pzswing{0%{transform:rotate(-2.2deg)}100%{transform:rotate(2.2deg)}}
 @keyframes pzspk{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}75%{opacity:1;transform:scale(1) rotate(45deg)}}
-.pz-balls{--bs:clamp(78px,9.5vmin,132px);--bh:15vh}
+.pz-balls{--bs:clamp(96px,12vmin,150px);--bh:13vh}
 @media (max-width:700px){.pz-balls{--bs:clamp(54px,13vw,80px);--bh:32vh}}
 @media (max-width:700px){.pz-dj{top:auto;bottom:4%;height:66%}.pz-fan{top:auto;bottom:4%;height:66%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:24%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
@@ -1474,7 +1474,7 @@ f(); renderSides(); syncNow();
       d.innerHTML = `<i class="str"></i><i class="cap"></i><svg viewBox="-52 -52 104 104"><defs><radialGradient id="pzbs${balls.length}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs><circle r="${R}" fill="#15121d"/><g class="fc"></g><circle r="${R}" fill="url(#pzbs${balls.length})"/><circle r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>${spk}</svg>`;
       B.appendChild(d); balls.push({g: d.querySelector('.fc'), off: rnd()*360});
     }
-    make('13%', '0s'); make('87%', '-3.5s');
+    make('14%', '0s'); make('86%', '-3.5s');
     const draw = (rot)=>{
       for (const b of balls){
         let h = '';
