@@ -1021,8 +1021,10 @@ f(); renderSides(); syncNow();
       if (d && typeof d.temperature_2m === 'number') return show(Math.round(d.temperature_2m), ico(d.weather_code));
     }catch(e){}
     try{ /* backup: wttr.in */
-      const [i, t] = (await (await fetch('https://wttr.in/Kiryat+Gat?format=%c|%t&m')).text()).split('|');
-      const n = parseInt(t, 10); if (!isNaN(n)) show(n, (i||'🌡️').trim());
+      const c = (await (await fetch('https://wttr.in/Kiryat+Gat?format=j1')).json()).current_condition[0];
+      const w = +c.weatherCode, n = parseInt(c.temp_C, 10);
+      const wi = w===113?'☀️':w===116?'🌤️':w<=122?'☁️':[143,248,260].includes(w)?'🌫️':[200,386,389,392,395].includes(w)?'⛈️':[179,227,230,323,326,329,332,335,338,368,371].includes(w)?'🌨️':'🌧️';
+      if (!isNaN(n)) show(n, wi);
     }catch(e){} }
   wx(); setInterval(wx, 15*60000);
 }
