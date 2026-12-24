@@ -444,7 +444,8 @@ body.party-open{overflow:hidden}
 @keyframes pzled{0%{opacity:.95}50%{opacity:.18}}
 .pz-dj .rim{stroke:color-mix(in srgb,var(--t2) 70%,#fff);stroke-width:2;fill:none;opacity:.55}
 .pz-dj .jog{stroke:var(--t1);stroke-width:2.5;fill:#05030a;filter:drop-shadow(0 0 6px var(--t1))}
-.pz-dj .jogs{transform-box:fill-box;transform-origin:center;animation:spin 1.8s linear infinite}
+.pz-dj .jog{animation:pzjog 1.6s linear infinite}
+@keyframes pzjog{to{stroke-dashoffset:-108}}
 .pz-dj .strip{stroke:var(--t2);stroke-width:3;filter:drop-shadow(0 0 10px var(--t2))}
 .pz-fog{position:absolute;inset:0;pointer-events:none;opacity:.12;
   background:radial-gradient(40% 22% at 30% 72%,rgba(255,255,255,.55),transparent 70%),radial-gradient(45% 24% at 72% 66%,color-mix(in srgb,var(--t1) 50%,#fff),transparent 70%);
@@ -473,7 +474,7 @@ body.party-open{overflow:hidden}
   background:linear-gradient(90deg,#22e3ff,#a98bff,#ff4fa0,#ffc15a,#22e3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 26px rgba(123,77,255,.55));animation:pzshine 8s linear infinite,pzhue 16s linear infinite}
 @keyframes pzshine{to{background-position:200% 0}}
-@keyframes pzhue{to{filter:drop-shadow(0 0 26px rgba(123,77,255,.55)) hue-rotate(360deg)}}
+@keyframes pzhue{0%,100%{filter:drop-shadow(0 0 26px rgba(123,77,255,.55)) hue-rotate(0deg)}50%{filter:drop-shadow(0 0 26px rgba(123,77,255,.55)) hue-rotate(-55deg)}}
 .pz-now{margin-top:clamp(12px,2.2vh,24px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
 .pz-name{font-size:clamp(20px,min(3.4vw,4.6vh),46px);font-weight:800;line-height:1.1;letter-spacing:-.01em;
   text-shadow:0 0 40px color-mix(in srgb,var(--t2) 55%,transparent),0 2px 30px rgba(0,0,0,.6);overflow-wrap:anywhere}
@@ -484,7 +485,7 @@ body.party-open{overflow:hidden}
 .pz-bar button:hover{background:rgba(255,255,255,.08)}
 .pz-bar svg{width:22px;height:22px;fill:#fff}
 .pz-bar .pp{width:58px;height:58px;background:#fff}
-.pz-bar .pp svg{fill:#05030a}
+.pz-bar .pp svg,.pz-bar .pp svg *{fill:#05030a!important;stroke:none}
 body:not(.is-playing) .party *{animation-play-state:paused!important}
 @media (max-width:700px){.pz-dj{transform:scale(1.25);transform-origin:50% 100%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:24%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
