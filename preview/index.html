@@ -459,6 +459,8 @@ body.party-open{overflow:hidden}
 .pz-crowd g.p{transform-box:fill-box;animation:pzbob calc(var(--beat)*2) ease-in-out infinite alternate}
 .pz-crowd g.a{transform-box:fill-box;transform-origin:50% 100%;animation:pzsway calc(var(--beat)*4) ease-in-out infinite alternate}
 @keyframes pzsway{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+.pz-dance{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--t1) 85%,transparent)) drop-shadow(0 0 16px color-mix(in srgb,var(--t2) 45%,transparent));animation:pzpar1 26s ease-in-out infinite alternate}
+@media (max-width:700px){.pz-dance{height:40%}}
 .pz-ui{position:absolute;inset:0;z-index:5;pointer-events:none}
 .pz-ui>*{pointer-events:auto}
 .pz-top{position:absolute;top:max(18px,env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
@@ -1289,6 +1291,7 @@ f(); renderSides(); syncNow();
     </svg>
     <div class="pz-fog"></div>
     <svg class="pz-crowd pzb" id="pzBack" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"></svg>
+    <svg class="pz-dance" id="pzDance" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"></svg>
     <svg class="pz-crowd pzf" id="pzFront" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"></svg>
   </div>
   <div class="pz-ui">
@@ -1363,6 +1366,60 @@ f(); renderSides(); syncNow();
   const _p = play; play = function(s, list){ _p(s, list); sync(); };
   new MutationObserver(sync).observe(document.body, {attributes:true, attributeFilter:['class']});
   document.addEventListener('visibilitychange', async ()=>{ if (!P.hidden && document.visibilityState==='visible' && 'wakeLock' in navigator){ try{ wl = await navigator.wakeLock.request('screen'); }catch(e){} } });
+}
+</script>
+
+<script>
+{ /* party mode: grown-up dancers, moving with the beat */
+  const $ = id => document.getElementById(id), P = $('party'), B = .484;
+  const SP = 'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"';
+  const rot = (a, b, dur, d) => `<animateTransform attributeName="transform" type="rotate" values="${a};${b};${a}" dur="${dur.toFixed(3)}s" begin="${d.toFixed(2)}s" ${SP}/>`;
+  const bob = (dy, dur, d, dx=0) => `<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${dur.toFixed(3)}s" begin="${d.toFixed(2)}s" ${SP}/>`;
+  let seed = 28; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  /* angles: 0 = hanging down; for the right limb (side 1) negative lifts it outwards, for the left (side -1) positive */
+  const MOVES = {
+    groove: { body:[0,0,.968], bobY:7, arms:[[22,-18,-80,-55],[22,-18,-80,-55]], legs:[[6,-12,0,22],[-6,10,22,0]] },
+    hands:  { body:[-6,6,1.936], bobY:5, arms:[[155,170,15,-10],[155,170,15,-10]], legs:[[4,-4,8,14],[-4,4,14,8]] },
+    pump:   { body:[-3,4,.968], bobY:8, arms:[[60,165,-60,-5],[25,-5,-95,-70]], legs:[[5,-10,0,20],[-5,10,20,0]] },
+    wave:   { body:[-8,8,1.936], bobY:4, arms:[[120,175,-25,25],[175,120,25,-25]], legs:[[6,-6,6,16],[-6,6,16,6]] },
+    shuffle:{ body:[-4,4,.968], bobY:6, arms:[[35,10,-90,-60],[10,35,-60,-90]], legs:[[22,-6,-10,25],[-6,22,25,-10]] },
+  };
+  const NAMES = Object.keys(MOVES);
+  function limb(x, y, len1, len2, w, a1, a2, b1, b2, side, dur, d, fill){
+    const s = side; /* mirror for the left side */
+    return `<g transform="translate(${x} ${y})"><g>${rot(s*a1, s*a2, dur, d)}<line x1="0" y1="0" x2="0" y2="${len1}" stroke="${fill}" stroke-width="${w}" stroke-linecap="round"/>`+
+      `<g transform="translate(0 ${len1})"><g>${rot(s*b1, s*b2, dur, d)}<line x1="0" y1="0" x2="0" y2="${len2}" stroke="${fill}" stroke-width="${w*.86}" stroke-linecap="round"/></g></g></g></g>`;
+  }
+  function dancer(x, s, move, fill){
+    const m = MOVES[move], d = -R()*2, dur = m.body[2];
+    /* feet at 0,0, about 180 units tall */
+    const arm = (side, k) => { const [a1,a2,b1,b2] = m.arms[k]; return limb(side*17, -147, 33, 31, 9, -a1, -a2, -b1, -b2, side, k ? dur : dur, d + (k ? B/2 : 0), fill); };
+    const leg = (side, k) => { const [a1,a2,b1,b2] = m.legs[k]; return limb(side*8, -92, 46, 46, 12, -a1, -a2, b1, b2, side, dur, d, fill); };
+    return `<g transform="translate(${x} 412) scale(${s})"><g>${bob(-m.bobY, B, d)}<g>${rot(m.body[0]+' 0 -92', m.body[1]+' 0 -92', m.body[2]*2, d)}`+
+      `${leg(-1,0)}${leg(1,1)}`+
+      `<path d="M-18 -150 Q-21 -124 -11 -101 L-15 -88 L15 -88 L11 -101 Q21 -124 18 -150 Q0 -157 -18 -150Z" fill="${fill}"/>`+
+      `<rect x="-5" y="-160" width="10" height="12" rx="4" fill="${fill}"/><ellipse cx="0" cy="-170" rx="11" ry="13" fill="${fill}"/>`+
+      `${arm(-1,0)}${arm(1,1)}</g></g></g>`;
+  }
+  function layout(){
+    const svg = $('pzDance'); if (!svg) return;
+    const W = svg.clientWidth || innerWidth, H = svg.clientHeight || innerHeight*.45;
+    const sc = Math.max(W/1600, H/420), vis = W / sc, x0 = 800 - vis/2;  /* visible part of the 1600-wide floor */
+    seed = 28; let h = '';
+    if (vis > 1100){
+      [[250,1.1],[480,1.05],[1120,1.05],[1350,1.1]].forEach(([x,s],i)=>{ if (x > x0 && x < x0+vis) h += dancer(x, s, NAMES[(i+2)%5], '#0a0716'); });
+      [[120,1.6],[360,1.5],[1240,1.5],[1480,1.6]].forEach(([x,s],i)=>{ if (x > x0+30 && x < x0+vis-30) h += dancer(x, s, NAMES[i%5], '#000'); });
+    } else {
+      [.13,.37,.63,.87].forEach((f,i)=>{ h += dancer(x0 + vis*f, 1.45, NAMES[i%5], '#000'); });
+    }
+    svg.innerHTML = h;
+    if (!document.body.classList.contains('is-playing')) try{ svg.pauseAnimations(); }catch(e){}
+  }
+  function sync(){ const svg = $('pzDance'); if (!svg || P.hidden) return;
+    try{ (document.body.classList.contains('is-playing') && !matchMedia('(prefers-reduced-motion: reduce)').matches) ? svg.unpauseAnimations() : svg.pauseAnimations(); }catch(e){} }
+  new MutationObserver(()=>{ if (!P.hidden){ if (!$('pzDance').childElementCount) layout(); sync(); } }).observe(P, {attributes:true, attributeFilter:['hidden']});
+  new MutationObserver(sync).observe(document.body, {attributes:true, attributeFilter:['class']});
+  let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ if (!P.hidden){ layout(); sync(); } }, 200); });
 }
 </script>
 
