@@ -363,6 +363,12 @@
   @keyframes lthue{from{filter:hue-rotate(0deg) drop-shadow(0 0 14px rgba(123,77,255,.55))}to{filter:hue-rotate(360deg) drop-shadow(0 0 14px rgba(123,77,255,.55))}}
   @keyframes lthue2{to{filter:hue-rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.lt .nm,.lt .eq{animation:none}}
+  /* ===== round neon-ring logos for favourites (style from the /new/ link) ===== */
+  .pitem .ico,.tab-fav .st .ico{border-radius:50%!important;border:2.5px solid transparent;overflow:hidden;
+    background:linear-gradient(#120826,#120826) padding-box,var(--neon) border-box;box-shadow:0 0 0 2px var(--bg),0 0 14px rgba(123,77,255,.5)}
+  .pitem .ico{width:44px;height:44px}
+  .pitem .ico img,.tab-fav .st .ico img{width:100%!important;height:100%!important;border-radius:50%;object-fit:cover}
+  .pitem.on .ico,.tab-fav .st.playing .ico{box-shadow:0 0 0 2px var(--bg),0 0 18px rgba(255,46,136,.75)}
 </style>
 </head>
 <body>
@@ -640,7 +646,7 @@ function chips(items, on, attr){
 }
 
 async function showTab(t, sub){
-  tab = t;
+  tab = t; document.body.classList.toggle('tab-fav', t==='favs');
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
   $('chips').hidden = true;
   const note = $('note'), title = $('title');
