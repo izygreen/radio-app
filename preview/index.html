@@ -345,6 +345,24 @@
   @media (min-width:1100px){.hero{min-height:168px;--cw:470px}}
   @media (min-width:381px) and (max-width:699px){.hero{--cw:132px}.club{top:-14px;bottom:-14px}}
   @media (max-width:380px){.club{display:none}}
+  /* ===== banner + now playing stay at the top while stations scroll ===== */
+  body{overflow-x:clip}
+  .pin{position:sticky;top:0;z-index:12;margin:0 -16px;padding:10px 16px 16px;background:rgba(11,6,32,.86);backdrop-filter:blur(14px);
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
+  .pin .lt{margin-bottom:10px;padding:10px 18px 12px}
+  .pin .lt .nm{font-size:clamp(20px,5vw,34px)}
+  .pin .lt .eq{height:12px;margin-top:5px}
+  .pin .hero{margin-bottom:0}
+  @media (min-width:700px){.pin .hero{min-height:128px}}
+  @media (min-width:1100px){.pin .hero{min-height:138px}}
+  @media (max-width:560px){.pin{padding-top:6px}.pin .lt{padding:8px 12px 10px;margin-bottom:8px}.pin .lt .by{font-size:9.5px;margin-bottom:2px}
+    .pin .hero{padding:10px 12px 30px}.pin .hero .ico{width:58px;height:58px}.pin .hero .play-xl{width:48px;height:48px}.hero-n{font-size:19px}}
+  /* FAB28 title keeps changing colour */
+  .lt .nm{animation:ltshine 6s linear infinite,lthue 14s linear infinite}
+  .lt .eq{animation:lthue2 14s linear infinite}
+  @keyframes lthue{from{filter:hue-rotate(0deg) drop-shadow(0 0 14px rgba(123,77,255,.55))}to{filter:hue-rotate(360deg) drop-shadow(0 0 14px rgba(123,77,255,.55))}}
+  @keyframes lthue2{to{filter:hue-rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.lt .nm,.lt .eq{animation:none}}
 </style>
 </head>
 <body>
@@ -369,6 +387,7 @@
 
 <main>
 
+  <div class="pin">
   <section class="lt" aria-label="Line team FAB28">
     <svg class="w" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 40 Q50 10 100 35 T200 32 T300 30 T400 28 V60 H0Z" fill="rgba(255,61,139,.35)"/>
@@ -420,6 +439,7 @@
     </div>
     <button class="play-xl" id="hPlay" aria-label="נגן/השהה"></button>
   </section>
+  </div>
   <div class="section-h"><h2 id="title">ישראל</h2></div>
   <div id="chips" class="chips" hidden></div>
   <p id="note" class="note"></p>
