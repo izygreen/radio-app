@@ -977,7 +977,7 @@ const _updateNow = updateNow; updateNow = function(){ _updateNow(); syncFull(); 
 const _setState = setState; setState = function(s){ _setState(s); syncFull(); };
 new MutationObserver(syncFull).observe($('mute'), {attributes:true, childList:true});
 $('player').addEventListener('click', e=>{
-  if (e.target.closest('button,input')) return;
+  if (e.composedPath().some(el=>el.tagName==='BUTTON'||el.tagName==='INPUT')) return;
   full.classList.add('show'); full.setAttribute('aria-hidden','false'); syncFull(); });
 $('fClose').onclick = ()=>{ full.classList.remove('show'); full.setAttribute('aria-hidden','true'); };
 $('fPlay').onclick = toggle; $('fNext').onclick = ()=>step(1); $('fPrev').onclick = ()=>step(-1);
