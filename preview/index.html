@@ -340,6 +340,17 @@
   .tk-in i{font-style:normal;color:#ff5aa3;margin-inline-start:26px;-webkit-text-fill-color:#ff5aa3}
   @keyframes tkmove{to{transform:translateX(-50%)}}
   @media (max-width:420px){.ticker{height:40px}.tk-in span{font-size:15px;letter-spacing:2px;padding:0 16px}.wx{padding:0 10px}.wx small{display:none}}
+  /* festive team look */
+  .ticker{height:54px;position:relative;background:linear-gradient(90deg,#170a38,#250a3c) padding-box,linear-gradient(90deg,#22e3ff,#7b4dff,#ff2e88,#ffc15a,#22e3ff) border-box;background-size:auto,300% 100%;animation:tkborder 6s linear infinite,tkglow 2.4s ease-in-out infinite}
+  @keyframes tkborder{to{background-position:0 0,-300% 0}}
+  @keyframes tkglow{50%{box-shadow:0 0 34px rgba(255,46,136,.45),0 0 60px rgba(34,227,255,.2)}}
+  .tk-in span{font-size:22px;background-size:200% 100%;animation:tkshine 3s linear infinite}
+  @keyframes tkshine{to{background-position:-200% 0}}
+  .tk-in em{font-style:normal;font-size:20px;padding:0 6px;display:inline-block;animation:tkhop 1.2s ease-in-out infinite}
+  .tk-in em:nth-of-type(2n){animation-delay:.6s}
+  @keyframes tkhop{50%{transform:translateY(-5px) rotate(-8deg)}}
+  @media (max-width:420px){.ticker{height:44px}.tk-in span{font-size:16px}.tk-in em{font-size:16px}}
+  @media (prefers-reduced-motion:reduce){.ticker,.tk-in span,.tk-in em{animation:none!important}}
   @media (prefers-reduced-motion:reduce){.tk-in{animation:none}}
 </style>
 </head>
@@ -364,7 +375,7 @@
 </header>
 
 <main>
-<div class="ticker" aria-label="Line management, מזג האוויר בקרית גת"><div class="wx" id="wx" hidden><span id="wxIco">🌡️</span><b id="wxT">--°</b><small>קרית גת</small></div><div class="tk" aria-hidden="true"><div class="tk-in"><span>Line management<i>✦</i></span><span>Line management<i>✦</i></span><span>Line management<i>✦</i></span><span>Line management<i>✦</i></span><span>Line management<i>✦</i></span><span>Line management<i>✦</i></span><span>Line management<i>✦</i></span><span>Line management<i>✦</i></span></div></div></div>
+<div class="ticker" aria-label="Line management, מזג האוויר בקרית גת"><div class="wx" id="wx" hidden><span id="wxIco">🌡️</span><b id="wxT">--°</b><small>קרית גת</small></div><div class="tk" aria-hidden="true"><div class="tk-in"><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em><span>Line management</span><em>🎉</em><em>💪</em><em>⭐</em></div></div></div>
   <section class="lt" aria-label="Line team FAB28">
     <svg class="w" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 40 Q50 10 100 35 T200 32 T300 30 T400 28 V60 H0Z" fill="rgba(255,61,139,.35)"/>
