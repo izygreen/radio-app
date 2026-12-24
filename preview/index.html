@@ -254,9 +254,9 @@
   .carbtn{background:linear-gradient(135deg,#7b4dff,#ff2e88)}
   nav button.on{background:linear-gradient(135deg,#7b4dff,#ff2e88);box-shadow:0 0 18px rgba(255,46,136,.45)}
   /* banner: neon title */
-  .lt{background:linear-gradient(150deg,#1d0f45,#12082b 55%,#2a0a2e)}
   .lt .nm{background:linear-gradient(90deg,#22e3ff,#a98bff,#ff5aa3,#ffc15a,#22e3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
-    filter:drop-shadow(0 0 14px rgba(123,77,255,.55))}
+    animation:ltshine 6s linear infinite;filter:drop-shadow(0 0 14px rgba(123,77,255,.55))}
+  @keyframes ltshine{to{background-position:-200% 0}}
   /* now playing: neon frame, record disc, waves */
   .hero{border:1.5px solid transparent;background:linear-gradient(150deg,#1d0f45,#12082b 55%,#2a0a2e) padding-box,var(--neon) border-box;
     box-shadow:0 0 34px rgba(123,77,255,.38);padding-bottom:36px;isolation:isolate}
@@ -284,7 +284,6 @@
   .side{display:none}
   @media (min-width:1400px){
     .top,nav,main{max-width:min(1200px, calc(100vw - 700px))}
-    .lt{display:none}
     .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:18px;bottom:112px;width:310px;z-index:15;overflow:hidden}
     .side-r{right:20px}.side-l{left:20px}
     .panel{background:rgba(20,10,44,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:16px;min-height:0}
@@ -479,7 +478,7 @@
   <div class="panel"><h3>🕘 שמעת לאחרונה</h3><div class="plist" id="sRecent"></div></div>
 </aside>
 <aside class="side side-l" aria-label="פינת הצוות ומה מתנגן">
-  <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div><div class="nm2">Line team FAB28</div><div class="by2">created by <b>Izhar Shatzky Green</b></div></div>
+  <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div></div>
   <div class="panel now">
     <div class="bigdisc"><div class="ico" id="sIco">♪</div></div>
     <div class="sn" id="sName">בחרו תחנה</div><div class="ss" id="sSub"></div>
