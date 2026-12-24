@@ -341,6 +341,32 @@
   @media (max-width:560px){.lm{height:52px;padding:0 10px}.lm-t{font-size:15px;letter-spacing:.26em;padding-left:.26em}.wx{padding:4px 8px}.wx small{display:none}}
   @media (max-width:380px){.lm-t{font-size:13px;letter-spacing:.18em}}
   @media (prefers-reduced-motion:reduce){.lm-t{animation:none}}
+  /* ===== animated DJ in the now-playing card ===== */
+  .dj{flex:none;width:210px;filter:drop-shadow(0 0 6px rgba(169,139,255,.55))}
+  .dj svg{width:100%;height:auto;display:block;overflow:visible}
+  .dj *{transform-box:fill-box}
+  .dj-up{transform-origin:50% 100%;animation:djbob .47s ease-in-out infinite alternate}
+  .dj-arm{transform-origin:100% 0;animation:djscratch .94s ease-in-out infinite}
+  .dj-rec{animation:djspin 1.1s linear infinite}
+  .dj-beam{opacity:.18;transform-origin:50% 0;transition:opacity .6s}
+  .b1{animation:djsweep1 5s ease-in-out infinite alternate}
+  .b2{animation:djsweep2 6s ease-in-out infinite alternate}
+  .dj-led rect{transform-origin:50% 100%;animation:djled .6s ease-in-out infinite alternate}
+  .dj-led rect:nth-child(2){animation-delay:-.2s}.dj-led rect:nth-child(3){animation-delay:-.4s}.dj-led rect:nth-child(4){animation-delay:-.1s}.dj-led rect:nth-child(5){animation-delay:-.3s}
+  @keyframes djbob{to{transform:translateY(2.5px)}}
+  @keyframes djscratch{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+  @keyframes djspin{to{stroke-dashoffset:-22}}
+  @keyframes djsweep1{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+  @keyframes djsweep2{from{transform:rotate(9deg)}to{transform:rotate(-10deg)}}
+  @keyframes djled{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+  .dj *{animation-play-state:paused}
+  .is-playing .dj *{animation-play-state:running}
+  .is-playing .dj-beam{opacity:.75}
+  .dj-led{opacity:.35}.is-playing .dj-led{opacity:1}
+  @media (max-width:900px){.dj{width:150px}}
+  @media (max-width:560px){.dj{width:104px}}
+  @media (max-width:380px){.dj{display:none}}
+  @media (prefers-reduced-motion:reduce){.dj *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -382,6 +408,33 @@
       <div class="hero-n" id="hName">בחרו תחנה ותתחילו לזוז</div>
       <div class="hero-s" id="hSub"></div>
     </div>
+    <div class="dj" aria-hidden="true"><svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="djg" x1="0" x2="1"><stop offset="0" stop-color="#22e3ff"/><stop offset=".5" stop-color="#a98bff"/><stop offset="1" stop-color="#ff4fa0"/></linearGradient>
+    <linearGradient id="djb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fa0" stop-opacity=".55"/><stop offset="1" stop-color="#ff4fa0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="djc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22e3ff" stop-opacity=".5"/><stop offset="1" stop-color="#22e3ff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path class="dj-beam b1" d="M8 0 L60 120 L-20 120 Z" fill="url(#djb)"/>
+  <path class="dj-beam b2" d="M212 0 L240 120 L160 120 Z" fill="url(#djc)"/>
+  <g stroke="url(#djg)" stroke-width="2.4">
+    <g class="dj-up">
+      <circle cx="110" cy="30" r="11" fill="#140a30"/>
+      <path d="M97 31 A13 13 0 0 1 123 31"/>
+      <rect x="94" y="27" width="5" height="10" rx="2.5" fill="#140a30"/>
+      <rect x="121" y="27" width="5" height="10" rx="2.5" fill="#140a30"/>
+      <path d="M126 56 L142 47 L127 34"/>
+    </g>
+    <path d="M110 42 L110 46 M86 84 C88 64 96 52 110 50 C124 52 132 64 134 84" fill="#140a30"/>
+    <g class="dj-arm"><path d="M94 56 C80 64 70 72 62 80"/><circle cx="61" cy="81" r="2.6" fill="#fff" stroke="none"/></g>
+    <rect x="10" y="84" width="200" height="22" rx="6" fill="#120826"/>
+    <ellipse cx="54" cy="84" rx="30" ry="6.5" fill="#1a0d3a"/>
+    <ellipse class="dj-rec" cx="54" cy="84" rx="20" ry="4.2" stroke-dasharray="6 5" stroke-width="1.6"/>
+    <ellipse cx="166" cy="84" rx="30" ry="6.5" fill="#1a0d3a"/>
+    <ellipse class="dj-rec" cx="166" cy="84" rx="20" ry="4.2" stroke-dasharray="6 5" stroke-width="1.6"/>
+    <rect x="94" y="88" width="32" height="13" rx="3"/>
+  </g>
+  <g class="dj-led" fill="#22e3ff"><rect x="99" y="91" width="3" height="7" rx="1"/><rect x="104" y="91" width="3" height="7" rx="1"/><rect x="109" y="91" width="3" height="7" rx="1"/><rect x="114" y="91" width="3" height="7" rx="1"/><rect x="119" y="91" width="3" height="7" rx="1"/></g>
+</svg></div>
     <button class="play-xl" id="hPlay" aria-label="נגן/השהה"></button>
   </section>
   <div class="section-h"><h2 id="title">ישראל</h2></div>
