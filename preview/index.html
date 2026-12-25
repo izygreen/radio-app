@@ -1421,10 +1421,10 @@ f(); renderSides(); syncNow();
     const m = MOVES[move], d = -R()*2, dur = m.body[2];
     /* feet at 0,0, about 180 units tall */
     const arm = (side, k) => { const [a1,a2,b1,b2] = m.arms[k]; return limb(side*17, -147, 33, 31, 9, -a1, -a2, -b1, -b2, side, k ? dur : dur, d + (k ? B/2 : 0), fill); };
-    const leg = (side, k) => { const [a1,a2,b1,b2] = m.legs[k]; return limb(side*8, -92, 46, 46, 15, -a1, -a2, b1, b2, side, dur, d, fill); };
+    const leg = (side, k) => { const [a1,a2,b1,b2] = m.legs[k]; return limb(side*13, -92, 46, 46, 12.5, -(a1+14), -(a2+14), -b1*.5, -b2*.5, side, dur, d, fill); };
     return `<g transform="translate(${x} ${y}) scale(${s})"><g>${bob(-m.bobY, B, d)}<g>${rot(m.body[0]+' 0 -92', m.body[1]+' 0 -92', m.body[2]*2, d)}`+
       `${leg(-1,0)}${leg(1,1)}`+
-      `<path d="M-18 -150 Q-21 -124 -11 -101 L-15 -88 L15 -88 L11 -101 Q21 -124 18 -150 Q0 -157 -18 -150Z" fill="${fill}"/>`+
+      `<path d="M-18 -150 Q-21 -124 -11 -101 L-20 -86 L20 -86 L11 -101 Q21 -124 18 -150 Q0 -157 -18 -150Z" fill="${fill}"/>`+
       `<rect x="-5" y="-160" width="10" height="12" rx="4" fill="${fill}"/><ellipse cx="0" cy="-170" rx="11" ry="13" fill="${fill}"/>`+
       `${arm(-1,0)}${arm(1,1)}</g></g></g>`;
   }
