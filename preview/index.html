@@ -349,6 +349,12 @@
   .wx b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
   .wx small{color:var(--muted);font-size:12px}
   @media (max-width:560px){.lt .wx{padding:3px 8px;left:10px;bottom:8px}.wx small{display:none}}
+  /* big temperature, as tall as the banner */
+  .lt .wx{top:8px;bottom:8px;left:10px;padding:0 16px;gap:10px;border-radius:16px;background:rgba(6,3,18,.45);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 0 18px rgba(255,46,136,.25)}
+  .lt .wx #wxIco{font-size:clamp(26px,3.4vw,36px);line-height:1}
+  .lt .wx b{font:900 clamp(26px,3.4vw,38px)/1 Rubik,Arial,sans-serif;color:#fff;text-shadow:0 0 10px #ff2e88,0 0 22px rgba(255,46,136,.7)}
+  .lt .wx small{font-size:13px;font-weight:700;color:#ffe3f0}
+  @media (max-width:560px){.lt .wx{top:6px;bottom:6px;left:8px;padding:0 8px;gap:2px;flex-direction:column;justify-content:center}.lt .wx #wxIco{font-size:20px}.lt .wx b{font-size:20px}}
   /* ===== animated club scene in the now-playing card ===== */
   .hero{--cw:0px}
   .hero-m{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-inline-end:var(--cw)}
