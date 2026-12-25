@@ -328,6 +328,14 @@
   /* ===== LINE MANAGEMENT title + Kiryat Gat weather ===== */
   .lt .wx{position:absolute;left:12px;bottom:10px;z-index:1;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);direction:rtl;white-space:nowrap;font-size:13px}
   .wx[hidden]{display:none}
+  .lt .awake{position:absolute;right:12px;bottom:10px;z-index:1;display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);direction:rtl;white-space:nowrap;font-size:12px;color:var(--muted);transition:border-color .4s,color .4s}
+  .awake svg{width:16px;height:16px;flex:none}
+  .awake i{width:7px;height:7px;border-radius:50%;background:#6b6680;flex:none;transition:background .4s,box-shadow .4s}
+  .awake .s{display:none}
+  .awake.on{color:#d8ffe9;border-color:rgba(61,245,160,.45)}
+  .awake.on i{background:#3df5a0;box-shadow:0 0 8px #3df5a0;animation:awk 2.4s ease-in-out infinite}
+  @keyframes awk{50%{opacity:.45}}
+  @media (max-width:560px){.lt .awake{padding:3px 8px;right:10px;bottom:8px}.awake .l{display:none}.awake .s{display:inline}}
   .wx b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
   .wx small{color:var(--muted);font-size:12px}
   @media (max-width:560px){.lt .wx{padding:3px 8px;left:10px;bottom:8px}.wx small{display:none}}
@@ -545,6 +553,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
       <path d="M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z" fill="rgba(124,92,255,.45)"><animate attributeName="d" dur="5.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z;M0 40 Q60 56 120 38 T240 48 T400 34 V60 H0Z;M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z"/></path>
     </svg>
     <div class="wx" id="wx" hidden><span id="wxIco">🌡️</span><b id="wxT">--°</b><small>קרית גת</small></div>
+    <div class="awake" id="awake" title="מניעת שינה של המסך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><i></i><span class="l" id="awkL">המסך עלול להיכבות</span><span class="s" id="awkS">מסך רגיל</span></div>
     <div class="by">created by <b>Izhar Shatzky Green</b></div>
     <div class="nm">Line team FAB28</div>
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1516,15 +1525,20 @@ f(); renderSides(); syncNow();
 /* keep the screen awake whenever the page is open and in view (Screen Wake Lock) */
 {
   let lock = null, busy = false;
+  const show = () => { const on = !!lock, el = document.getElementById('awake'); if (!el) return;
+    el.classList.toggle('on', on);
+    document.getElementById('awkL').textContent = on ? 'המסך לא ייכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
+    document.getElementById('awkS').textContent = on ? 'מסך ער' : 'מסך רגיל'; };
   const keepAwake = async () => {
-    if (!('wakeLock' in navigator) || busy) return;
+    if (!('wakeLock' in navigator)){ show(); return; }
+    if (busy) return;
     const want = document.visibilityState === 'visible';
     busy = true;
     try {
-      if (want && !lock){ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      if (want && !lock){ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; show(); }); }
       else if (!want && lock){ const l = lock; lock = null; await l.release(); }
     } catch(e) { lock = null; }
-    busy = false;
+    busy = false; show();
   };
   document.addEventListener('visibilitychange', keepAwake);
   ['pointerdown','keydown'].forEach(t => document.addEventListener(t, keepAwake, {passive:true}));  /* some browsers only allow it after a tap */
