@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>t</title><pre id="o" style="white-space:pre-wrap;font:12px monospace">start</pre>
+<script>
+const o=document.getElementById('o');const log=t=>o.textContent+='\n'+t;
+const U='https://www.kan.org.il/umbraco/surface/NewsFlashSurface/GetNews?currentPageId=1579';
+fetch(U,{cache:'no-store'}).then(r=>log('nostore ok '+r.status)).catch(e=>log('nostore FAIL '+e));
+fetch(U).then(r=>r.text()).then(h=>{const d=new DOMParser().parseFromString(h,'text/html');const it=d.querySelectorAll('.flashes-item');log('items '+it.length);for(let i=0;i<3&&i<it.length;i++)log(it[i].outerHTML.slice(0,900));}).catch(e=>log('FAIL '+e));
+</script>
