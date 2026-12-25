@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
+
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
@@ -328,6 +329,24 @@
   /* ===== LINE MANAGEMENT title + Kiryat Gat weather ===== */
   .lt .wx{position:absolute;left:12px;bottom:10px;z-index:1;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);direction:rtl;white-space:nowrap;font-size:13px}
   .wx[hidden]{display:none}
+  .lt .awake{position:absolute;right:12px;bottom:10px;z-index:1;display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);direction:rtl;white-space:nowrap;font-size:12px;color:var(--muted);transition:border-color .4s,color .4s}
+  .awake svg{width:16px;height:16px;flex:none}
+  .awake i{width:7px;height:7px;border-radius:50%;background:#6b6680;flex:none;transition:background .4s,box-shadow .4s}
+  .awake .s{display:none}
+  .awake.on{color:#d8ffe9;border-color:rgba(61,245,160,.45)}
+  .awake.on i{background:#3df5a0;box-shadow:0 0 8px #3df5a0;animation:awk 2.4s ease-in-out infinite}
+  @keyframes awk{50%{opacity:.45}}
+  .player .cbtn.meet{width:auto;height:44px;border-radius:22px;padding:0 13px 0 11px;gap:6px;display:flex;align-items:center;background:transparent;border:2px solid var(--glass-2);font:700 13px Rubik,sans-serif;color:inherit}
+  .player .cbtn.meet svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .player .cbtn.meet.on{background:#ffc15a;border-color:#ffc15a;color:#1a0b2e}
+  .awake-dock{display:none}
+  @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
+    .lt .awake{display:none}
+    .awake-dock{display:flex;position:fixed;left:20px;bottom:24px;width:310px;z-index:15;justify-content:center;align-items:center;gap:9px;border:1px solid var(--line);color:var(--muted);direction:rtl;transition:border-color .4s,color .4s;padding:12px 14px;border-radius:18px;background:rgba(20,10,44,.72);backdrop-filter:blur(14px);font-size:14px}
+    .awake-dock svg{width:18px;height:18px}
+    .awake-dock i{width:8px;height:8px}
+  }
+  @media (max-width:560px){.lt .awake{padding:3px 8px;right:10px;bottom:8px}.awake .l{display:none}.awake .s{display:inline}}
   .wx b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
   .wx small{color:var(--muted);font-size:12px}
   @media (max-width:560px){.lt .wx{padding:3px 8px;left:10px;bottom:8px}.wx small{display:none}}
@@ -473,6 +492,25 @@ body.party-open{overflow:hidden}
 .pz-top{position:absolute;top:max(18px,env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
 .pz-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center}
 .pz-x svg{width:16px;height:16px}
+.pz-side{position:absolute;top:44%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 24px 14px;border-radius:26px;
+  background:rgba(6,3,18,.62);backdrop-filter:blur(12px);border:2px solid transparent;
+  background-image:linear-gradient(rgba(6,3,18,.72),rgba(6,3,18,.72)),linear-gradient(120deg,#22e3ff,#a98bff,#ff2e88,#ffc15a);background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:0 0 28px rgba(34,227,255,.35),0 0 60px rgba(255,46,136,.22);direction:rtl;text-align:center}
+.pz-side[hidden]{display:none}
+.pz-side-r{right:clamp(14px,3vw,48px)}.pz-side-l{left:clamp(14px,3vw,48px)}
+.pz-clock{font:900 clamp(46px,7.4vh,84px)/1 Rubik,Arial,sans-serif;letter-spacing:2px;font-variant-numeric:tabular-nums;direction:ltr;color:#fff;
+  text-shadow:0 0 10px #22e3ff,0 0 26px #22e3ff,0 0 48px rgba(169,139,255,.9)}
+.pz-date{font:700 clamp(13px,1.8vh,17px)/1.2 Rubik,Arial,sans-serif;color:#d9f9ff}
+.pz-temp{display:flex;align-items:center;gap:8px;direction:ltr}
+.pz-temp i{font-style:normal;font-size:clamp(34px,5.4vh,60px);line-height:1;filter:drop-shadow(0 0 12px rgba(255,193,90,.8))}
+.pz-temp b{font:900 clamp(46px,7.4vh,84px)/1 Rubik,Arial,sans-serif;color:#fff;text-shadow:0 0 10px #ff2e88,0 0 26px #ff2e88,0 0 48px rgba(255,193,90,.8)}
+.pz-place{font:700 clamp(13px,1.8vh,17px)/1.2 Rubik,Arial,sans-serif;color:#ffe3f0}
+@media (max-width:700px){
+  .pz-side{top:41%;padding:10px 14px 9px;border-radius:18px}
+  .pz-clock,.pz-temp b{font-size:clamp(30px,8.6vw,40px)}
+  .pz-temp i{font-size:clamp(22px,6vw,28px)}
+  .pz-date,.pz-place{font-size:11px}
+}
 .pz-brand{font-size:12px;letter-spacing:.42em;font-weight:700;opacity:.7}
 .pz-title{position:absolute;top:clamp(70px,11vh,130px);left:0;right:0;text-align:center;padding:0 20px}
 .pz-live{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.3em;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);backdrop-filter:blur(8px)}
@@ -495,6 +533,15 @@ body.party-open{overflow:hidden}
 .pz-bar svg{width:22px;height:22px;fill:#fff}
 .pz-bar .pp,.pz-bar .pp:hover{width:58px;height:58px;background:#fff}
 .pz-bar .pp svg,.pz-bar .pp svg *{fill:#05030a!important;stroke:none}
+.pz-bar .pz-vol{width:120px;accent-color:#ff2e88;margin:0 4px;cursor:pointer}
+.pz-bar .pz-meet{width:auto;border-radius:23px;padding:0 14px 0 12px;gap:6px;display:flex;color:#fff;font:600 14px Rubik,Arial,sans-serif;border:1px solid rgba(255,255,255,.28)}
+.pz-bar .pz-meet svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.pz-bar .pz-meet.on,.pz-bar .pz-meet.on:hover{background:#ffc15a;border-color:#ffc15a;color:#1a0b2e}
+@media (max-width:560px){
+  .pz-bar{flex-wrap:wrap;justify-content:center;width:min(92vw,340px);border-radius:30px;gap:6px 8px;padding:8px 12px}
+  .pz-bar .pz-vol{order:9;flex:1;width:auto;min-width:0;margin:2px 6px 4px}
+  .pz-bar .pz-meet{order:10;height:40px}
+}
 body:not(.is-playing) .party *{animation-play-state:paused!important}
 .pz-specks{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.6;pointer-events:none}
 .pz-specks g{transform-origin:800px 180px;animation:pzspin 48s linear infinite}
@@ -509,10 +556,11 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 .pz-ball .spk{transform-box:fill-box;transform-origin:50% 50%;animation:pzspk 1.9s ease-in-out infinite}
 @keyframes pzswing{0%{transform:rotate(-2.2deg)}100%{transform:rotate(2.2deg)}}
 @keyframes pzspk{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}75%{opacity:1;transform:scale(1) rotate(45deg)}}
-.pz-balls{--bs:clamp(96px,12vmin,150px);--bh:13vh}
+.pz-balls{--bs:clamp(96px,12vmin,150px);--bh:calc(13vh + 44px)}
 @media (max-width:700px){.pz-balls{--bs:clamp(54px,13vw,80px);--bh:32vh}}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
+
 </style>
 <script>/* fit the desktop layout to short or narrow windows (Windows scaling, browser zoom): scale the page so it lays out like a 1440x860 screen */
 (function(){ const r = document.documentElement;
@@ -521,9 +569,9 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     if (z < .995){ r.style.zoom = z.toFixed(3); r.style.setProperty('--unzoom', (1/z).toFixed(4)); } else { r.style.zoom = ''; r.style.setProperty('--unzoom', '1'); }
     r.style.setProperty('--lw', (innerWidth/(z<.995?z:1)).toFixed(1)+'px'); r.style.setProperty('--lh', (innerHeight/(z<.995?z:1)).toFixed(1)+'px'); };
   fit(); addEventListener('resize', fit); })();</script>
-
 </head>
 <body>
+
 <header>
   <div class="top">
     <div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div><b>גלים<span>.</span></b></div>
@@ -552,6 +600,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
       <path d="M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z" fill="rgba(124,92,255,.45)"><animate attributeName="d" dur="5.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z;M0 40 Q60 56 120 38 T240 48 T400 34 V60 H0Z;M0 48 Q60 25 120 44 T240 42 T400 40 V60 H0Z"/></path>
     </svg>
     <div class="wx" id="wx" hidden><span id="wxIco">🌡️</span><b id="wxT">--°</b><small>קרית גת</small></div>
+    <div class="awake" id="awake" title="מניעת שינה של המסך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><i></i><span class="l" id="awkL">המסך עלול להיכבות</span><span class="s" id="awkS">מסך רגיל</span></div>
     <div class="by">created by <b>Izhar Shatzky Green</b></div>
     <div class="nm">Line team FAB28</div>
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -618,6 +667,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     <button class="cbtn big" id="play" aria-label="נגן/השהה"></button>
     <button class="cbtn" id="next" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
     <button class="cbtn mute" id="mute" aria-label="השתקה" aria-pressed="false"></button>
+    <button class="cbtn meet" id="meet" aria-label="מצב ישיבה: עוצמה 1%" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.6"/><circle cx="16" cy="7" r="2.6"/><path d="M3.5 15c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M11.5 15c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M2.5 18.5h19"/></svg>ישיבה</button>
   </div>
   <input class="vol" id="vol" type="range" min="0" max="1" step="0.01" aria-label="עוצמה">
 </div>
@@ -647,6 +697,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
   <div class="panel"><h3>❤️ המועדפים שלי <small id="sFavN"></small></h3><div class="plist" id="sFavs"></div></div>
   <div class="panel"><h3>🕘 שמעת לאחרונה</h3><div class="plist" id="sRecent"></div></div>
 </aside>
+<div class="awake awake-dock" title="מניעת שינה של המסך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><i></i><span class="l">המסך עלול להיכבות</span></div>
 <aside class="side side-l" aria-label="פינת הצוות ומה מתנגן">
   <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div></div>
   <div class="panel now">
@@ -1329,12 +1380,16 @@ f(); renderSides(); syncNow();
     <div class="pz-top">
       <button class="pz-x" id="pdClose" aria-label="סגירת מצב מסיבה"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
+    <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span></div>
+    <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span></div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
       <button id="pdPrev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
       <button class="pp" id="pdPlay" aria-label="נגן/השהה"></button>
       <button id="pdNext" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
       <button id="pdMute" aria-label="השתקה"></button>
+      <input class="pz-vol" id="pdVol" type="range" min="0" max="1" step="0.01" aria-label="עוצמה">
+      <button class="pz-meet" id="pdMeet" aria-label="מצב ישיבה: עוצמה 1%" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14 14.3c.8-.4 1.6-.6 2.5-.6 2.3 0 4.2 1.5 4.8 4.6"/></svg>ישיבה</button>
     </div>
   </div>
 </div>
@@ -1523,15 +1578,23 @@ f(); renderSides(); syncNow();
 /* keep the screen awake whenever the page is open and in view (Screen Wake Lock) */
 {
   let lock = null, busy = false;
+  const show = () => { const on = !!lock;
+    document.querySelectorAll('.awake').forEach(el => {
+      el.classList.toggle('on', on);
+      const l = el.querySelector('.l'), sh = el.querySelector('.s');
+      if (l) l.textContent = on ? 'המסך לא ייכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
+      if (sh) sh.textContent = on ? 'מסך ער' : 'מסך רגיל';
+    }); };
   const keepAwake = async () => {
-    if (!('wakeLock' in navigator) || busy) return;
+    if (!('wakeLock' in navigator)){ show(); return; }
+    if (busy) return;
     const want = document.visibilityState === 'visible';
     busy = true;
     try {
-      if (want && !lock){ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      if (want && !lock){ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; show(); }); }
       else if (!want && lock){ const l = lock; lock = null; await l.release(); }
     } catch(e) { lock = null; }
-    busy = false;
+    busy = false; show();
   };
   document.addEventListener('visibilitychange', keepAwake);
   ['pointerdown','keydown'].forEach(t => document.addEventListener(t, keepAwake, {passive:true}));  /* some browsers only allow it after a tap */
@@ -1539,6 +1602,36 @@ f(); renderSides(); syncNow();
 }
 </script>
 
+<script>
+/* meeting button: drop the volume to 1%, press again to bring it back */
+{
+  const a = document.getElementById('audio'), b = document.getElementById('meet'), v = document.getElementById('vol');
+  if (a && b){
+    let before = null;
+    const mark = on => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
+    b.onclick = () => {
+      if (before === null){ before = a.volume > .01 ? a.volume : 1; a.volume = .01; mark(true); }
+      else { a.volume = before; before = null; mark(false); try{ localStorage.setItem('vol', JSON.stringify(a.volume)); }catch(e){} }
+      if (v) v.value = a.volume;
+    };
+    a.addEventListener('volumechange', () => { if (before !== null && Math.abs(a.volume - .01) > .001){ before = null; mark(false); } });
+  }
+}
+</script>
+
+<script>/* party mode: volume slider and meeting button, kept in step with the main player */
+{ const a=document.getElementById('audio'), pv=document.getElementById('pdVol'), pm=document.getElementById('pdMeet'), mv=document.getElementById('vol'), mb=document.getElementById('meet');
+  if (a && pv){ const sync=()=>{ pv.value=a.volume; if(pm && mb){ const on=mb.classList.contains('on'); pm.classList.toggle('on',on); pm.setAttribute('aria-pressed',on);} };
+    pv.oninput=()=>{ a.volume=+pv.value; if(a.muted && a.volume>0){ const m=document.getElementById('mute'); if(m) m.click(); } if(mv) mv.value=pv.value; try{localStorage.setItem('vol',JSON.stringify(a.volume));}catch(e){} };
+    if (pm && mb) pm.onclick=()=>{ mb.click(); sync(); };
+    a.addEventListener('volumechange',sync); sync(); } }
+</script>
+<script>/* party mode: clock and Kiryat Gat temperature, taken from the main screen */
+{ const g=id=>document.getElementById(id);
+  const tick=()=>{ const c=g('pdClock'); if(!c) return; c.textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); const dd=g('pdDate'); if(dd) dd.textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+    const w=g('wx'), t=g('wxT'); if(w && t && !w.hidden){ g('pdWxT').textContent=t.textContent; g('pdWxI').textContent=(g('wxIco')||{}).textContent||''; g('pdWx').hidden=false; } };
+  tick(); setInterval(tick,10000); }
+</script>
 </body>
 
 
