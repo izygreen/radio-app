@@ -532,7 +532,7 @@ body.party-open{overflow:hidden}
 .pz-col-r .pz-side-r{position:static;transform:none;right:auto;top:auto}
 .pz-ui .tv-party{position:static;width:250px;align-self:center}
 @media (min-width:701px){
-  .pz-col-r{top:calc(13vh + 44px + clamp(96px,12vmin,150px) + 8px);transform:none}
+  .pz-col-r{top:calc(4vh + 16px + clamp(96px,12vmin,150px) + 10px);transform:none}
   .pz-ui .tv-party .tradingview-widget-container{zoom:1}
   .pz-ui .tv-party .tv-cap{font-size:10px}
 }
@@ -609,13 +609,13 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 .pz-ball .spk{transform-box:fill-box;transform-origin:50% 50%;animation:pzspk 1.9s ease-in-out infinite}
 @keyframes pzswing{0%{transform:rotate(-2.2deg)}100%{transform:rotate(2.2deg)}}
 @keyframes pzspk{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}75%{opacity:1;transform:scale(1) rotate(45deg)}}
-.pz-balls{--bs:clamp(96px,12vmin,150px);--bh:calc(13vh + 44px)}
+.pz-balls{--bs:clamp(96px,12vmin,150px);--bh:calc(4vh + 16px)}
 @media (max-width:700px){.pz-balls{--bs:clamp(54px,13vw,80px);--bh:32vh}}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 
 /* party mode: both sides in proportion, same size and height */
-.pz-ui .pz-col-r,.pz-ui .pz-row-l{--h1:clamp(124px,21vh,176px);--h2:clamp(96px,15.5vh,132px);position:absolute;top:calc(13vh + 44px + clamp(96px,12vmin,150px) + 8px);transform:none;
+.pz-ui .pz-col-r,.pz-ui .pz-row-l{--h1:clamp(124px,21vh,176px);--h2:clamp(96px,15.5vh,132px);position:absolute;top:calc(4vh + 16px + clamp(96px,12vmin,150px) + 10px);transform:none;
   width:clamp(240px,19vw,290px);display:grid;grid-template-rows:var(--h1) var(--h2);gap:12px;direction:rtl}
 .pz-ui .pz-col-r{right:clamp(14px,3vw,48px);left:auto}.pz-ui .pz-row-l{left:clamp(14px,3vw,48px);right:auto}
 .pz-ui .pz-col-r>*,.pz-ui .pz-row-l>*{position:relative;transform:none;top:auto;left:auto;right:auto;width:auto;min-height:0;margin:0;box-sizing:border-box;align-self:stretch}
