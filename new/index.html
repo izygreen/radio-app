@@ -350,6 +350,12 @@
   .wx b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
   .wx small{color:var(--muted);font-size:12px}
   @media (max-width:560px){.lt .wx{padding:3px 8px;left:10px;bottom:8px}.wx small{display:none}}
+  /* big temperature, as tall as the banner */
+  .lt .wx{top:8px;bottom:8px;left:10px;padding:0 16px;gap:10px;border-radius:16px;background:rgba(6,3,18,.45);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 0 18px rgba(255,46,136,.25)}
+  .lt .wx #wxIco{font-size:clamp(26px,3.4vw,36px);line-height:1}
+  .lt .wx b{font:900 clamp(26px,3.4vw,38px)/1 Rubik,Arial,sans-serif;color:#fff;text-shadow:0 0 10px #ff2e88,0 0 22px rgba(255,46,136,.7)}
+  .lt .wx small{font-size:13px;font-weight:700;color:#ffe3f0}
+  @media (max-width:560px){.lt .wx{top:6px;bottom:6px;left:8px;padding:0 8px;gap:2px;flex-direction:column;justify-content:center}.lt .wx #wxIco{font-size:20px}.lt .wx b{font-size:20px}}
   /* ===== animated club scene in the now-playing card ===== */
   .hero{--cw:0px}
   .hero-m{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-inline-end:var(--cw)}
@@ -505,8 +511,55 @@ body.party-open{overflow:hidden}
 .pz-temp i{font-style:normal;font-size:clamp(34px,5.4vh,60px);line-height:1;filter:drop-shadow(0 0 12px rgba(255,193,90,.8))}
 .pz-temp b{font:900 clamp(46px,7.4vh,84px)/1 Rubik,Arial,sans-serif;color:#fff;text-shadow:0 0 10px #ff2e88,0 0 26px #ff2e88,0 0 48px rgba(255,193,90,.8)}
 .pz-place{font:700 clamp(13px,1.8vh,17px)/1.2 Rubik,Arial,sans-serif;color:#ffe3f0}
+/* Intel logo, as shown in the share box */
+.now:has(.now-logo) .bigdisc{width:min(150px,calc(var(--lh,100vh)*.17))}
+.now-logo{width:clamp(64px,calc(var(--lh,100vh)*.12),96px);aspect-ratio:1;border-radius:50%;margin-top:auto;margin-bottom:4px;flex:none;
+  box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 24px rgba(0,113,197,.7)}
+.pz-row-l{position:absolute;left:clamp(14px,3vw,48px);top:44%;transform:translateY(-50%);display:flex;align-items:center;gap:16px;z-index:3;direction:ltr}
+.pz-row-l .pz-side-l{position:static;transform:none;left:auto;top:auto}
+.pz-logo{width:clamp(80px,13vh,130px);aspect-ratio:1;border-radius:50%;flex:none;
+  box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 28px rgba(0,113,197,.85)}
+@media (max-width:700px){.pz-row-l{top:45%;left:12px;gap:8px}.pz-logo{width:56px}}
+/* Intel share box (TradingView ready-made widget) */
+.tv-box{border-radius:20px;padding:8px 12px 8px;border:2px solid transparent;
+  background-image:linear-gradient(rgba(10,5,26,.85),rgba(10,5,26,.85)),linear-gradient(120deg,#22e3ff,#a98bff,#ff2e88,#ffc15a);background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:0 0 22px rgba(34,227,255,.3)}
+.tv-box .tradingview-widget-container{min-height:70px;zoom:1.05}
+.tv-cap{font-size:11px;color:var(--muted,#bbb);text-align:center;margin-top:2px;direction:rtl}
+.tv-cap a{color:#9fe8ff;text-decoration:none}
+.side-r .tv-side{flex:none}
+.pz-col-r{position:absolute;right:clamp(14px,3vw,48px);top:44%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:stretch;gap:10px;z-index:3}
+.pz-col-r .pz-side-r{position:static;transform:none;right:auto;top:auto}
+.pz-ui .tv-party{position:static;width:250px;align-self:center}
+@media (min-width:701px){
+  .pz-col-r{top:calc(13vh + 44px + clamp(96px,12vmin,150px) + 8px);transform:none}
+  .pz-ui .tv-party .tradingview-widget-container{zoom:1}
+  .pz-ui .tv-party .tv-cap{font-size:10px}
+}
+@media (max-width:700px){.pz-col-r{top:45%;right:12px;gap:8px}.pz-ui .tv-party{width:170px;padding:4px 8px}.pz-ui .tv-party .tradingview-widget-container{zoom:1.05}}
+/* hourly forecast and weather mood */
+.pz-fc,.team .fc{display:flex;gap:10px;justify-content:center;direction:rtl}
+.pz-fc{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2)}
+.pz-fc span,.team .fc span{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 12px/1.1 Rubik,Arial,sans-serif;color:rgba(255,255,255,.75)}
+.pz-fc span i,.team .fc span i{font-style:normal;font-size:20px}
+.pz-fc span b,.team .fc span b{font:800 15px/1 Rubik,Arial,sans-serif;color:#fff}
+.side .team{flex:none}
+.team .fc{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.team .fc span i{font-size:17px}.team .fc span b{font-size:13px}
+.pz-side-l{overflow:hidden}
+.pz-side-l>*{position:relative;z-index:1}
+.pz-side-l::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.9;z-index:0}
+.pz-side-l.m-night::before{background:radial-gradient(circle at 18% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 14%,#fff 0 1px,transparent 2px),radial-gradient(circle at 86% 64%,#cfe8ff 0 1px,transparent 2px),radial-gradient(circle at 34% 78%,#fff 0 1px,transparent 2px),radial-gradient(circle at 58% 40%,#fff 0 .8px,transparent 1.6px),radial-gradient(ellipse at 80% 10%,rgba(120,150,255,.35),transparent 60%);animation:wxTw 3.2s ease-in-out infinite}
+.pz-side-l.m-rain::before{background:repeating-linear-gradient(105deg,transparent 0 10px,rgba(140,200,255,.35) 10px 11px,transparent 11px 22px);background-size:44px 44px;animation:wxRain .7s linear infinite}
+.pz-side-l.m-cloud::before{background:radial-gradient(ellipse 60% 40% at 20% 30%,rgba(200,210,235,.28),transparent 70%),radial-gradient(ellipse 50% 35% at 80% 70%,rgba(200,210,235,.22),transparent 70%);background-size:200% 100%;animation:wxDrift 14s linear infinite}
+.pz-side-l.m-sun::before{background:radial-gradient(circle at 25% 30%,rgba(255,193,90,.45),transparent 60%);animation:wxTw 4s ease-in-out infinite}
+@keyframes wxTw{50%{opacity:.45}}
+@keyframes wxRain{to{background-position:-12px 44px}}
+@keyframes wxDrift{to{background-position:-200% 0}}
+@media (max-width:700px){.pz-fc{gap:7px;margin-top:5px;padding-top:5px}.pz-fc span{font-size:10px}.pz-fc span i{font-size:15px}.pz-fc span b{font-size:12px}.pz-fc span:nth-child(n+5){display:none}}
+@media (prefers-reduced-motion:reduce){.pz-side-l::before{animation:none}}
 @media (max-width:700px){
-  .pz-side{top:41%;padding:10px 14px 9px;border-radius:18px}
+  .pz-side{top:45%;padding:10px 14px 9px;border-radius:18px}
   .pz-clock,.pz-temp b{font-size:clamp(30px,8.6vw,40px)}
   .pz-temp i{font-size:clamp(22px,6vw,28px)}
   .pz-date,.pz-place{font-size:11px}
@@ -561,6 +614,26 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 
+/* party mode: both sides in proportion, same size and height */
+.pz-ui .pz-col-r,.pz-ui .pz-row-l{--h1:clamp(124px,21vh,176px);--h2:clamp(96px,15.5vh,132px);position:absolute;top:calc(13vh + 44px + clamp(96px,12vmin,150px) + 8px);transform:none;
+  width:clamp(240px,19vw,290px);display:grid;grid-template-rows:var(--h1) var(--h2);gap:12px;direction:rtl}
+.pz-ui .pz-col-r{right:clamp(14px,3vw,48px);left:auto}.pz-ui .pz-row-l{left:clamp(14px,3vw,48px);right:auto}
+.pz-ui .pz-col-r>*,.pz-ui .pz-row-l>*{position:relative;transform:none;top:auto;left:auto;right:auto;width:auto;min-height:0;margin:0;box-sizing:border-box;align-self:stretch}
+.pz-ui .pz-col-r .pz-side,.pz-ui .pz-row-l .pz-side{justify-content:center;padding:8px 12px;gap:2px}
+.pz-ui .pz-clock{font-size:calc(var(--h1)*.42)}
+.pz-ui .pz-temp b{font-size:calc(var(--h1)*.3)}.pz-ui .pz-temp i{font-size:calc(var(--h1)*.22)}
+.pz-ui .pz-row-l .pz-fc{margin-top:4px;padding-top:4px}
+.pz-ui .tv-party{display:flex;flex-direction:column;justify-content:center;padding:4px 10px;overflow:hidden}
+.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:.9}
+.pz-logo-box{display:flex;align-items:center;justify-content:center;padding:6px}
+.pz-ui .pz-logo{width:calc(var(--h2) - 26px);height:calc(var(--h2) - 26px)}
+@media (max-width:700px){
+  .pz-ui .pz-col-r,.pz-ui .pz-row-l{--h1:118px;--h2:84px;top:37%;width:calc(50vw - 96px);min-width:140px;gap:8px}
+  .pz-ui .pz-col-r{right:10px}.pz-ui .pz-row-l{left:10px}
+  .pz-ui .pz-clock{font-size:34px}.pz-ui .pz-temp b{font-size:30px}.pz-ui .pz-temp i{font-size:22px}
+  .pz-ui .pz-row-l .pz-fc span:nth-child(n+4){display:none}
+  .pz-ui .tv-party{padding:2px 4px}.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:.72}.pz-ui .tv-party .tv-cap{font-size:9px}
+}
 </style>
 <script>/* fit the desktop layout to short or narrow windows (Windows scaling, browser zoom): scale the page so it lays out like a 1440x860 screen */
 (function(){ const r = document.documentElement;
@@ -694,18 +767,20 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 </div>
 
 <aside class="side side-r" aria-label="מועדפים ואחרונות">
+  <div class="tv-box tv-side"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"NASDAQ:INTC","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"en"}</script></div><div class="tv-cap">מניית אינטל · מחיר באיחור (D) · נתונים מ-<a href="https://www.tradingview.com/symbols/NASDAQ-INTC/" target="_blank" rel="noopener">TradingView</a></div></div>
   <div class="panel"><h3>❤️ המועדפים שלי <small id="sFavN"></small></h3><div class="plist" id="sFavs"></div></div>
   <div class="panel"><h3>🕘 שמעת לאחרונה</h3><div class="plist" id="sRecent"></div></div>
 </aside>
 <div class="awake awake-dock" title="מניעת שינה של המסך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><i></i><span class="l">המסך עלול להיכבות</span></div>
 <aside class="side side-l" aria-label="פינת הצוות ומה מתנגן">
-  <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div></div>
+  <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div><div class="fc" id="sFc"></div></div>
   <div class="panel now">
     <div class="bigdisc"><div class="ico" id="sIco">♪</div></div>
     <div class="sn" id="sName">בחרו תחנה</div><div class="ss" id="sSub"></div>
     <canvas id="sideWave" aria-hidden="true"></canvas>
     <div class="vrow"><button class="cbtn mute" id="sMute" aria-label="השתקה"></button><input type="range" id="sVol" min="0" max="1" step="0.01" aria-label="עוצמה"></div>
     <button class="pbig" id="sParty"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 13l-7 8M12 13l7 8M12 13V21"/><circle cx="12" cy="9" r="3"/><path d="M5.5 4.5a9 9 0 0 1 13 0" opacity=".6"/></svg>מצב מסיבה</button>
+    <img class="now-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()">
   </div>
 </aside>
 <div class="toast" id="toast"></div>
@@ -1381,8 +1456,14 @@ f(); renderSides(); syncNow();
     <div class="pz-top">
       <button class="pz-x" id="pdClose" aria-label="סגירת מצב מסיבה"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
-    <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span></div>
-    <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span></div>
+    <div class="pz-col-r">
+      <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span></div>
+      <div class="tv-box tv-party"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"NASDAQ:INTC","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"en"}</script></div><div class="tv-cap">מניית אינטל · מחיר באיחור (D) · נתונים מ-<a href="https://www.tradingview.com/symbols/NASDAQ-INTC/" target="_blank" rel="noopener">TradingView</a></div></div>
+    </div>
+    <div class="pz-row-l">
+      <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
+      <div class="tv-box pz-logo-box"><img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.parentNode.remove()"></div>
+    </div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
       <button id="pdPrev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
@@ -1632,6 +1713,19 @@ f(); renderSides(); syncNow();
   const tick=()=>{ const c=g('pdClock'); if(!c) return; c.textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); const dd=g('pdDate'); if(dd) dd.textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
     const w=g('wx'), t=g('wxT'); if(w && t && !w.hidden){ g('pdWxT').textContent=t.textContent; g('pdWxI').textContent=(g('wxIco')||{}).textContent||''; g('pdWx').hidden=false; } };
   tick(); setInterval(tick,2000); }
+</script>
+<script>/* hourly forecast for Kiryat Gat (Open-Meteo), with a matching look in party mode */
+{ const ico=(c,day)=>c<=1?(day?'☀️':'🌙'):c===2?(day?'🌤️':'☁️'):c===3?'☁️':c<=48?'🌫️':c<=67?'🌧️':c<=77?'🌨️':c<=82?'🌧️':'⛈️';
+  const mood=(c,day)=>(c>=51&&c<=67)||(c>=80)?'m-rain':(c>=2&&c<=48)?'m-cloud':day?'m-sun':'m-night';
+  const run=async()=>{ try{
+      const d=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=31.61&longitude=34.76&current=weather_code,is_day&hourly=temperature_2m,weather_code,is_day&forecast_hours=8&timezone=Asia%2FJerusalem')).json();
+      const h=d.hourly, now=d.current, nowH=(now.time||'').slice(0,13); let html='', n=0;
+      for(let i=0;i<h.time.length && n<5;i++){ if(h.time[i].slice(0,13)<=nowH) continue; n++;
+        html+=`<span>${h.time[i].slice(11,16)}<i>${ico(h.weather_code[i],h.is_day[i]!==0)}</i><b>${Math.round(h.temperature_2m[i])}°</b></span>`; }
+      ['pdFc','sFc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; });
+      const card=document.getElementById('pdWx'); if(card){ card.classList.remove('m-rain','m-cloud','m-sun','m-night'); card.classList.add(mood(now.weather_code,now.is_day!==0)); }
+    }catch(e){} };
+  run(); setInterval(run,30*60000); }
 </script>
 </body>
 
