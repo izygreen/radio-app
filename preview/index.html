@@ -335,6 +335,16 @@
   .awake.on{color:#d8ffe9;border-color:rgba(61,245,160,.45)}
   .awake.on i{background:#3df5a0;box-shadow:0 0 8px #3df5a0;animation:awk 2.4s ease-in-out infinite}
   @keyframes awk{50%{opacity:.45}}
+  .player .cbtn.meet{width:auto;height:44px;border-radius:22px;padding:0 13px 0 11px;gap:6px;display:flex;align-items:center;background:transparent;border:2px solid var(--glass-2);font:700 13px Rubik,sans-serif;color:inherit}
+  .player .cbtn.meet svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .player .cbtn.meet.on{background:#ffc15a;border-color:#ffc15a;color:#1a0b2e}
+  .awake-dock{display:none}
+  @media (min-width:1400px){
+    .lt .awake{display:none}
+    .awake-dock{display:flex;position:fixed;left:20px;bottom:24px;width:310px;z-index:15;justify-content:center;padding:12px 14px;border-radius:18px;background:rgba(20,10,44,.72);backdrop-filter:blur(14px);font-size:14px}
+    .awake-dock svg{width:18px;height:18px}
+    .awake-dock i{width:8px;height:8px}
+  }
   @media (max-width:560px){.lt .awake{padding:3px 8px;right:10px;bottom:8px}.awake .l{display:none}.awake .s{display:inline}}
   .wx b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
   .wx small{color:var(--muted);font-size:12px}
@@ -620,6 +630,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     <button class="cbtn big" id="play" aria-label="נגן/השהה"></button>
     <button class="cbtn" id="next" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
     <button class="cbtn mute" id="mute" aria-label="השתקה" aria-pressed="false"></button>
+    <button class="cbtn meet" id="meet" aria-label="מצב ישיבה: עוצמה 1%" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.6"/><circle cx="16" cy="7" r="2.6"/><path d="M3.5 15c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M11.5 15c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M2.5 18.5h19"/></svg>ישיבה</button>
   </div>
   <input class="vol" id="vol" type="range" min="0" max="1" step="0.01" aria-label="עוצמה">
 </div>
@@ -649,6 +660,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
   <div class="panel"><h3>❤️ המועדפים שלי <small id="sFavN"></small></h3><div class="plist" id="sFavs"></div></div>
   <div class="panel"><h3>🕘 שמעת לאחרונה</h3><div class="plist" id="sRecent"></div></div>
 </aside>
+<div class="awake awake-dock" title="מניעת שינה של המסך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><i></i><span class="l">המסך עלול להיכבות</span></div>
 <aside class="side side-l" aria-label="פינת הצוות ומה מתנגן">
   <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div></div>
   <div class="panel now">
@@ -1525,10 +1537,13 @@ f(); renderSides(); syncNow();
 /* keep the screen awake whenever the page is open and in view (Screen Wake Lock) */
 {
   let lock = null, busy = false;
-  const show = () => { const on = !!lock, el = document.getElementById('awake'); if (!el) return;
-    el.classList.toggle('on', on);
-    document.getElementById('awkL').textContent = on ? 'המסך לא ייכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
-    document.getElementById('awkS').textContent = on ? 'מסך ער' : 'מסך רגיל'; };
+  const show = () => { const on = !!lock;
+    document.querySelectorAll('.awake').forEach(el => {
+      el.classList.toggle('on', on);
+      const l = el.querySelector('.l'), sh = el.querySelector('.s');
+      if (l) l.textContent = on ? 'המסך לא ייכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
+      if (sh) sh.textContent = on ? 'מסך ער' : 'מסך רגיל';
+    }); };
   const keepAwake = async () => {
     if (!('wakeLock' in navigator)){ show(); return; }
     if (busy) return;
@@ -1543,6 +1558,23 @@ f(); renderSides(); syncNow();
   document.addEventListener('visibilitychange', keepAwake);
   ['pointerdown','keydown'].forEach(t => document.addEventListener(t, keepAwake, {passive:true}));  /* some browsers only allow it after a tap */
   keepAwake();
+}
+</script>
+
+<script>
+/* meeting button: drop the volume to 1%, press again to bring it back */
+{
+  const a = document.getElementById('audio'), b = document.getElementById('meet'), v = document.getElementById('vol');
+  if (a && b){
+    let before = null;
+    const mark = on => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
+    b.onclick = () => {
+      if (before === null){ before = a.volume > .01 ? a.volume : 1; a.volume = .01; mark(true); }
+      else { a.volume = before; before = null; mark(false); try{ localStorage.setItem('vol', JSON.stringify(a.volume)); }catch(e){} }
+      if (v) v.value = a.volume;
+    };
+    a.addEventListener('volumechange', () => { if (before !== null && Math.abs(a.volume - .01) > .001){ before = null; mark(false); } });
+  }
 }
 </script>
 
