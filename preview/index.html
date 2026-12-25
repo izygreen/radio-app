@@ -1753,13 +1753,11 @@ f(); renderSides(); syncNow();
   var SRC='https://www.kan.org.il/umbraco/surface/NewsFlashSurface/GetNews?currentPageId=1579';
   function parse(html){
     var d=new DOMParser().parseFromString(html,'text/html'), out=[];
-    d.querySelectorAll('.flashes-item').forEach(function(it){
+    d.querySelectorAll('.f-news__item').forEach(function(it){
       if(out.length>=14) return;
-      var tm=null; it.querySelectorAll('*').forEach(function(e){ if(!tm && !e.children.length && /^\d\d:\d\d$/.test(e.textContent.trim())) tm=e; });
-      if(!tm || !tm.nextElementSibling) return;
-      var title=''; tm.nextElementSibling.childNodes.forEach(function(n){ if(n.nodeType===3) title+=n.textContent; });
-      title=title.replace(/\s+/g,' ').trim();
-      if(title) out.push([tm.textContent.trim(), title]);
+      var tm=it.querySelector('.time'), sp=it.querySelector('.accordion-header span');
+      var title=sp?sp.textContent.replace(/\s+/g,' ').trim():'';
+      if(tm && title) out.push([tm.textContent.trim(), title]);
     });
     return out;
   }
