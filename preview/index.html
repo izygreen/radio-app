@@ -159,7 +159,7 @@
   }
 
   /* car mode: now playing + big controls on top, a large grid of favorites to tap */
-  .car{position:fixed;inset:0;z-index:50;background:#07031a;display:none;overflow:hidden;gap:12px;
+  .car{zoom:var(--unzoom,1);position:fixed;inset:0;z-index:50;background:#07031a;display:none;overflow:hidden;gap:12px;
     grid-template-columns:1fr;grid-template-rows:auto auto auto auto 1fr;
     grid-template-areas:"top" "now" "ctrls" "fh" "favs";
     padding:calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
@@ -282,7 +282,7 @@
   @media (prefers-reduced-motion:reduce){.hero .ico::after,.player .ico::after{animation:none!important}}
   /* ===== side panels on wide computer screens ===== */
   .side{display:none}
-  @media (min-width:1400px){
+  @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
     .top,nav,main{max-width:min(1200px, calc(100vw - 700px))}
     .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:18px;bottom:112px;width:310px;z-index:15;overflow:hidden}
     .side-r{right:20px}.side-l{left:20px}
@@ -339,7 +339,7 @@
   .player .cbtn.meet svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .player .cbtn.meet.on{background:#ffc15a;border-color:#ffc15a;color:#1a0b2e}
   .awake-dock{display:none}
-  @media (min-width:1400px){
+  @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
     .lt .awake{display:none}
     .awake-dock{display:flex;position:fixed;left:20px;bottom:24px;width:310px;z-index:15;justify-content:center;align-items:center;gap:9px;border:1px solid var(--line);color:var(--muted);direction:rtl;transition:border-color .4s,color .4s;padding:12px 14px;border-radius:18px;background:rgba(20,10,44,.72);backdrop-filter:blur(14px);font-size:14px}
     .awake-dock svg{width:18px;height:18px}
@@ -360,7 +360,7 @@
   .club .c-glow{opacity:.55}.is-playing .club .c-glow{opacity:1}
   .club .c-strobe{display:none}.is-playing .club .c-strobe{display:inline}
   @media (min-width:700px){.hero{min-height:150px;--cw:300px}}
-  @media (min-width:1100px){.hero{min-height:168px;--cw:470px}}
+  @media (min-width:1100px), (min-width:1000px) and (pointer:fine){.hero{min-height:168px;--cw:470px}}
   @media (min-width:381px) and (max-width:699px){.hero{--cw:132px}.club{top:-14px;bottom:-14px}}
   @media (max-width:380px){.club{display:none}}
   /* ===== banner + now playing stay at the top while stations scroll ===== */
@@ -372,7 +372,7 @@
   .pin .lt .eq{height:12px;margin-top:5px}
   .pin .hero{margin-bottom:0}
   @media (min-width:700px){.pin .hero{min-height:128px}}
-  @media (min-width:1100px){.pin .hero{min-height:138px}}
+  @media (min-width:1100px), (min-width:1000px) and (pointer:fine){.pin .hero{min-height:138px}}
   @media (max-width:560px){.pin{padding-top:6px}.pin .lt{padding:8px 12px 10px;margin-bottom:8px}.pin .lt .by{font-size:9.5px;margin-bottom:2px}
     .pin .hero{padding:10px 12px 30px}.pin .hero .ico{width:58px;height:58px}.pin .hero .play-xl{width:48px;height:48px}.hero-n{font-size:19px}}
   /* FAB28 title keeps changing colour */
@@ -427,7 +427,7 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
 .pbig svg{width:18px;height:18px}
 body.party-open{overflow:hidden}
-.party{--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
+.party{zoom:var(--unzoom,1);--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
 .party[hidden]{display:none}
 .pz-cam{position:absolute;inset:-4%;animation:pzcam 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes pzcam{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.07) translate(-1.2%,-.8%)}100%{transform:scale(1.04) translate(1.2%,.4%)}}
@@ -513,6 +513,15 @@ body.party-open{overflow:hidden}
 .pz-bar svg{width:22px;height:22px;fill:#fff}
 .pz-bar .pp,.pz-bar .pp:hover{width:58px;height:58px;background:#fff}
 .pz-bar .pp svg,.pz-bar .pp svg *{fill:#05030a!important;stroke:none}
+.pz-bar .pz-vol{width:120px;accent-color:#ff2e88;margin:0 4px;cursor:pointer}
+.pz-bar .pz-meet{width:auto;border-radius:23px;padding:0 14px 0 12px;gap:6px;display:flex;color:#fff;font:600 14px Rubik,Arial,sans-serif;border:1px solid rgba(255,255,255,.28)}
+.pz-bar .pz-meet svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.pz-bar .pz-meet.on,.pz-bar .pz-meet.on:hover{background:#ffc15a;border-color:#ffc15a;color:#1a0b2e}
+@media (max-width:560px){
+  .pz-bar{flex-wrap:wrap;justify-content:center;width:min(92vw,340px);border-radius:30px;gap:6px 8px;padding:8px 12px}
+  .pz-bar .pz-vol{order:9;flex:1;width:auto;min-width:0;margin:2px 6px 4px}
+  .pz-bar .pz-meet{order:10;height:40px}
+}
 body:not(.is-playing) .party *{animation-play-state:paused!important}
 .pz-specks{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.6;pointer-events:none}
 .pz-specks g{transform-origin:800px 180px;animation:pzspin 48s linear infinite}
@@ -532,26 +541,13 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 
-/* compact top: banner and now-playing side by side in one slim row, so stations show below */
-@media (min-width:1000px){
-  .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;padding:8px 16px 10px}
-  .pin .lt{margin:0;padding:8px 104px;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .pin .lt .by{font-size:10px;margin-bottom:2px}
-  .pin .lt .nm{font-size:30px}
-  .pin .lt .eq{height:9px;margin-top:4px}
-  .pin .lt .wx,.pin .lt .awake{top:50%;bottom:auto;transform:translateY(-50%)}
-  .pin .lt .wx small,.pin .lt .awake .l{display:none}
-  .pin .lt .awake .s{display:inline}
-  .pin .hero{min-height:0!important;height:88px;padding:10px 14px;gap:12px;--cw:250px}
-  .pin .hero .ico{width:60px;height:60px}
-  .pin .hero .play-xl{width:50px;height:50px}
-  .pin .hero .play-xl svg{width:24px;height:24px}
-  .pin .hero-k{font-size:11px}
-  .pin .hero-n{font-size:21px;-webkit-line-clamp:1;margin:2px 0}
-  .pin .hero-s{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pin .club{top:-10px;bottom:-10px}
-}
 </style>
+<script>/* fit the desktop layout to short or narrow windows (Windows scaling, browser zoom): scale the page so it lays out like a 1440x860 screen */
+(function(){ const r = document.documentElement;
+  const fit = () => { const desk = matchMedia('(pointer:fine)').matches && innerWidth >= 1000;
+    const z = desk ? Math.max(.55, Math.min(1, innerWidth/1440, innerHeight/860)) : 1;
+    if (z < .995){ r.style.zoom = z.toFixed(3); r.style.setProperty('--unzoom', (1/z).toFixed(4)); } else { r.style.zoom = ''; r.style.setProperty('--unzoom', '1'); } };
+  fit(); addEventListener('resize', fit); })();</script>
 </head>
 <body>
 <div class="mock-tag">הדמיה 7</div>
@@ -1224,7 +1220,7 @@ for(let i=0;i<=w;i+=6)x.lineTo(i,h*.55+Math.sin(i/w*6.28*k+t*2+p)*h*(on?.22:.06)
 if(!still)requestAnimationFrame(f);}f();}</script>
 <script>
 {
-const wide = matchMedia('(min-width:1400px)');
+const wide = matchMedia('(min-width:1400px), (min-width:1000px) and (pointer:fine)');
 /* recent stations: a new key, so nothing stored before changes */
 let recent = store.get('recent', []);
 function pushRecent(s){ if (!s || s.kind==='ep') return; recent = [s, ...recent.filter(x=>x.id!==s.id)].slice(0, 12); store.set('recent', recent); }
@@ -1369,6 +1365,8 @@ f(); renderSides(); syncNow();
       <button class="pp" id="pdPlay" aria-label="נגן/השהה"></button>
       <button id="pdNext" aria-label="תחנה הבאה"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
       <button id="pdMute" aria-label="השתקה"></button>
+      <input class="pz-vol" id="pdVol" type="range" min="0" max="1" step="0.01" aria-label="עוצמה">
+      <button class="pz-meet" id="pdMeet" aria-label="מצב ישיבה: עוצמה 1%" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14 14.3c.8-.4 1.6-.6 2.5-.6 2.3 0 4.2 1.5 4.8 4.6"/></svg>ישיבה</button>
     </div>
   </div>
 </div>
@@ -1598,6 +1596,13 @@ f(); renderSides(); syncNow();
 }
 </script>
 
+<script>/* party mode: volume slider and meeting button, kept in step with the main player */
+{ const a=document.getElementById('audio'), pv=document.getElementById('pdVol'), pm=document.getElementById('pdMeet'), mv=document.getElementById('vol'), mb=document.getElementById('meet');
+  if (a && pv){ const sync=()=>{ pv.value=a.volume; if(pm && mb){ const on=mb.classList.contains('on'); pm.classList.toggle('on',on); pm.setAttribute('aria-pressed',on);} };
+    pv.oninput=()=>{ a.volume=+pv.value; if(a.muted && a.volume>0){ const m=document.getElementById('mute'); if(m) m.click(); } if(mv) mv.value=pv.value; try{localStorage.setItem('vol',JSON.stringify(a.volume));}catch(e){} };
+    if (pm && mb) pm.onclick=()=>{ mb.click(); sync(); };
+    a.addEventListener('volumechange',sync); sync(); } }
+</script>
 </body>
 
 

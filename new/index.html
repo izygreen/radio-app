@@ -159,7 +159,7 @@
   }
 
   /* car mode: now playing + big controls on top, a large grid of favorites to tap */
-  .car{position:fixed;inset:0;z-index:50;background:#07031a;display:none;overflow:hidden;gap:12px;
+  .car{zoom:var(--unzoom,1);position:fixed;inset:0;z-index:50;background:#07031a;display:none;overflow:hidden;gap:12px;
     grid-template-columns:1fr;grid-template-rows:auto auto auto auto 1fr;
     grid-template-areas:"top" "now" "ctrls" "fh" "favs";
     padding:calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
@@ -282,7 +282,7 @@
   @media (prefers-reduced-motion:reduce){.hero .ico::after,.player .ico::after{animation:none!important}}
   /* ===== side panels on wide computer screens ===== */
   .side{display:none}
-  @media (min-width:1400px){
+  @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
     .top,nav,main{max-width:min(1200px, calc(100vw - 700px))}
     .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:18px;bottom:112px;width:310px;z-index:15;overflow:hidden}
     .side-r{right:20px}.side-l{left:20px}
@@ -342,7 +342,7 @@
   .club .c-glow{opacity:.55}.is-playing .club .c-glow{opacity:1}
   .club .c-strobe{display:none}.is-playing .club .c-strobe{display:inline}
   @media (min-width:700px){.hero{min-height:150px;--cw:300px}}
-  @media (min-width:1100px){.hero{min-height:168px;--cw:470px}}
+  @media (min-width:1100px), (min-width:1000px) and (pointer:fine){.hero{min-height:168px;--cw:470px}}
   @media (min-width:381px) and (max-width:699px){.hero{--cw:132px}.club{top:-14px;bottom:-14px}}
   @media (max-width:380px){.club{display:none}}
   /* ===== banner + now playing stay at the top while stations scroll ===== */
@@ -354,7 +354,7 @@
   .pin .lt .eq{height:12px;margin-top:5px}
   .pin .hero{margin-bottom:0}
   @media (min-width:700px){.pin .hero{min-height:128px}}
-  @media (min-width:1100px){.pin .hero{min-height:138px}}
+  @media (min-width:1100px), (min-width:1000px) and (pointer:fine){.pin .hero{min-height:138px}}
   @media (max-width:560px){.pin{padding-top:6px}.pin .lt{padding:8px 12px 10px;margin-bottom:8px}.pin .lt .by{font-size:9.5px;margin-bottom:2px}
     .pin .hero{padding:10px 12px 30px}.pin .hero .ico{width:58px;height:58px}.pin .hero .play-xl{width:48px;height:48px}.hero-n{font-size:19px}}
   /* FAB28 title keeps changing colour */
@@ -409,7 +409,7 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
 .pbig svg{width:18px;height:18px}
 body.party-open{overflow:hidden}
-.party{--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
+.party{zoom:var(--unzoom,1);--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
 .party[hidden]{display:none}
 .pz-cam{position:absolute;inset:-4%;animation:pzcam 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes pzcam{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.07) translate(-1.2%,-.8%)}100%{transform:scale(1.04) translate(1.2%,.4%)}}
@@ -514,6 +514,13 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 </style>
+<script>/* fit the desktop layout to short or narrow windows (Windows scaling, browser zoom): scale the page so it lays out like a 1440x860 screen */
+(function(){ const r = document.documentElement;
+  const fit = () => { const desk = matchMedia('(pointer:fine)').matches && innerWidth >= 1000;
+    const z = desk ? Math.max(.55, Math.min(1, innerWidth/1440, innerHeight/860)) : 1;
+    if (z < .995){ r.style.zoom = z.toFixed(3); r.style.setProperty('--unzoom', (1/z).toFixed(4)); } else { r.style.zoom = ''; r.style.setProperty('--unzoom', '1'); } };
+  fit(); addEventListener('resize', fit); })();</script>
+
 </head>
 <body>
 <header>
@@ -1182,7 +1189,7 @@ for(let i=0;i<=w;i+=6)x.lineTo(i,h*.55+Math.sin(i/w*6.28*k+t*2+p)*h*(on?.22:.06)
 if(!still)requestAnimationFrame(f);}f();}</script>
 <script>
 {
-const wide = matchMedia('(min-width:1400px)');
+const wide = matchMedia('(min-width:1400px), (min-width:1000px) and (pointer:fine)');
 /* recent stations: a new key, so nothing stored before changes */
 let recent = store.get('recent', []);
 function pushRecent(s){ if (!s || s.kind==='ep') return; recent = [s, ...recent.filter(x=>x.id!==s.id)].slice(0, 12); store.set('recent', recent); }
