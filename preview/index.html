@@ -432,7 +432,7 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
 .pbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border-radius:14px;padding:11px;font:700 15px Rubik,Arial,sans-serif;color:#fff;cursor:pointer;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
 .pbig svg{width:18px;height:18px}
-body.party-open{overflow:hidden}
+body.party-open{overflow:hidden}html:has(body.party-open){overflow:hidden}
 .party{zoom:var(--unzoom,1);--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
 .party[hidden]{display:none}
 .pz-cam{position:absolute;inset:-4%;animation:pzcam 26s ease-in-out infinite alternate;will-change:transform}
@@ -1539,6 +1539,7 @@ f(); renderSides(); syncNow();
   let wl = null;
   async function open(){
     build(); P.hidden = false; document.body.classList.add('party-open'); sync();
+    requestAnimationFrame(fitTitle); setTimeout(fitTitle, 700);
     try{ if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen(); }catch(e){}
     try{ if ('wakeLock' in navigator) wl = await navigator.wakeLock.request('screen'); }catch(e){}
     if (!current) toggle();
@@ -1548,6 +1549,26 @@ f(); renderSides(); syncNow();
     try{ if (document.fullscreenElement) document.exitFullscreen(); }catch(e){}
     try{ wl && wl.release(); }catch(e){} wl = null;
   }
+  /* keep the big title clear of the side boxes on any screen */
+  function fitTitle(){
+    if (P.hidden) return;
+    const t = P.querySelector('.pz-team'); if (!t) return;
+    t.style.fontSize = '';
+    const tr = t.getBoundingClientRect(), cx = (tr.left + tr.right) / 2;
+    let room = Infinity;
+    P.querySelectorAll('.pz-col-r,.pz-row-l').forEach(c=>{
+      const r = c.getBoundingClientRect();
+      if (!r.width || r.top > tr.bottom + 8) return;
+      room = Math.min(room, r.right < cx ? cx - r.right : r.left - cx);
+    });
+    const half = tr.width / 2 + 16;
+    if (room < half){
+      const fs = parseFloat(getComputedStyle(t).fontSize) * Math.max(.3, (room - 16) / (tr.width / 2));
+      t.style.fontSize = fs + 'px';
+    }
+  }
+  window.addEventListener('resize', ()=>requestAnimationFrame(fitTitle));
+  document.addEventListener('fullscreenchange', ()=>setTimeout(fitTitle, 120));
   ['partyOpen','sParty'].forEach(id=>{ const b = $(id); if (b) b.onclick = open; });
   $('pdClose').onclick = close;
   $('pdPlay').onclick = ()=>toggle();
