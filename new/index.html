@@ -24,7 +24,7 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;color:var(--text);font-family:Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;max-width:100%}
-  body{background:var(--bg);min-height:100vh;padding-bottom:130px;overflow-x:hidden}
+  body{background:var(--bg);min-height:var(--lh,100vh);padding-bottom:130px;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
     background:
       radial-gradient(40% 35% at 85% 5%, rgba(124,92,255,.45), transparent 70%),
@@ -283,7 +283,7 @@
   /* ===== side panels on wide computer screens ===== */
   .side{display:none}
   @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
-    .top,nav,main{max-width:min(1200px, calc(100vw - 700px))}
+    .top,nav,main{max-width:min(1200px, calc(var(--lw,100vw) - 700px))}
     .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:18px;bottom:112px;width:310px;z-index:15;overflow:hidden}
     .side-r{right:20px}.side-l{left:20px}
     .panel{background:rgba(20,10,44,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:16px;min-height:0}
@@ -311,7 +311,7 @@
     .team .by2 b{color:#fff}
     /* now playing panel */
     .now{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden;position:relative}
-    .bigdisc{width:min(190px,22vh);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b12 0 2px,#1c1c28 3px 4px);
+    .bigdisc{width:min(190px,calc(var(--lh,100vh)*.22));aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b12 0 2px,#1c1c28 3px 4px);
       display:grid;place-items:center;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.05)}
     .bigdisc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 30deg,rgba(255,255,255,.18) 50deg,transparent 75deg 210deg,rgba(255,255,255,.13) 232deg,transparent 260deg)}
     .is-playing .bigdisc::after{animation:spin 2.8s linear infinite}
@@ -518,7 +518,8 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 (function(){ const r = document.documentElement;
   const fit = () => { const desk = matchMedia('(pointer:fine)').matches && innerWidth >= 1000;
     const z = desk ? Math.max(.55, Math.min(1, innerWidth/1440, innerHeight/860)) : 1;
-    if (z < .995){ r.style.zoom = z.toFixed(3); r.style.setProperty('--unzoom', (1/z).toFixed(4)); } else { r.style.zoom = ''; r.style.setProperty('--unzoom', '1'); } };
+    if (z < .995){ r.style.zoom = z.toFixed(3); r.style.setProperty('--unzoom', (1/z).toFixed(4)); } else { r.style.zoom = ''; r.style.setProperty('--unzoom', '1'); }
+    r.style.setProperty('--lw', (innerWidth/(z<.995?z:1)).toFixed(1)+'px'); r.style.setProperty('--lh', (innerHeight/(z<.995?z:1)).toFixed(1)+'px'); };
   fit(); addEventListener('resize', fit); })();</script>
 
 </head>
