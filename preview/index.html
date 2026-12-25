@@ -491,6 +491,12 @@ body.party-open{overflow:hidden}
 .pz-top{position:absolute;top:max(18px,env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
 .pz-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center}
 .pz-x svg{width:16px;height:16px}
+.pz-info{display:flex;align-items:center;gap:14px;direction:rtl;padding:6px 16px 6px 14px;border-radius:999px;background:rgba(0,0,0,.4);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18)}
+.pz-clock{font:900 clamp(26px,3.4vh,40px)/1 Rubik,Arial,sans-serif;letter-spacing:1px;font-variant-numeric:tabular-nums;direction:ltr;
+  background:linear-gradient(90deg,#22e3ff,#a98bff,#ff5aa3,#ffc15a,#22e3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine2 6s linear infinite;filter:drop-shadow(0 0 10px rgba(34,227,255,.5))}
+.pz-wx{display:flex;align-items:center;gap:5px;font-size:15px;color:rgba(255,255,255,.85);border-right:1px solid rgba(255,255,255,.2);padding-right:14px}
+.pz-wx b{font-size:20px;color:#fff}
+@media (max-width:560px){.pz-info{gap:9px;padding:5px 12px 5px 10px}.pz-clock{font-size:24px}.pz-wx{font-size:12px;padding-right:9px}.pz-wx b{font-size:16px}}
 .pz-brand{font-size:12px;letter-spacing:.42em;font-weight:700;opacity:.7}
 .pz-title{position:absolute;top:clamp(70px,11vh,130px);left:0;right:0;text-align:center;padding:0 20px}
 .pz-live{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.3em;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);backdrop-filter:blur(8px)}
@@ -1358,6 +1364,7 @@ f(); renderSides(); syncNow();
   <div class="pz-ui">
     <div class="pz-top">
       <button class="pz-x" id="pdClose" aria-label="סגירת מצב מסיבה"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+      <div class="pz-info"><span class="pz-clock" id="pdClock"></span><span class="pz-wx" id="pdWx" hidden><span id="pdWxI"></span><b id="pdWxT"></b>קרית גת</span></div>
     </div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
@@ -1602,6 +1609,12 @@ f(); renderSides(); syncNow();
     pv.oninput=()=>{ a.volume=+pv.value; if(a.muted && a.volume>0){ const m=document.getElementById('mute'); if(m) m.click(); } if(mv) mv.value=pv.value; try{localStorage.setItem('vol',JSON.stringify(a.volume));}catch(e){} };
     if (pm && mb) pm.onclick=()=>{ mb.click(); sync(); };
     a.addEventListener('volumechange',sync); sync(); } }
+</script>
+<script>/* party mode: clock and Kiryat Gat temperature, taken from the main screen */
+{ const g=id=>document.getElementById(id);
+  const tick=()=>{ const c=g('pdClock'); if(!c) return; c.textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+    const w=g('wx'), t=g('wxT'); if(w && t && !w.hidden){ g('pdWxT').textContent=t.textContent; g('pdWxI').textContent=(g('wxIco')||{}).textContent||''; g('pdWx').hidden=false; } };
+  tick(); setInterval(tick,10000); }
 </script>
 </body>
 
