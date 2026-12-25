@@ -531,6 +531,26 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 @media (max-width:700px){.pz-balls{--bs:clamp(54px,13vw,80px);--bh:32vh}}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
+
+/* compact top: banner and now-playing side by side in one slim row, so stations show below */
+@media (min-width:1000px){
+  .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;padding:8px 16px 10px}
+  .pin .lt{margin:0;padding:8px 104px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .pin .lt .by{font-size:10px;margin-bottom:2px}
+  .pin .lt .nm{font-size:30px}
+  .pin .lt .eq{height:9px;margin-top:4px}
+  .pin .lt .wx,.pin .lt .awake{top:50%;bottom:auto;transform:translateY(-50%)}
+  .pin .lt .wx small,.pin .lt .awake .l{display:none}
+  .pin .lt .awake .s{display:inline}
+  .pin .hero{min-height:0!important;height:88px;padding:10px 14px;gap:12px;--cw:250px}
+  .pin .hero .ico{width:60px;height:60px}
+  .pin .hero .play-xl{width:50px;height:50px}
+  .pin .hero .play-xl svg{width:24px;height:24px}
+  .pin .hero-k{font-size:11px}
+  .pin .hero-n{font-size:21px;-webkit-line-clamp:1;margin:2px 0}
+  .pin .hero-s{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pin .club{top:-10px;bottom:-10px}
+}
 </style>
 </head>
 <body>
