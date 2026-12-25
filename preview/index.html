@@ -1384,7 +1384,7 @@ f(); renderSides(); syncNow();
     <div class="pz-top">
       <button class="pz-x" id="pdClose" aria-label="סגירת מצב מסיבה"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
-    <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span><span class="pz-cd"><small id="pdCdL">עד 20:00</small><b id="pdCd">--:--:--</b></span></div>
+    <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span><span class="pz-cd"><small id="pdCdL">עד לסוף המשמרת</small><b id="pdCd">--:--:--</b></span></div>
     <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span></div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
@@ -1642,7 +1642,7 @@ f(); renderSides(); syncNow();
     const cd=()=>{ const n=new Date(), t=new Date(n); const h=n.getHours(), day=h>=8 && h<20;
       if (day) t.setHours(20,0,0,0); else { t.setHours(8,0,0,0); if (h>=20) t.setDate(t.getDate()+1); }
       const s=Math.max(0,Math.round((t-n)/1000)); b.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);
-      if (l) l.textContent = day ? 'עד 20:00' : 'עד 08:00'; };
+      };
     cd(); setInterval(cd,1000); } }
 </script>
 </body>
