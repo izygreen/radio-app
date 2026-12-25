@@ -524,13 +524,14 @@ body.party-open{overflow:hidden}
 .tv-cap{font-size:11px;color:var(--muted,#bbb);text-align:center;margin-top:2px;direction:rtl}
 .tv-cap a{color:#9fe8ff;text-decoration:none}
 .side-r .tv-side{flex:none}
-.pz-ui .tv-party{position:absolute;z-index:3}
+.pz-col-r{position:absolute;right:clamp(14px,3vw,48px);top:44%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:stretch;gap:10px;z-index:3}
+.pz-col-r .pz-side-r{position:static;transform:none;right:auto;top:auto}
+.pz-ui .tv-party{position:static;width:250px;align-self:center}
 @media (min-width:701px){
-  .pz-side-r{top:31%;transform:none}
-  .pz-ui .tv-party{top:calc(31% + 118px);right:clamp(14px,3vw,48px);width:250px}
+  .pz-col-r{top:calc(13vh + 44px + clamp(96px,12vmin,150px) + 8px);transform:none}
   .pz-ui .tv-party .tradingview-widget-container{zoom:1.1}
 }
-@media (max-width:700px){.pz-ui .tv-party{top:max(14px,env(safe-area-inset-top));right:12px;width:230px;padding:4px 8px}.pz-ui .tv-party .tradingview-widget-container{zoom:1.05}}
+@media (max-width:700px){.pz-col-r{top:45%;right:12px;gap:8px}.pz-ui .tv-party{width:170px;padding:4px 8px}.pz-ui .tv-party .tradingview-widget-container{zoom:1.05}}
 /* hourly forecast and weather mood */
 .pz-fc,.team .fc{display:flex;gap:10px;justify-content:center;direction:rtl}
 .pz-fc{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2)}
@@ -1430,8 +1431,10 @@ f(); renderSides(); syncNow();
     <div class="pz-top">
       <button class="pz-x" id="pdClose" aria-label="סגירת מצב מסיבה"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
-    <div class="tv-box tv-party"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"NASDAQ:INTC","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"en"}</script></div><div class="tv-cap">מניית אינטל · מחיר באיחור (D) · נתונים מ-<a href="https://www.tradingview.com/symbols/NASDAQ-INTC/" target="_blank" rel="noopener">TradingView</a></div></div>
-    <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span></div>
+    <div class="pz-col-r">
+      <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span></div>
+      <div class="tv-box tv-party"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"NASDAQ:INTC","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"en"}</script></div><div class="tv-cap">מניית אינטל · מחיר באיחור (D) · נתונים מ-<a href="https://www.tradingview.com/symbols/NASDAQ-INTC/" target="_blank" rel="noopener">TradingView</a></div></div>
+    </div>
     <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
     <img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()">
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
