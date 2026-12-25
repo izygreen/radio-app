@@ -511,7 +511,7 @@ body.party-open{overflow:hidden}
 .pz-temp b{font:900 clamp(46px,7.4vh,84px)/1 Rubik,Arial,sans-serif;color:#fff;text-shadow:0 0 10px #ff2e88,0 0 26px #ff2e88,0 0 48px rgba(255,193,90,.8)}
 .pz-place{font:700 clamp(13px,1.8vh,17px)/1.2 Rubik,Arial,sans-serif;color:#ffe3f0}
 /* Intel logo, as shown in the share box */
-.now:has(.now-logo) .bigdisc{width:min(150px,calc(var(--lh,100vh)*.17))}
+.now:has(.side-news) .bigdisc{width:min(150px,calc(var(--lh,100vh)*.17))}
 .now-logo{width:clamp(64px,calc(var(--lh,100vh)*.12),96px);aspect-ratio:1;border-radius:50%;margin-top:auto;margin-bottom:4px;flex:none;
   box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 24px rgba(0,113,197,.7)}
 .pz-row-l{position:absolute;left:clamp(14px,3vw,48px);top:44%;transform:translateY(-50%);display:flex;align-items:center;gap:16px;z-index:3;direction:ltr}
@@ -648,6 +648,11 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 .pz-news-i{font-size:14px;line-height:1.3;font-weight:600;color:#fff;padding:3px 0 7px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:5px}
 .pz-news-i b{color:#22e3ff;font-weight:800;margin-left:6px;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.pz-logo-box.has-news{padding:6px 8px 4px}.pz-news-h{font-size:10px}.pz-news-i{font-size:11.5px}}
+.side-news{flex:1;min-height:120px;width:100%;margin-top:2px}
+.side-news .pz-logo{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 24px rgba(0,113,197,.7)}
+.side-news.has-news{padding:10px 14px 6px}
+.side-news .pz-news-h{font-size:13px}
+.side-news .pz-news-i{font-size:14.5px}
 </style>
 <script>/* fit the desktop layout to short or narrow windows (Windows scaling, browser zoom): scale the page so it lays out like a 1440x860 screen */
 (function(){ const r = document.documentElement;
@@ -794,8 +799,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     <div class="sn" id="sName">בחרו תחנה</div><div class="ss" id="sSub"></div>
     <canvas id="sideWave" aria-hidden="true"></canvas>
     <div class="vrow"><button class="cbtn mute" id="sMute" aria-label="השתקה"></button><input type="range" id="sVol" min="0" max="1" step="0.01" aria-label="עוצמה"></div>
-    <button class="pbig" id="sParty"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 13l-7 8M12 13l7 8M12 13V21"/><circle cx="12" cy="9" r="3"/><path d="M5.5 4.5a9 9 0 0 1 13 0" opacity=".6"/></svg>מצב מסיבה</button>
-    <img class="now-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()">
+    <div class="tv-box pz-logo-box news-box side-news"><img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()"><div class="pz-news" hidden><div class="pz-news-h"><span class="pz-news-dot"></span>מבזקים · כאן חדשות</div><div class="pz-news-v"><div class="pz-news-t"></div></div></div></div>
   </div>
 </aside>
 <div class="toast" id="toast"></div>
@@ -1478,7 +1482,7 @@ f(); renderSides(); syncNow();
     </div>
     <div class="pz-row-l">
       <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
-      <div class="tv-box pz-logo-box" id="pzNewsBox"><img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()"><div class="pz-news" hidden><div class="pz-news-h"><span class="pz-news-dot"></span>מבזקים · כאן חדשות</div><div class="pz-news-v"><div class="pz-news-t" id="pzNewsT"></div></div></div></div>
+      <div class="tv-box pz-logo-box news-box" id="pzNewsBox"><img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()"><div class="pz-news" hidden><div class="pz-news-h"><span class="pz-news-dot"></span>מבזקים · כאן חדשות</div><div class="pz-news-v"><div class="pz-news-t"></div></div></div></div>
     </div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
@@ -1745,8 +1749,7 @@ f(); renderSides(); syncNow();
 </script>
 <script>
 (function(){
-  var box=document.getElementById('pzNewsBox'); if(!box) return;
-  var wrap=box.querySelector('.pz-news'), t=document.getElementById('pzNewsT');
+  var boxes=[].slice.call(document.querySelectorAll('.news-box')); if(!boxes.length) return;
   var SRC='https://www.kan.org.il/umbraco/surface/NewsFlashSurface/GetNews?currentPageId=1579';
   function parse(html){
     var d=new DOMParser().parseFromString(html,'text/html'), out=[];
@@ -1761,14 +1764,17 @@ f(); renderSides(); syncNow();
     return out;
   }
   function render(items){
-    t.textContent='';
-    for(var r=0;r<2;r++) items.forEach(function(x){
-      var el=document.createElement('div'); el.className='pz-news-i';
-      var b=document.createElement('b'); b.textContent=x[0]; el.appendChild(b);
-      el.appendChild(document.createTextNode(x[1])); t.appendChild(el);
+    boxes.forEach(function(box){
+      var wrap=box.querySelector('.pz-news'), t=box.querySelector('.pz-news-t'); if(!t) return;
+      t.textContent='';
+      for(var r=0;r<2;r++) items.forEach(function(x){
+        var el=document.createElement('div'); el.className='pz-news-i';
+        var b=document.createElement('b'); b.textContent=x[0]; el.appendChild(b);
+        el.appendChild(document.createTextNode(x[1])); t.appendChild(el);
+      });
+      t.style.setProperty('--nd', Math.max(30, items.length*5)+'s');
+      wrap.hidden=false; box.classList.add('has-news');
     });
-    t.style.setProperty('--nd', Math.max(30, items.length*5)+'s');
-    wrap.hidden=false; box.classList.add('has-news');
   }
   function load(){
     fetch(SRC,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); })
