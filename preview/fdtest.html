@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>t</title><pre id="o" style="white-space:pre-wrap;font:12px monospace">start</pre>
+<script>
+const o=document.getElementById('o');const log=t=>o.textContent+='\n'+t;
+const U={walla:'https://rss.walla.co.il/feed/22',walla1:'https://rss.walla.co.il/feed/1',maariv:'https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot',globes:'https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725',ihayom:'https://www.israelhayom.co.il/rss.xml',haaretz:'https://www.haaretz.co.il/srv/rss---feedly',mako:'https://rcs.mako.co.il/rss/31750a2610f26110VgnVCM1000005201000aRCRD.xml',kan:'https://www.kan.org.il/umbraco/surface/NewsFlashSurface/GetNews?currentPageId=1579',c14:'https://www.c14.co.il/feed/',srugim:'https://www.srugim.co.il/feed',bhol:'https://www.bhol.co.il/rss/news.xml',jdn:'https://www.jdn.co.il/feed/',inn:'https://www.inn.co.il/Rss.aspx?act=0.1'};
+Object.entries(U).forEach(([k,u])=>fetch(u).then(r=>r.text().then(t=>{const m=t.match(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?\s*([^<\]]{0,80})/);log('OK '+k+' '+r.status+' len'+t.length+' | '+(m?m[1]:t.slice(0,80).replace(/\s+/g,' ')))})).catch(e=>log('FAIL '+k+' '+e)));
+</script>
