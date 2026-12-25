@@ -504,6 +504,26 @@ body.party-open{overflow:hidden}
 .pz-temp i{font-style:normal;font-size:clamp(34px,5.4vh,60px);line-height:1;filter:drop-shadow(0 0 12px rgba(255,193,90,.8))}
 .pz-temp b{font:900 clamp(46px,7.4vh,84px)/1 Rubik,Arial,sans-serif;color:#fff;text-shadow:0 0 10px #ff2e88,0 0 26px #ff2e88,0 0 48px rgba(255,193,90,.8)}
 .pz-place{font:700 clamp(13px,1.8vh,17px)/1.2 Rubik,Arial,sans-serif;color:#ffe3f0}
+/* hourly forecast and weather mood */
+.pz-fc,.team .fc{display:flex;gap:10px;justify-content:center;direction:rtl}
+.pz-fc{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2)}
+.pz-fc span,.team .fc span{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 12px/1.1 Rubik,Arial,sans-serif;color:rgba(255,255,255,.75)}
+.pz-fc span i,.team .fc span i{font-style:normal;font-size:20px}
+.pz-fc span b,.team .fc span b{font:800 15px/1 Rubik,Arial,sans-serif;color:#fff}
+.team .fc{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.team .fc span i{font-size:17px}.team .fc span b{font-size:13px}
+.pz-side-l{overflow:hidden}
+.pz-side-l>*{position:relative;z-index:1}
+.pz-side-l::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.9;z-index:0}
+.pz-side-l.m-night::before{background:radial-gradient(circle at 18% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 14%,#fff 0 1px,transparent 2px),radial-gradient(circle at 86% 64%,#cfe8ff 0 1px,transparent 2px),radial-gradient(circle at 34% 78%,#fff 0 1px,transparent 2px),radial-gradient(circle at 58% 40%,#fff 0 .8px,transparent 1.6px),radial-gradient(ellipse at 80% 10%,rgba(120,150,255,.35),transparent 60%);animation:wxTw 3.2s ease-in-out infinite}
+.pz-side-l.m-rain::before{background:repeating-linear-gradient(105deg,transparent 0 10px,rgba(140,200,255,.35) 10px 11px,transparent 11px 22px);background-size:44px 44px;animation:wxRain .7s linear infinite}
+.pz-side-l.m-cloud::before{background:radial-gradient(ellipse 60% 40% at 20% 30%,rgba(200,210,235,.28),transparent 70%),radial-gradient(ellipse 50% 35% at 80% 70%,rgba(200,210,235,.22),transparent 70%);background-size:200% 100%;animation:wxDrift 14s linear infinite}
+.pz-side-l.m-sun::before{background:radial-gradient(circle at 25% 30%,rgba(255,193,90,.45),transparent 60%);animation:wxTw 4s ease-in-out infinite}
+@keyframes wxTw{50%{opacity:.45}}
+@keyframes wxRain{to{background-position:-12px 44px}}
+@keyframes wxDrift{to{background-position:-200% 0}}
+@media (max-width:700px){.pz-fc{gap:7px;margin-top:5px;padding-top:5px}.pz-fc span{font-size:10px}.pz-fc span i{font-size:15px}.pz-fc span b{font-size:12px}.pz-fc span:nth-child(n+5){display:none}}
+@media (prefers-reduced-motion:reduce){.pz-side-l::before{animation:none}}
 @media (max-width:700px){
   .pz-side{top:45%;padding:10px 14px 9px;border-radius:18px}
   .pz-clock,.pz-temp b{font-size:clamp(30px,8.6vw,40px)}
@@ -698,7 +718,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 </aside>
 <div class="awake awake-dock" title="מניעת שינה של המסך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><i></i><span class="l">המסך עלול להיכבות</span></div>
 <aside class="side side-l" aria-label="פינת הצוות ומה מתנגן">
-  <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div></div>
+  <div class="panel team"><div class="clk" id="sClock"></div><div class="dt" id="sDate"></div><div class="fc" id="sFc"></div></div>
   <div class="panel now">
     <div class="bigdisc"><div class="ico" id="sIco">♪</div></div>
     <div class="sn" id="sName">בחרו תחנה</div><div class="ss" id="sSub"></div>
@@ -1381,7 +1401,7 @@ f(); renderSides(); syncNow();
       <button class="pz-x" id="pdClose" aria-label="סגירת מצב מסיבה"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
     <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span></div>
-    <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span></div>
+    <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
       <button id="pdPrev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
@@ -1631,6 +1651,19 @@ f(); renderSides(); syncNow();
   const tick=()=>{ const c=g('pdClock'); if(!c) return; c.textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); const dd=g('pdDate'); if(dd) dd.textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
     const w=g('wx'), t=g('wxT'); if(w && t && !w.hidden){ g('pdWxT').textContent=t.textContent; g('pdWxI').textContent=(g('wxIco')||{}).textContent||''; g('pdWx').hidden=false; } };
   tick(); setInterval(tick,2000); }
+</script>
+<script>/* hourly forecast for Kiryat Gat (Open-Meteo), with a matching look in party mode */
+{ const ico=(c,day)=>c<=1?(day?'☀️':'🌙'):c===2?(day?'🌤️':'☁️'):c===3?'☁️':c<=48?'🌫️':c<=67?'🌧️':c<=77?'🌨️':c<=82?'🌧️':'⛈️';
+  const mood=(c,day)=>(c>=51&&c<=67)||(c>=80)?'m-rain':(c>=2&&c<=48)?'m-cloud':day?'m-sun':'m-night';
+  const run=async()=>{ try{
+      const d=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=31.61&longitude=34.76&current=weather_code,is_day&hourly=temperature_2m,weather_code,is_day&forecast_hours=8&timezone=Asia%2FJerusalem')).json();
+      const h=d.hourly, now=d.current, nowH=(now.time||'').slice(0,13); let html='', n=0;
+      for(let i=0;i<h.time.length && n<5;i++){ if(h.time[i].slice(0,13)<=nowH) continue; n++;
+        html+=`<span>${h.time[i].slice(11,16)}<i>${ico(h.weather_code[i],h.is_day[i]!==0)}</i><b>${Math.round(h.temperature_2m[i])}°</b></span>`; }
+      ['pdFc','sFc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; });
+      const card=document.getElementById('pdWx'); if(card){ card.classList.remove('m-rain','m-cloud','m-sun','m-night'); card.classList.add(mood(now.weather_code,now.is_day!==0)); }
+    }catch(e){} };
+  run(); setInterval(run,30*60000); }
 </script>
 </body>
 
