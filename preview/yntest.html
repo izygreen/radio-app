@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>t</title><pre id="o">...</pre>
+<script>
+const o=document.getElementById('o');const log=t=>o.textContent+='\n'+t;
+['https://www.ynet.co.il/Integration/StoryRss1854.xml','https://www.ynet.co.il/iphone/json/api/auto_ticker'].forEach(u=>
+ fetch(u).then(r=>r.text().then(t=>log('OK '+u+' '+r.status+' '+t.slice(0,300)))).catch(e=>log('FAIL '+u+' '+e)));
+</script>
