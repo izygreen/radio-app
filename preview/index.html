@@ -634,6 +634,20 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
   .pz-ui .tv-party{padding:2px 4px}.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:.72}.pz-ui .tv-party .tv-cap{font-size:9px}
 }
 .pz-dj .dj-logo-ring{opacity:.9;stroke-width:2.5;filter:drop-shadow(0 0 8px var(--t1))}
+.pz-logo-box.has-news{display:block;padding:8px 12px 6px;overflow:hidden}
+.pz-logo-box.has-news .pz-logo{display:none}
+.pz-news{display:flex;flex-direction:column;height:100%;direction:rtl;text-align:right}
+.pz-news[hidden]{display:none}
+.pz-news-h{font-size:12px;font-weight:800;letter-spacing:.04em;color:#ff4fa0;display:flex;align-items:center;gap:6px;flex:none;margin-bottom:4px}
+.pz-news-dot{width:8px;height:8px;border-radius:50%;background:#ff2e55;box-shadow:0 0 8px #ff2e55;animation:pzNdot 1.2s ease-in-out infinite}
+@keyframes pzNdot{50%{opacity:.25}}
+.pz-news-v{position:relative;flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(#000 0,#000 78%,transparent);mask-image:linear-gradient(#000 0,#000 78%,transparent)}
+.pz-news-t{animation:pzNscroll var(--nd,60s) linear infinite}
+.pz-news-v:hover .pz-news-t{animation-play-state:paused}
+@keyframes pzNscroll{to{transform:translateY(-50%)}}
+.pz-news-i{font-size:14px;line-height:1.3;font-weight:600;color:#fff;padding:3px 0 7px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:5px}
+.pz-news-i b{color:#22e3ff;font-weight:800;margin-left:6px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.pz-logo-box.has-news{padding:6px 8px 4px}.pz-news-h{font-size:10px}.pz-news-i{font-size:11.5px}}
 </style>
 <script>/* fit the desktop layout to short or narrow windows (Windows scaling, browser zoom): scale the page so it lays out like a 1440x860 screen */
 (function(){ const r = document.documentElement;
@@ -1464,7 +1478,7 @@ f(); renderSides(); syncNow();
     </div>
     <div class="pz-row-l">
       <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
-      <div class="tv-box pz-logo-box"><img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.parentNode.remove()"></div>
+      <div class="tv-box pz-logo-box" id="pzNewsBox"><img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()"><div class="pz-news" hidden><div class="pz-news-h"><span class="pz-news-dot"></span>מבזקים · כאן חדשות</div><div class="pz-news-v"><div class="pz-news-t" id="pzNewsT"></div></div></div></div>
     </div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
@@ -1728,6 +1742,41 @@ f(); renderSides(); syncNow();
       const card=document.getElementById('pdWx'); if(card){ card.classList.remove('m-rain','m-cloud','m-sun','m-night'); card.classList.add(mood(now.weather_code,now.is_day!==0)); }
     }catch(e){} };
   run(); setInterval(run,30*60000); }
+</script>
+<script>
+(function(){
+  var box=document.getElementById('pzNewsBox'); if(!box) return;
+  var wrap=box.querySelector('.pz-news'), t=document.getElementById('pzNewsT');
+  var SRC='https://www.kan.org.il/umbraco/surface/NewsFlashSurface/GetNews?currentPageId=1579';
+  function parse(html){
+    var d=new DOMParser().parseFromString(html,'text/html'), out=[];
+    d.querySelectorAll('.flashes-item').forEach(function(it){
+      if(out.length>=14) return;
+      var tm=null; it.querySelectorAll('*').forEach(function(e){ if(!tm && !e.children.length && /^\d\d:\d\d$/.test(e.textContent.trim())) tm=e; });
+      if(!tm || !tm.nextElementSibling) return;
+      var title=''; tm.nextElementSibling.childNodes.forEach(function(n){ if(n.nodeType===3) title+=n.textContent; });
+      title=title.replace(/\s+/g,' ').trim();
+      if(title) out.push([tm.textContent.trim(), title]);
+    });
+    return out;
+  }
+  function render(items){
+    t.textContent='';
+    for(var r=0;r<2;r++) items.forEach(function(x){
+      var el=document.createElement('div'); el.className='pz-news-i';
+      var b=document.createElement('b'); b.textContent=x[0]; el.appendChild(b);
+      el.appendChild(document.createTextNode(x[1])); t.appendChild(el);
+    });
+    t.style.setProperty('--nd', Math.max(30, items.length*5)+'s');
+    wrap.hidden=false; box.classList.add('has-news');
+  }
+  function load(){
+    fetch(SRC,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); })
+      .then(function(h){ var it=parse(h); if(it.length) render(it); })
+      .catch(function(){});
+  }
+  load(); setInterval(load, 180000);
+})();
 </script>
 </body>
 
