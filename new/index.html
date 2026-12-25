@@ -1512,12 +1512,12 @@ f(); renderSides(); syncNow();
 </script>
 
 <script>
-/* keep the screen awake while music plays and the page is in view (Screen Wake Lock) */
+/* keep the screen awake whenever the page is open and in view (Screen Wake Lock) */
 {
   let lock = null, busy = false;
   const keepAwake = async () => {
     if (!('wakeLock' in navigator) || busy) return;
-    const want = document.body.classList.contains('is-playing') && document.visibilityState === 'visible';
+    const want = document.visibilityState === 'visible';
     busy = true;
     try {
       if (want && !lock){ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
@@ -1525,8 +1525,9 @@ f(); renderSides(); syncNow();
     } catch(e) { lock = null; }
     busy = false;
   };
-  new MutationObserver(keepAwake).observe(document.body, {attributes:true, attributeFilter:['class']});
   document.addEventListener('visibilitychange', keepAwake);
+  ['pointerdown','keydown'].forEach(t => document.addEventListener(t, keepAwake, {passive:true}));  /* some browsers only allow it after a tap */
+  keepAwake();
 }
 </script>
 
