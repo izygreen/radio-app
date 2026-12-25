@@ -496,6 +496,7 @@ body.party-open{overflow:hidden}
   background:linear-gradient(90deg,#22e3ff,#a98bff,#ff5aa3,#ffc15a,#22e3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine2 6s linear infinite;filter:drop-shadow(0 0 10px rgba(34,227,255,.5))}
 .pz-wx{display:flex;align-items:center;gap:5px;font-size:15px;color:rgba(255,255,255,.85);border-right:1px solid rgba(255,255,255,.2);padding-right:14px}
 .pz-wx b{font-size:20px;color:#fff}
+.pz-wx[hidden]{display:none}
 @media (max-width:560px){.pz-info{gap:9px;padding:5px 12px 5px 10px}.pz-clock{font-size:24px}.pz-wx{font-size:12px;padding-right:9px}.pz-wx b{font-size:16px}}
 .pz-brand{font-size:12px;letter-spacing:.42em;font-weight:700;opacity:.7}
 .pz-title{position:absolute;top:clamp(70px,11vh,130px);left:0;right:0;text-align:center;padding:0 20px}
@@ -542,7 +543,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 .pz-ball .spk{transform-box:fill-box;transform-origin:50% 50%;animation:pzspk 1.9s ease-in-out infinite}
 @keyframes pzswing{0%{transform:rotate(-2.2deg)}100%{transform:rotate(2.2deg)}}
 @keyframes pzspk{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}75%{opacity:1;transform:scale(1) rotate(45deg)}}
-.pz-balls{--bs:clamp(96px,12vmin,150px);--bh:13vh}
+.pz-balls{--bs:clamp(96px,12vmin,150px);--bh:calc(13vh + 44px)}
 @media (max-width:700px){.pz-balls{--bs:clamp(54px,13vw,80px);--bh:32vh}}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
