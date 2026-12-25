@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>qtest</title></head><body><pre id="o"></pre><script>
+const o=document.getElementById('o');
+const U=[
+ 'https://stooq.com/q/l/?s=intc.us&f=sd2t2ohlcvp&h&e=json',
+ 'https://stooq.com/q/l/?s=intc.us&f=sd2t2ohlcvp&h&e=csv',
+ 'https://query1.finance.yahoo.com/v8/finance/chart/INTC?interval=1d&range=1d',
+ 'https://query2.finance.yahoo.com/v8/finance/chart/INTC?interval=1d&range=1d',
+ 'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=INTC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1',
+ 'https://api.nasdaq.com/api/quote/INTC/info?assetclass=stocks',
+ 'https://api.twelvedata.com/quote?symbol=INTC&apikey=demo'];
+(async()=>{ for(const u of U){ try{ const r=await fetch(u); const t=await r.text(); o.textContent+='OK '+r.status+' '+u.slice(0,60)+'\n'+t.slice(0,240)+'\n\n'; }catch(e){ o.textContent+='FAIL '+u.slice(0,60)+' '+e+'\n\n'; } } o.textContent+='DONE'; })();
+</script></body></html>
