@@ -613,6 +613,25 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 @media (max-width:700px){.pz-dj{top:auto;bottom:16%;height:58%}.pz-fan{top:auto;bottom:16%;height:58%}.pz-crowd.pzb{height:30%}.pz-crowd.pzf{height:11%}}
 @media (prefers-reduced-motion:reduce){.party *{animation:none!important}}
 
+/* party mode: both sides in proportion, same size and height */
+.pz-ui .pz-col-r,.pz-ui .pz-row-l{--h1:clamp(124px,21vh,176px);--h2:clamp(96px,15.5vh,132px);position:absolute;top:calc(13vh + 44px + clamp(96px,12vmin,150px) + 8px);transform:none;
+  width:clamp(240px,19vw,290px);display:grid;grid-template-rows:var(--h1) var(--h2);gap:12px;direction:rtl}
+.pz-ui .pz-col-r{right:clamp(14px,3vw,48px);left:auto}.pz-ui .pz-row-l{left:clamp(14px,3vw,48px);right:auto}
+.pz-ui .pz-col-r>*,.pz-ui .pz-row-l>*{position:relative;transform:none;top:auto;left:auto;right:auto;width:auto;min-height:0;margin:0;box-sizing:border-box;align-self:stretch}
+.pz-ui .pz-col-r .pz-side,.pz-ui .pz-row-l .pz-side{justify-content:center;padding:8px 12px;gap:2px}
+.pz-ui .pz-clock{font-size:calc(var(--h1)*.42)}
+.pz-ui .pz-temp b{font-size:calc(var(--h1)*.3)}.pz-ui .pz-temp i{font-size:calc(var(--h1)*.22)}
+.pz-ui .pz-row-l .pz-fc{margin-top:4px;padding-top:4px}
+.pz-ui .tv-party{display:flex;flex-direction:column;justify-content:center;padding:4px 10px;overflow:hidden}
+.pz-logo-box{display:flex;align-items:center;justify-content:center;padding:6px}
+.pz-ui .pz-logo{width:calc(var(--h2) - 26px);height:calc(var(--h2) - 26px)}
+@media (max-width:700px){
+  .pz-ui .pz-col-r,.pz-ui .pz-row-l{--h1:118px;--h2:84px;top:37%;width:calc(50vw - 96px);min-width:140px;gap:8px}
+  .pz-ui .pz-col-r{right:10px}.pz-ui .pz-row-l{left:10px}
+  .pz-ui .pz-clock{font-size:34px}.pz-ui .pz-temp b{font-size:30px}.pz-ui .pz-temp i{font-size:22px}
+  .pz-ui .pz-row-l .pz-fc span:nth-child(n+4){display:none}
+  .pz-ui .tv-party{padding:2px 4px}.pz-ui .tv-party .tradingview-widget-container{zoom:.72}.pz-ui .tv-party .tv-cap{font-size:9px}
+}
 </style>
 <script>/* fit the desktop layout to short or narrow windows (Windows scaling, browser zoom): scale the page so it lays out like a 1440x860 screen */
 (function(){ const r = document.documentElement;
@@ -1441,7 +1460,7 @@ f(); renderSides(); syncNow();
     </div>
     <div class="pz-row-l">
       <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
-      <img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()">
+      <div class="tv-box pz-logo-box"><img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.parentNode.remove()"></div>
     </div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
