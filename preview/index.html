@@ -514,9 +514,11 @@ body.party-open{overflow:hidden}
 .now:has(.now-logo) .bigdisc{width:min(150px,calc(var(--lh,100vh)*.17))}
 .now-logo{width:clamp(64px,calc(var(--lh,100vh)*.12),96px);aspect-ratio:1;border-radius:50%;margin-top:auto;margin-bottom:4px;flex:none;
   box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 24px rgba(0,113,197,.7)}
-.pz-logo{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:clamp(44px,7vh,60px);aspect-ratio:1;border-radius:50%;z-index:3;
-  box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 24px rgba(0,113,197,.8)}
-@media (max-width:700px){.pz-logo{width:42px;top:14px}}
+.pz-row-l{position:absolute;left:clamp(14px,3vw,48px);top:44%;transform:translateY(-50%);display:flex;align-items:center;gap:16px;z-index:3;direction:ltr}
+.pz-row-l .pz-side-l{position:static;transform:none;left:auto;top:auto}
+.pz-logo{width:clamp(80px,13vh,130px);aspect-ratio:1;border-radius:50%;flex:none;
+  box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 28px rgba(0,113,197,.85)}
+@media (max-width:700px){.pz-row-l{top:45%;left:12px;gap:8px}.pz-logo{width:56px}}
 /* Intel share box (TradingView ready-made widget) */
 .tv-box{border-radius:20px;padding:8px 12px 8px;border:2px solid transparent;
   background-image:linear-gradient(rgba(10,5,26,.85),rgba(10,5,26,.85)),linear-gradient(120deg,#22e3ff,#a98bff,#ff2e88,#ffc15a);background-origin:border-box;background-clip:padding-box,border-box;
@@ -1436,8 +1438,10 @@ f(); renderSides(); syncNow();
       <div class="pz-side pz-side-r"><span class="pz-clock" id="pdClock"></span><span class="pz-date" id="pdDate"></span></div>
       <div class="tv-box tv-party"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"NASDAQ:INTC","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"en"}</script></div><div class="tv-cap">מניית אינטל · מחיר באיחור (D) · נתונים מ-<a href="https://www.tradingview.com/symbols/NASDAQ-INTC/" target="_blank" rel="noopener">TradingView</a></div></div>
     </div>
-    <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
-    <img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()">
+    <div class="pz-row-l">
+      <div class="pz-side pz-side-l" id="pdWx" hidden><span class="pz-temp"><i id="pdWxI"></i><b id="pdWxT"></b></span><span class="pz-place">קרית גת</span><span class="pz-fc" id="pdFc"></span></div>
+      <img class="pz-logo" src="https://s3-symbol-logo.tradingview.com/intel--big.svg" alt="Intel" onerror="this.remove()">
+    </div>
     <div class="pz-title"><div class="pz-by">CREATED BY <b>IZHAR SHATZKY GREEN</b></div><div class="pz-team">LINE TEAM FAB28</div><div class="pz-now"><span class="pz-live"><b></b><span id="pdK">בשידור חי</span></span><span class="pz-name" id="pdName">גלים</span></div><div class="pz-sub" id="pdSub"></div></div>
     <div class="pz-bar">
       <button id="pdPrev" aria-label="תחנה קודמת"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
