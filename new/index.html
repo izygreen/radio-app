@@ -1630,7 +1630,7 @@ f(); renderSides(); syncNow();
 { const g=id=>document.getElementById(id);
   const tick=()=>{ const c=g('pdClock'); if(!c) return; c.textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); const dd=g('pdDate'); if(dd) dd.textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
     const w=g('wx'), t=g('wxT'); if(w && t && !w.hidden){ g('pdWxT').textContent=t.textContent; g('pdWxI').textContent=(g('wxIco')||{}).textContent||''; g('pdWx').hidden=false; } };
-  tick(); setInterval(tick,10000); }
+  tick(); setInterval(tick,2000); }
 </script>
 </body>
 
