@@ -434,8 +434,8 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
 .pbig svg{width:18px;height:18px}
 body.party-open{overflow:hidden}
 /* sea of waves along the bottom of the main screen (mockup) */
-#seaWave{position:fixed;left:0;right:0;bottom:0;width:100%;height:clamp(64px,15vh,140px);z-index:14;pointer-events:none;opacity:.85;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 45%);mask-image:linear-gradient(to bottom,transparent 0,#000 45%)}
+#seaWave{position:fixed;left:0;right:0;bottom:0;width:100%;height:clamp(90px,21vh,200px);z-index:14;pointer-events:none;opacity:.92;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
 body.party-open #seaWave{display:none}
 html:has(body.party-open){overflow:hidden}
 .party{zoom:var(--unzoom,1);--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
@@ -1837,10 +1837,10 @@ f(); renderSides(); syncNow();
       x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h);
       const on = document.body.classList.contains('is-playing');
       const ph = (now % BEAT) / BEAT, kick = on ? Math.exp(-ph*5.5) : 0;
-      const target = on ? 9 + 16*kick : 5;
+      const target = on ? 12 + 22*kick : 7;
       amp += (target - amp) * Math.min(1, dt/90);
       t += dt/1000 * (on ? 1.15 : .45);
-      const layers = [[cols[1], .55, .9, 0, .62], [cols[2], .5, 1.25, 1.7, .52], [cols[0], .75, 1.6, 3.1, .40]];
+      const layers = [[cols[1], .55, .9, 0, .40], [cols[2], .5, 1.25, 1.7, .52], [cols[0], .7, 1.6, 3.1, .64]];
       layers.forEach(([col, alpha, k, p, base], i)=>{
         const a = amp * (1 - i*.18), y0 = h * base + i*6;
         x.beginPath(); x.moveTo(0, h);
