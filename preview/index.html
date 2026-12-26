@@ -432,7 +432,12 @@ html{--t1:#22e3ff;--t2:#7b4dff;--t3:#ff2e88;transition:--t1 1.4s ease,--t2 1.4s 
 .pbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border-radius:14px;padding:11px;font:700 15px Rubik,Arial,sans-serif;color:#fff;cursor:pointer;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
 .pbig svg{width:18px;height:18px}
-body.party-open{overflow:hidden}html:has(body.party-open){overflow:hidden}
+body.party-open{overflow:hidden}
+/* sea of waves along the bottom of the main screen (mockup) */
+#seaWave{position:fixed;left:0;right:0;bottom:0;width:100%;height:clamp(64px,15vh,140px);z-index:14;pointer-events:none;opacity:.85;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 45%);mask-image:linear-gradient(to bottom,transparent 0,#000 45%)}
+body.party-open #seaWave{display:none}
+html:has(body.party-open){overflow:hidden}
 .party{zoom:var(--unzoom,1);--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
 .party[hidden]{display:none}
 .pz-cam{position:absolute;inset:-4%;animation:pzcam 26s ease-in-out infinite alternate;will-change:transform}
@@ -749,6 +754,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
   <div id="list" class="grid"></div>
 </main>
 
+<canvas id="seaWave" aria-hidden="true"></canvas>
 <div class="player" id="player">
   <div class="ico" id="pIco">♪</div>
   <div class="pmeta">
@@ -1813,6 +1819,48 @@ f(); renderSides(); syncNow();
   }
   load(); setInterval(load, 180000);
 })();
+</script>
+<script>
+{ /* sea waves: calm swell when paused, rise and fall on a steady dance beat while music plays.
+     The beat is simulated: most radio streams don't let a web page read their sound. */
+  const c = document.getElementById('seaWave');
+  if (c){
+    const x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+    let t = 0, amp = 6, cols = ['#22e3ff','#7b4dff','#ff2e88'], n = 0, last = performance.now();
+    const readCols = ()=>{ const s = getComputedStyle(root); cols = ['--t1','--t2','--t3'].map((v,i)=>(s.getPropertyValue(v).trim() || cols[i])); };
+    const BEAT = 484;
+    function frame(now){
+      const dt = Math.min(64, now - last); last = now;
+      if (!(n++ % 30)) readCols();
+      const w = c.clientWidth, h = c.clientHeight, d = devicePixelRatio || 1;
+      if (c.width !== Math.round(w*d) || c.height !== Math.round(h*d)){ c.width = Math.round(w*d); c.height = Math.round(h*d); }
+      x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h);
+      const on = document.body.classList.contains('is-playing');
+      const ph = (now % BEAT) / BEAT, kick = on ? Math.exp(-ph*5.5) : 0;
+      const target = on ? 9 + 16*kick : 5;
+      amp += (target - amp) * Math.min(1, dt/90);
+      t += dt/1000 * (on ? 1.15 : .45);
+      const layers = [[cols[1], .55, .9, 0, .62], [cols[2], .5, 1.25, 1.7, .52], [cols[0], .75, 1.6, 3.1, .40]];
+      layers.forEach(([col, alpha, k, p, base], i)=>{
+        const a = amp * (1 - i*.18), y0 = h * base + i*6;
+        x.beginPath(); x.moveTo(0, h);
+        for (let px = 0; px <= w + 8; px += 8){
+          const u = px / Math.max(w,1) * Math.PI * 2;
+          const y = y0 + Math.sin(u*k*2 + t*(1.2 + i*.35) + p) * a + Math.sin(u*k*5 - t*(.8 + i*.2)) * a * .28;
+          x.lineTo(px, y);
+        }
+        x.lineTo(w, h); x.closePath();
+        const g = x.createLinearGradient(0, y0 - a, 0, h); g.addColorStop(0, col); g.addColorStop(1, 'rgba(8,4,24,0)');
+        x.globalAlpha = alpha; x.fillStyle = g; x.fill();
+        x.globalAlpha = Math.min(1, alpha + .3); x.strokeStyle = col; x.lineWidth = 1.5; x.shadowColor = col; x.shadowBlur = on ? 10 + 10*kick : 6; x.stroke(); x.shadowBlur = 0;
+      });
+      x.globalAlpha = 1;
+      if (!still) requestAnimationFrame(frame);
+    }
+    readCols(); requestAnimationFrame(frame);
+    if (still) addEventListener('resize', ()=>requestAnimationFrame(frame));
+  }
+}
 </script>
 </body>
 
