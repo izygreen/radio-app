@@ -437,6 +437,7 @@ body.party-open{overflow:hidden}
 #seaWave{position:fixed;left:0;right:0;bottom:0;width:100%;height:clamp(90px,21vh,200px);z-index:14;pointer-events:none;opacity:.92;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
 body.party-open #seaWave{display:none}
+@media (max-width:700px){#seaWave{height:96px}}
 html:has(body.party-open){overflow:hidden}
 .party{zoom:var(--unzoom,1);--beat:.484s;position:fixed;inset:0;z-index:200;background:#020104;overflow:hidden;color:#fff;font-family:Rubik,Arial,sans-serif}
 .party[hidden]{display:none}
