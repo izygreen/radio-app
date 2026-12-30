@@ -716,6 +716,16 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
   }
   /* מסך רחב: הנגן בשורה אחת */
   @media (min-width:700px){ .ytp{flex-wrap:nowrap} .ytv{flex:0 0 356px;margin:0} .yti{flex:1} }
+  .ytmu{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1.5px solid rgba(255,61,80,.6);background:rgba(240,18,45,.16);color:var(--text);text-decoration:none}
+  .ytmu-i{flex:none;width:34px;height:34px;border-radius:50%;background:#f0122d;position:relative}
+  .ytmu-i::before{content:"";position:absolute;inset:7px;border:2px solid #fff;border-radius:50%}
+  .ytmu-i::after{content:"";position:absolute;left:14px;top:12px;border-left:8px solid #fff;border-block:5px solid transparent}
+  .ytmu-t{flex:1;min-width:0}
+  .ytmu-t b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+  .ytmu-t small{display:block;color:var(--muted);font-size:12px}
+  .ytmu-a{flex:none;font-size:20px}
+  .ytmore{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+  .ytmore[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1876,27 +1886,38 @@ f(); renderSides(); syncNow();
   const row=el('<form class="ytrow" id="ytRow" role="search"><label class="ytbox"><span class="ytico" aria-hidden="true"></span><input id="ytq" type="search" placeholder="חפשו שיר ב-YouTube" autocomplete="off" enterkeyhint="search"></label><button class="ytgo" type="submit">חפש</button></form>');
   const ply=el('<section class="ytp" id="ytP" hidden><div class="ytv" id="ytV"><span class="brand">YouTube</span><div><div class="big">🎬</div><div class="cap">כאן יוצג הסרטון (דוגמה)</div></div><span class="state" id="ytState"></span><span class="bar"><i id="ytBar"></i></span></div><div class="yti"><b id="ytName"></b><small id="ytCh"></small><div class="ytbtns"><button type="button" class="ytx" id="ytPrev">הקודם</button><button type="button" class="ytx" id="ytNext">הבא</button><button type="button" class="ytx toradio" id="ytRadio">📻 חזרה לרדיו</button></div></div></section>');
   pin.insertBefore(row,hero); pin.insertBefore(ply,hero);
-  const res=el('<section class="ytres" id="ytRes" hidden><div class="ytres-h"><div><b id="ytResT"></b><small>הדמיה: השירים כאן הם לדוגמה</small></div><button type="button" class="ytx" id="ytClose">✕ סגירה</button></div><div class="ytlist" id="ytList"></div></section>');
+  const res=el('<section class="ytres" id="ytRes" hidden><div class="ytres-h"><div><b id="ytResT"></b><small>הדמיה: השירים כאן הם לדוגמה</small></div><button type="button" class="ytx" id="ytClose">✕ סגירה</button></div><a class="ytmu" id="ytMusic" target="_blank" rel="noopener"><span class="ytmu-i" aria-hidden="true"></span><span class="ytmu-t"><b id="ytMusicT"></b><small>נפתח מחוץ לגלים, והרדיו נעצר</small></span><span class="ytmu-a" aria-hidden="true">↗</span></a><div class="ytlist" id="ytList"></div><button type="button" class="ytmore" id="ytMore">עוד תוצאות</button></section>');
   pin.after(res);
   const $=id=>document.getElementById(id);
   const cols=['#7c3aed,#ec4899','#0ea5e9,#22d3ee','#f97316,#ef4444','#10b981,#3b82f6','#d946ef,#6366f1'];
   const lens=['3:42','4:05','3:18','5:11','2:57'];
-  let items=[], cur=-1, keep=null;
+  let items=[], cur=-1, keep=null, query='';
   const audio=document.querySelector('audio');
-  function search(q){
-    items=[1,2,3,4,5].map((n,i)=>({t:q+' · שיר לדוגמה '+n,c:'אמן לדוגמה '+n,l:lens[i],bg:'linear-gradient(135deg,'+cols[i]+')'}));
-    cur=-1;
-    $('ytResT').textContent='תוצאות עבור „'+q+'”';
-    const list=$('ytList'); list.textContent='';
-    items.forEach((s,i)=>{
+  function addPage(){
+    const from=items.length, list=$('ytList');
+    for(let k=0;k<5;k++){
+      const i=from+k;
+      items.push({t:query+' · שיר לדוגמה '+(i+1),c:'אמן לדוגמה '+(i+1),l:lens[i%5],bg:'linear-gradient(135deg,'+cols[i%5]+')'});
+      const s=items[i];
       const b=el('<button type="button" class="ytit"><span class="ytth">♪<i></i></span><span class="ytm"><b></b><small></small></span></button>');
       b.querySelector('.ytth').style.background=s.bg; b.querySelector('i').textContent=s.l;
       b.querySelector('b').textContent=s.t; b.querySelector('small').textContent=s.c;
       b.onclick=()=>start(i); list.appendChild(b);
-    });
+    }
+    $('ytMore').hidden=items.length>=20;
+  }
+  function search(q){
+    query=q; items=[]; cur=-1;
+    $('ytResT').textContent='תוצאות עבור „'+q+'”';
+    $('ytMusicT').textContent='לכל השירים: „'+q+'” ב\u2011YouTube Music';
+    $('ytMusic').href='https://music.youtube.com/search?q='+encodeURIComponent(q);
+    $('ytList').textContent='';
+    addPage();
     res.hidden=false;
     window.scrollTo({top:0,behavior:'smooth'});
   }
+  $('ytMore').onclick=addPage;
+  $('ytMusic').addEventListener('click',()=>{ if(keep) paused(true); else if(audio) audio.pause(); });
   function bar(){ $('pName').textContent=items[cur].t; $('pSub').textContent='שיר מ-YouTube'; $('pIco').textContent='🎬'; }
   function paused(v){ ply.classList.toggle('paused',v); $('ytState').textContent=v?'⏸ מושהה':''; syncBtn(); }
   const PAUSE='<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
