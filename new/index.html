@@ -665,6 +665,87 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     if (z < .995){ r.style.zoom = z.toFixed(3); r.style.setProperty('--unzoom', (1/z).toFixed(4)); } else { r.style.zoom = ''; r.style.setProperty('--unzoom', '1'); }
     r.style.setProperty('--lw', (innerWidth/(z<.995?z:1)).toFixed(1)+'px'); r.style.setProperty('--lh', (innerHeight/(z<.995?z:1)).toFixed(1)+'px'); };
   fit(); addEventListener('resize', fit); })();</script>
+<style id="yt-css">
+  /* חיפוש וניגון שירים מ-YouTube */
+  .ytrow{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .ytrow[hidden],.ytres[hidden],.ytp[hidden],.pin .hero[hidden],.ytmore[hidden],.ytmsg[hidden],.ytmu[hidden]{display:none}
+  .ytrow .ytbox{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:var(--glass);border:1.5px solid rgba(255,61,80,.55);border-radius:999px;padding:0 14px}
+  .ytrow .ytbox:focus-within{border-color:#ff3d50;box-shadow:0 0 14px rgba(255,61,80,.35)}
+  .ytico{flex:none;width:28px;height:20px;border-radius:6px;background:#f0122d;position:relative}
+  .ytico::after{content:"";position:absolute;left:11px;top:5px;border-left:9px solid #fff;border-block:5px solid transparent}
+  .ytrow input{flex:1;width:100%;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:11px 0;text-overflow:ellipsis}
+  .ytrow input::placeholder{color:var(--muted)}
+  .ytgo{flex:none;border:0;border-radius:999px;padding:11px 18px;background:var(--grad);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  .ytres{margin:0 0 18px;padding:12px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+  .ytres-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
+  .ytres-h b{font-size:15px;min-width:0;overflow-wrap:anywhere}
+  .ytx{flex:none;border:1px solid var(--line);background:var(--glass);color:var(--text);border-radius:999px;font:inherit;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer}
+  .ytmsg{margin:4px 4px 10px;font-size:14px;color:var(--muted)}
+  .ytlist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+  .ytit{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px;color:var(--text);font:inherit;cursor:pointer;min-width:0}
+  .ytit.on{border-color:#ff3d50;background:rgba(255,61,80,.14)}
+  .ytth{flex:none;width:104px;height:59px;border-radius:10px;position:relative;overflow:hidden;background:#1c1c28}
+  .ytth img{width:100%;height:100%;object-fit:cover;display:block}
+  .ytth i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:11px;font-weight:700;background:rgba(0,0,0,.75);border-radius:4px;padding:0 4px;direction:ltr;color:#fff}
+  .ytth i:empty{display:none}
+  .ytm{min-width:0;flex:1}
+  .ytm b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.3}
+  .ytm small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ytmu{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1.5px solid rgba(255,61,80,.6);background:rgba(240,18,45,.16);color:var(--text);text-decoration:none}
+  .ytmu-i{flex:none;width:34px;height:34px;border-radius:50%;background:#f0122d;position:relative}
+  .ytmu-i::before{content:"";position:absolute;inset:7px;border:2px solid #fff;border-radius:50%}
+  .ytmu-i::after{content:"";position:absolute;left:14px;top:12px;border-left:8px solid #fff;border-block:5px solid transparent}
+  .ytmu-t{flex:1;min-width:0}
+  .ytmu-t b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+  .ytmu-t small{display:block;color:var(--muted);font-size:12px}
+  .ytmu-a{flex:none;font-size:20px}
+  .ytmore{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+  .ytmore:disabled{opacity:.5}
+  .ytlegal{margin:10px 4px 0;font-size:11px;color:var(--muted);text-align:center}
+  .ytlegal a{color:inherit}
+  .ytp{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px;border-radius:22px;border:1.5px solid rgba(255,61,80,.6);background:#12082b}
+  .ytv{flex:1 1 100%;height:200px;border-radius:14px;overflow:hidden;background:#000;direction:ltr}
+  .ytv iframe{width:100%;height:100%;border:0;display:block}
+  .yti{flex:1 1 220px;min-width:0}
+  .yti b{display:block;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:right}
+  .yti small{display:block;color:var(--muted);font-size:13px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ytbtns{display:flex;gap:8px}
+  .ytbtns button{flex:1;white-space:nowrap}
+  .ytbtns .toradio{flex:1.3;background:var(--grad);border:0;color:#fff}
+  body.yt-on .player .ico{display:grid;place-items:center}
+  body.yt-on .player .seek{display:none}
+  @media (min-width:700px){ .ytp{flex-wrap:nowrap} .ytv{flex:0 0 400px;height:225px} .yti{flex:1} }
+  @media (max-width:560px){
+    body.yt-on .pin .lt{padding:5px 12px 6px}
+    body.yt-on .pin .lt .by,body.yt-on .pin .lt .eq,body.yt-on .pin .lt .wx,body.yt-on .pin .lt .awake{display:none}
+    .ytgo{padding:11px 14px}
+  }
+  /* טלפון לרוחב: הנגן לא נדבק למעלה, כדי שלא יכסה את כל המסך */
+  @media (max-height:520px){ body.yt-on .pin{position:static} }
+
+  /* תיקון: שם התחנה נחתך */
+  @media (min-width:700px){
+    .hero-m{padding-inline-end:max(0px, min(var(--cw), calc(100% - 432px)))}
+    .club{width:min(var(--cw), calc(100% - 200px))}
+  }
+  @media (max-width:699px){
+    .hero-m{padding-inline-end:max(0px, min(var(--cw), calc(100% - 300px)))}
+    .club{opacity:.45}
+  }
+  .hero-n{overflow-wrap:anywhere}
+  .hero-n,.player .pmeta .name,.pitem span{unicode-bidi:plaintext;text-align:right}
+  .now .sn{unicode-bidi:plaintext;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media (max-width:560px){
+    .player{flex-wrap:wrap;row-gap:8px}
+    .player .ico{width:34px;height:34px;font-size:14px}
+    .player .pmeta{flex:1 1 calc(100% - 46px)}
+    .player .ctrls{flex:1 1 100%;justify-content:center}
+    body{padding-bottom:180px}
+    /* בזמן שיר השם כבר כתוב מעל, אז הנגן התחתון נשאר בשורה אחת */
+    body.yt-on .player .ico,body.yt-on .player .pmeta{display:none}
+    .toast{bottom:165px}
+  }
+</style>
 </head>
 <body>
 
@@ -1813,6 +1894,194 @@ f(); renderSides(); syncNow();
       .catch(function(){});
   }
   load(); setInterval(load, 180000);
+})();
+</script>
+<script src="yt-key.js"></script>
+<script id="yt-js">
+/* חיפוש וניגון שירים מ-YouTube: YouTube Data API לחיפוש, הנגן הרשמי לניגון.
+   כל חיפוש עולה אחד מ-100 ביום, לכן מביאים 50 תוצאות בבת אחת ומציגים 10 בכל פעם. */
+(()=>{
+  const KEY=String(window.GALIM_YT_KEY||'').trim();
+  const pin=document.querySelector('.pin'), hero=$('hero');
+  if(!KEY||!pin||!hero) return;
+  const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+  const row=el('<form class="ytrow" id="ytRow" role="search"><label class="ytbox"><span class="ytico" aria-hidden="true"></span><input id="ytq" type="search" maxlength="100" placeholder="חפשו שיר ב-YouTube" autocomplete="off" enterkeyhint="search"></label><button class="ytgo" type="submit">חפש</button></form>');
+  const ply=el('<section class="ytp" id="ytP" hidden><div class="ytv"><div id="ytFrame"></div></div><div class="yti"><b id="ytName"></b><small id="ytCh"></small><div class="ytbtns"><button type="button" class="ytx" id="ytPrev">הקודם</button><button type="button" class="ytx" id="ytNext">הבא</button><button type="button" class="ytx toradio" id="ytRadio">📻 חזרה לרדיו</button></div></div></section>');
+  pin.insertBefore(row,hero); pin.insertBefore(ply,hero);
+  const res=el('<section class="ytres" id="ytRes" hidden><div class="ytres-h"><b id="ytResT"></b><button type="button" class="ytx" id="ytClose">✕ סגירה</button></div><a class="ytmu" id="ytMusic" target="_blank" rel="noopener"><span class="ytmu-i" aria-hidden="true"></span><span class="ytmu-t"><b id="ytMusicT"></b><small>נפתח מחוץ לגלים, והרדיו נעצר</small></span><span class="ytmu-a" aria-hidden="true">↗</span></a><p class="ytmsg" id="ytMsg" hidden></p><div class="ytlist" id="ytList"></div><button type="button" class="ytmore" id="ytMore" hidden>עוד תוצאות</button><p class="ytlegal">התוצאות והניגון מ-YouTube · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">תנאי השימוש</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">פרטיות</a></p></section>');
+  pin.after(res);
+
+  const API='https://www.googleapis.com/youtube/v3/';
+  const PAGE=10;
+  let items=[], shown=0, cur=-1, query='', nextToken='', active=false, wasRadio=false, fails=0, seq=0;
+  let player=null, ready=false, wanted=null;
+
+  /* ---------- חיפוש ---------- */
+  const txt=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
+  const dur=iso=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'');if(!m||!iso)return '';const h=+m[1]||0,n=+m[2]||0,s=+m[3]||0;return (h?h+':'+String(n).padStart(2,'0'):n)+':'+String(s).padStart(2,'0')};
+  async function get(path,params){
+    const r=await fetch(API+path+'?'+new URLSearchParams({...params,key:KEY}));
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error('api');e.reason=j.error?.errors?.[0]?.reason||String(r.status);throw e}
+    return j;
+  }
+  async function fetchPage(q,token){
+    const cacheKey='galim-yt:'+q+':'+(token||'');
+    try{const c=JSON.parse(sessionStorage.getItem(cacheKey));if(c)return c}catch(e){}
+    const p={part:'snippet',type:'video',videoCategoryId:'10',videoEmbeddable:'true',maxResults:'50',regionCode:'IL',q};
+    if(token)p.pageToken=token;
+    const j=await get('search',p);
+    const list=(j.items||[]).filter(x=>x.id?.videoId).map(x=>({id:x.id.videoId,t:txt(x.snippet.title),c:txt(x.snippet.channelTitle),img:x.snippet.thumbnails?.medium?.url||'',l:''}));
+    if(list.length){try{
+      const d=await get('videos',{part:'contentDetails',id:list.map(x=>x.id).join(',')});
+      const m=new Map((d.items||[]).map(x=>[x.id,dur(x.contentDetails?.duration)]));
+      list.forEach(x=>x.l=m.get(x.id)||'');
+    }catch(e){/* בלי אורך השיר, הרשימה עדיין עובדת */}}
+    const out={list,next:j.nextPageToken||''};
+    try{sessionStorage.setItem(cacheKey,JSON.stringify(out))}catch(e){}
+    return out;
+  }
+  function fail(e){
+    const m=$('ytMsg'); m.hidden=false;
+    m.textContent = /quota|rateLimit/i.test(e.reason||'') ? 'נגמרו החיפושים להיום. הכפתור של YouTube Music עדיין עובד.'
+      : e.reason ? 'החיפוש לא עובד כרגע ('+e.reason+'). הכפתור של YouTube Music עדיין עובד.'
+      : 'אין חיבור לחיפוש כרגע. בדקו את האינטרנט ונסו שוב.';
+  }
+  function card(s,i){
+    const b=el('<button type="button" class="ytit"><span class="ytth"><img alt="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"><i></i></span><span class="ytm"><b dir="auto"></b><small dir="auto"></small></span></button>');
+    if(s.img)b.querySelector('img').src=s.img;
+    b.querySelector('i').textContent=s.l; b.querySelector('b').textContent=s.t; b.querySelector('small').textContent=s.c;
+    b.onclick=()=>{fails=0;start(i);window.scrollTo({top:0,behavior:'smooth'})};
+    return b;
+  }
+  function showMore(){
+    const to=Math.min(items.length,shown+PAGE);
+    for(let i=shown;i<to;i++)$('ytList').appendChild(card(items[i],i));
+    shown=to; mark();
+    $('ytMore').hidden=!(shown<items.length||nextToken);
+  }
+  const mark=()=>[...$('ytList').children].forEach((c,k)=>c.classList.toggle('on',active&&k===cur));
+  async function more(){
+    if(shown<items.length){showMore();return}
+    if(!nextToken)return;
+    const mine=seq, b=$('ytMore'); b.disabled=true;
+    try{const p=await fetchPage(query,nextToken); if(mine!==seq)return; nextToken=p.next; items.push(...p.list.filter(x=>!items.some(y=>y.id===x.id))); showMore()}
+    catch(e){fail(e)}
+    finally{b.disabled=false}
+  }
+  async function search(q){
+    const mine=++seq;
+    query=q; res.hidden=false;
+    $('ytResT').textContent='מחפשים „'+q+'”…';
+    $('ytMusicT').textContent='לכל השירים: „'+q+'” ב\u2011YouTube Music';
+    $('ytMusic').href='https://music.youtube.com/search?q='+encodeURIComponent(q);
+    $('ytMsg').hidden=true; $('ytMore').hidden=true;
+    window.scrollTo({top:0,behavior:'smooth'});
+    let p;
+    try{p=await fetchPage(q,'')}
+    catch(e){if(mine===seq){$('ytResT').textContent='תוצאות עבור „'+q+'”';$('ytList').textContent='';items=[];shown=0;cur=-1;nextToken='';fail(e)}return}
+    if(mine!==seq)return;
+    items=p.list; shown=0; cur=-1; nextToken=p.next;
+    $('ytList').textContent='';
+    $('ytResT').textContent='תוצאות עבור „'+q+'”';
+    if(!items.length){$('ytMsg').hidden=false;$('ytMsg').textContent='לא נמצאו שירים. נסו מילים אחרות.';nextToken='';return}
+    showMore();
+  }
+
+  /* ---------- נגן ---------- */
+  function loadApi(){
+    if(window.YT?.Player||document.getElementById('ytApi'))return;
+    const s=document.createElement('script'); s.id='ytApi'; s.src='https://www.youtube.com/iframe_api';
+    s.onerror=()=>{s.remove();toast('נגן YouTube לא נטען, נסו שוב')};
+    window.onYouTubeIframeAPIReady=()=>{if(wanted&&active)makePlayer()};
+    document.head.appendChild(s);
+  }
+  function makePlayer(){
+    if(player||!window.YT?.Player)return;
+    player=new YT.Player('ytFrame',{width:'100%',height:'100%',videoId:wanted,
+      playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},
+      events:{
+        onReady:()=>{ready=true;syncVolume();if(!active){player.stopVideo();return}if(wanted!==items[cur]?.id){wanted=items[cur].id}player.loadVideoById(wanted)},
+        onStateChange:e=>{
+          if(!active){if(e.data===1)player.stopVideo();return}
+          if(e.data===1){fails=0;playing(true)}
+          else if(e.data===2)playing(false);
+          else if(e.data===0){playing(false);next(true)}
+        },
+        onError:()=>{ if(!active)return; if(++fails<=4){toast('את השיר הזה אי אפשר לנגן כאן, עוברים לבא');setTimeout(()=>{if(active)next(true)},900)} else {toast('השירים לא מתנגנים כאן. אפשר לפתוח ב-YouTube Music');playing(false)} }
+      }});
+  }
+  let isPlaying=false;
+  const PAUSE='<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  const PLAY='<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+  function paint(){
+    if(!active||cur<0)return;
+    const s=items[cur];
+    const set=(id,v)=>{const n=$(id);if(n&&n.textContent!==v)n.textContent=v};
+    set('pName',s.t); set('pSub','שיר מ-YouTube'); set('sName',s.t); set('sSub',s.c); set('pIco','🎬'); set('sIco','🎬'); set('cName',s.t);
+    $('pLive').classList.remove('on');
+    ['play','cPlay','pdPlay'].forEach(id=>{const n=$(id);if(n)n.innerHTML=isPlaying?PAUSE:PLAY});
+  }
+  function playing(v){isPlaying=v;paint()}
+  function stopRadio(){
+    if(state==='playing'||state==='loading'||state==='reconnect')_toggle();
+    else{wantPlay=false;userPause=true;clearTimeout(retryT);if(!audio.paused)audio.pause()}
+    clearTimeout(play._timer);
+  }
+  function start(i){
+    if(!items[i])return;
+    if(!active){wasRadio=state==='playing'||state==='loading'||state==='reconnect';stopRadio();active=true}
+    cur=i; const s=items[i];
+    hero.hidden=true; ply.hidden=false; document.body.classList.add('yt-on'); document.body.classList.remove('ep-mode');
+    $('ytName').textContent=s.t; $('ytCh').textContent=s.c;
+    wanted=s.id;
+    if(ready)player.loadVideoById(s.id); else if(window.YT?.Player)makePlayer(); else loadApi();
+    mark(); isPlaying=true; paint();
+  }
+  function next(auto){
+    if(!active)return;
+    let i=cur+1;
+    if(i>=items.length){ if(auto){playing(false);toast('נגמרה הרשימה. „עוד תוצאות” מביא שירים נוספים');return} i=0 }
+    while(i>=shown&&shown<items.length)showMore();
+    start(i);
+  }
+  function prev(){ if(active&&items.length){let i=cur-1; if(i<0)i=Math.max(0,shown-1); start(i)} }
+  function pauseSong(){ if(active&&ready)player.pauseVideo(); playing(false) }
+  function toggleSong(){ if(!ready){return} if(isPlaying)pauseSong(); else{player.playVideo();playing(true)} }
+  function close(resume){
+    if(!active)return;
+    active=false; isPlaying=false; wanted=null;
+    if(ready)player.stopVideo();
+    ply.hidden=true; hero.hidden=false; document.body.classList.remove('yt-on'); mark();
+    document.body.classList.toggle('ep-mode',current?.kind==='ep');
+    if(current){updateNow(); setState('paused'); if(resume&&wasRadio)_play(current)}
+    else{ setState('paused'); [['pName','גלים רדיו'],['pSub','שידור חי'],['pIco','♪'],['cName','בחרו תחנה'],['sName','בחרו תחנה'],['sSub',''],['sIco','♪']].forEach(([id,v])=>{const n=$(id);if(n)n.textContent=v}) }
+  }
+  function syncVolume(){ if(!ready)return; player.setVolume(Math.round(audio.volume*100)); audio.muted?player.mute():player.unMute() }
+
+  /* ---------- חיבור לרדיו: אותם כפתורים, עוצמה, השתקה וישיבה ---------- */
+  const _play=play; play=function(s,list){ close(false); return _play(s,list) };
+  const _toggle=toggle; toggle=function(){ if(active)return toggleSong(); return _toggle() };
+  const _step=step; step=function(d,auto){ if(active)return d>0?next(false):prev(); return _step(d,auto) };
+  document.addEventListener('click',e=>{
+    if(!active||!e.target.closest)return;
+    const b=e.target.closest('#play,#prev,#next,#cPlay,#cPrev,#cNext');
+    if(b){e.stopPropagation();e.preventDefault();
+      if(b.id==='play'||b.id==='cPlay')toggleSong(); else if(b.id==='next'||b.id==='cNext')next(false); else prev(); return}
+    /* במצב מסיבה או רכב הסרטון היה מוסתר, ו-YouTube לא מרשה את זה: השיר נסגר והרדיו חוזר */
+    if(e.target.closest('#partyOpen,#sParty,#carOpen'))close(true);
+  },true);
+  audio.addEventListener('volumechange',syncVolume);
+  new MutationObserver(()=>{syncVolume();paint()}).observe($('mute'),{attributes:true,childList:true});
+
+  row.addEventListener('submit',e=>{e.preventDefault();const q=$('ytq').value.trim();if(!q)return;$('ytq').blur();loadApi();search(q)});
+  $('ytq').addEventListener('focus',loadApi,{once:true});
+  $('ytClose').onclick=()=>{res.hidden=true};
+  $('ytMore').onclick=more;
+  $('ytMusic').addEventListener('click',()=>{ if(active)pauseSong(); else stopRadio() });
+  $('ytRadio').onclick=()=>{res.hidden=true;close(true)};
+  $('ytPrev').onclick=()=>prev();
+  $('ytNext').onclick=()=>next(false);
 })();
 </script>
 </body>
