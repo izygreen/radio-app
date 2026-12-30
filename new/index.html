@@ -2019,9 +2019,12 @@ f(); renderSides(); syncNow();
     list.forEach(x=>new Set(words(x.c)).forEach(w=>{ if(NOISE.has(w))return; n.set(w,(n.get(w)||0)+1); all.push(w) }));
     return [...[...n].filter(e=>e[1]>1).map(e=>e[0]), ...words(q).filter(w=>has(all,w))];
   }
+  /* קרדיט למפיק או „מתוך המופע” אינם חלק משם השיר, אחרת כל שירי אותו מפיק נראים כאותו שיר */
+  const bare=t=>String(t||'').replace(/[(\[][^()\[\]]*(\bprod\b|^\s*by\b|מתוך)[^()\[\]]*[)\]]/gi,' ').replace(/[(\[]\s*by\b[^()\[\]]*[)\]]/gi,' ').replace(/\bprod\b\.?\s*(by\b)?.*$/i,' ').replace(/\s[-–|]?\s*מתוך .*$/,' ');
+  const titleWords=t=>words(bare(t)).filter(w=>!NOISE.has(w));
   /* המילים שמזהות את השיר עצמו. ריק = אי אפשר לדעת איזה שיר זה */
   function songKey(x,art){
-    const k=words(x.t).filter(w=>!NOISE.has(w)&&!has(art,w));
+    const k=titleWords(x.t).filter(w=>!has(art,w));
     const big=k.filter(w=>!SMALL.has(w));
     return big.length?big:k;
   }
@@ -2083,7 +2086,7 @@ f(); renderSides(); syncNow();
     if(!active){wasRadio=state==='playing'||state==='loading'||state==='reconnect';stopRadio();active=true}
     now=s;
     if(!back&&trail[trail.length-1]!==s)trail.push(s);
-    if(!played.some(p=>p.id===s.id)){const art=artists(items,query), k=songKey(s,art); played.push({id:s.id,key:k.length?k:words(s.t).filter(w=>!NOISE.has(w))})}
+    if(!played.some(p=>p.id===s.id)){const art=artists(items,query), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
     hero.hidden=true; ply.hidden=false; document.body.classList.add('yt-on'); document.body.classList.remove('ep-mode');
     $('ytName').textContent=s.t; $('ytCh').textContent=s.c;
     wanted=s.id;
