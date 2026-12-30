@@ -1937,16 +1937,16 @@ f(); renderSides(); syncNow();
     return j;
   }
   async function fetchPage(q,token){
-    const cacheKey='galim-yt:'+q+':'+(token||'');
+    const cacheKey='galim-yt2:'+q+':'+(token||'');
     try{const c=JSON.parse(sessionStorage.getItem(cacheKey));if(c)return c}catch(e){}
     const p={part:'snippet',type:'video',videoCategoryId:'10',videoEmbeddable:'true',maxResults:'50',regionCode:'IL',q};
     if(token)p.pageToken=token;
     const j=await get('search',p);
     const list=(j.items||[]).filter(x=>x.id?.videoId).map(x=>({id:x.id.videoId,t:txt(x.snippet.title),c:txt(x.snippet.channelTitle),img:x.snippet.thumbnails?.medium?.url||'',l:''}));
     if(list.length){try{
-      const d=await get('videos',{part:'contentDetails',id:list.map(x=>x.id).join(',')});
-      const m=new Map((d.items||[]).map(x=>[x.id,dur(x.contentDetails?.duration)]));
-      list.forEach(x=>x.l=m.get(x.id)||'');
+      const d=await get('videos',{part:'contentDetails,statistics',id:list.map(x=>x.id).join(',')});
+      const m=new Map((d.items||[]).map(x=>[x.id,x]));
+      list.forEach(x=>{const i=m.get(x.id);x.l=dur(i?.contentDetails?.duration);x.v=+i?.statistics?.viewCount||0});
     }catch(e){/* בלי אורך השיר, הרשימה עדיין עובדת */}}
     const out={list,next:j.nextPageToken||''};
     try{sessionStorage.setItem(cacheKey,JSON.stringify(out))}catch(e){}
@@ -2006,18 +2006,26 @@ f(); renderSides(); syncNow();
   const words=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u0591-\u05c7'׳"״`’]/g,'').split(/[^a-z0-9א-ת]+/).filter(w=>w.length>1&&!/^(19|20)\d\d$/.test(w)).map(fix);
   const setOf=s=>new Set(words(s));
   const NOISE=setOf('official officiel video videoclip music clip mv lyrics lyric audio hd hq 4k 1080p live remix mix cover version edit radio prod produced by feat ft featuring with duet acoustic unplugged karaoke instrumental slowed reverb sped up speed extended remastered remaster performance concert session visualizer new song songs full album topic vevo records קליפ רשמי וידאו מילים כתוביות קאבר רמיקס לייב הופעה בהופעה בהופעת חי חיה גרסה גירסה גרסת אקוסטי אקוסטית קריוקי פלייבק שיר שירים השיר מתוך אלבום חדש ביצוע בביצוע דואט מארח מארחת אורח פסטיבל קיסריה בקיסריה היכל בהיכל זאפה בזאפה פארק בפארק רדיו ערוץ רמסטר פרומו סינגל בלעדי מחרוזת מיקס אוסף אקורדים שיעור איכות באיכות גבוהה');
-  const SMALL=setOf('אני את אתה הוא היא אנחנו של על אל עם לא כן כל זה זאת מה מי לי לך לו לה לנו שלי שלך שלו שלה אם או גם רק עוד כבר יש אין כמו איך למה כי אבל יותר הכל פה שם עד בין אז the an of to in on my me you your and or is it for we be all no so');
+  const SMALL=setOf('אני את אתה הוא היא אנחנו של על אל עם לא כן כל זה זאת מה מי לי לך לו לה לנו שלי שלך שלו שלה אם או גם רק עוד כבר יש אין כמו איך למה כי אבל יותר הכל פה שם עד בין אז the an of to in on my me you your and or is it for we be all no so de la דה');
   const LAT=w=>w.replace(/sch|sh/g,'s').replace(/ch|kh|ck/g,'k').replace(/tz|ts/g,'C').replace(/ph/g,'p').replace(/th/g,'t').replace(/[cq]/g,'k').replace(/[vw]/g,'b').replace(/f/g,'p').replace(/j/g,'g').replace(/x/g,'ks').replace(/[aeiouyh]/g,'').replace(/C/g,'c');
   const HEB={'ב':'b','ג':'g','ד':'d','ז':'z','ח':'k','ט':'t','כ':'k','ל':'l','מ':'m','נ':'n','ס':'s','פ':'p','צ':'c','ק':'k','ר':'r','ש':'s','ת':'t'};
   /* שלד עיצורים, כדי ש„תל אביב” ו-Tel Aviv ייחשבו אותו דבר */
   const bones=w=>(isHeb(w)?[...w].map(c=>HEB[c]||'').join(''):LAT(w)).replace(/(.)\1+/g,'$1');
-  const eq=(a,b)=>a===b||(isHeb(a)!==isHeb(b)&&bones(a).length>1&&bones(a)===bones(b));
+  const loose=w=>w[0]+w.slice(1).replace(/[וי]/g,'');
+  /* אותה מילה: גם בכתיב מלא או חסר, וגם כשאחת בעברית ואחת באנגלית */
+  function eq(a,b){
+    if(a===b)return true;
+    if(isHeb(a)===isHeb(b))return isHeb(a)&&loose(a).length>2&&loose(a)===loose(b);
+    const h=isHeb(a)?a:b, l=isHeb(a)?b:a, k=bones(h);
+    if(!k||k!==bones(l))return false;
+    return k.length>1||(/^[אעה]/.test(h)?/^[aeiouh]/.test(l):bones(l[0])===bones(h[0]));
+  }
   const has=(list,w)=>list.some(x=>eq(x,w));
-  /* מילים שהן שם האמן: מופיעות בשם הערוץ, ולכן לא מזהות שיר */
-  function artists(list,q){
-    const n=new Map(), all=[];
-    list.forEach(x=>new Set(words(x.c)).forEach(w=>{ if(NOISE.has(w))return; n.set(w,(n.get(w)||0)+1); all.push(w) }));
-    return [...[...n].filter(e=>e[1]>1).map(e=>e[0]), ...words(q).filter(w=>has(all,w))];
+  /* מילים שהן שם האמן: חוזרות בשם הערוץ בכמה תוצאות. ערוץ בודד לא מספיק, כי שמו יכול להכיל את שם השיר */
+  function artists(list){
+    const n=new Map(), min=list.length<6?2:3;
+    list.forEach(x=>new Set(words(x.c)).forEach(w=>{ if(!NOISE.has(w))n.set(w,(n.get(w)||0)+1) }));
+    return [...n].filter(e=>e[1]>=min).map(e=>e[0]);
   }
   /* קרדיט למפיק או „מתוך המופע” אינם חלק משם השיר, אחרת כל שירי אותו מפיק נראים כאותו שיר */
   const bare=t=>String(t||'').replace(/[(\[][^()\[\]]*(\bprod\b|^\s*by\b|מתוך)[^()\[\]]*[)\]]/gi,' ').replace(/[(\[]\s*by\b[^()\[\]]*[)\]]/gi,' ').replace(/\bprod\b\.?\s*(by\b)?.*$/i,' ').replace(/\s[-–|]?\s*מתוך .*$/,' ');
@@ -2031,13 +2039,23 @@ f(); renderSides(); syncNow();
   const NOTSONG=/מחרוזת|אוסף|ראיון|אקורדים|שיעור|קריוקי|פלייבק|שעה של|שעתיים|karaoke|instrumental|reaction|tutorial|interview|full album|playlist|non.?stop|megamix/i;
   const long=l=>{const a=String(l||'').split(':').map(Number);return a.length>2||a[0]>=9};
   /* המועמדים להמשך: שיר שלא חולק אף מילה מזהה עם שום שיר שכבר התנגן */
-  function fresh(list,q,played){
-    const art=artists(list,q);
+  function fresh(list,played){
+    const art=artists(list);
     return list.filter(x=>{
       if(NOTSONG.test(x.t)||long(x.l))return false;
       const k=songKey(x,art);
       return k.length>0&&!played.some(p=>p.id===x.id||k.some(w=>has(p.key,w)));
     });
+  }
+  /* מתוך המועמדים: 8 השירים הנצפים ביותר, גרסה אחת מכל שיר */
+  function popular(list,played){
+    const art=artists(list), top=[], keys=[];
+    for(const x of fresh(list,played).sort((a,b)=>(b.v||0)-(a.v||0))){
+      const k=songKey(x,art);
+      if(keys.some(o=>k.some(w=>has(o,w))))continue;
+      keys.push(k); top.push(x); if(top.length===8)break;
+    }
+    return top;
   }
   /* ---------- (songs-end) ---------- */
 
@@ -2086,17 +2104,17 @@ f(); renderSides(); syncNow();
     if(!active){wasRadio=state==='playing'||state==='loading'||state==='reconnect';stopRadio();active=true}
     now=s;
     if(!back&&trail[trail.length-1]!==s)trail.push(s);
-    if(!played.some(p=>p.id===s.id)){const art=artists(items,query), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
+    if(!played.some(p=>p.id===s.id)){const art=artists(items), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
     hero.hidden=true; ply.hidden=false; document.body.classList.add('yt-on'); document.body.classList.remove('ep-mode');
     $('ytName').textContent=s.t; $('ytCh').textContent=s.c;
     wanted=s.id;
     if(ready)player.loadVideoById(s.id); else if(window.YT?.Player)makePlayer(); else loadApi();
     mark(); isPlaying=true; paint();
   }
-  /* השיר הבא: באקראי מהתוצאות שכבר נטענו (בלי חיפוש נוסף), ורק שיר אחר */
+  /* השיר הבא: באקראי מבין הנצפים ביותר בתוצאות שכבר נטענו (בלי חיפוש נוסף), ורק שיר אחר */
   function next(auto){
     if(!active)return;
-    const c=fresh(items,query,played);
+    const c=popular(items,played);
     if(!c.length){ if(auto)playing(false); toast('אין בתוצאות עוד שיר אחר. חפשו זמר או שיר נוסף'); return }
     const s=c[Math.floor(Math.random()*c.length)];
     while(items.indexOf(s)>=shown&&shown<items.length)showMore();
