@@ -746,6 +746,16 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     .toast{bottom:165px}
   }
 </style>
+<style id="wx-fix">
+  /* ריבוע מזג האוויר לא מכסה את הכותרת: כשהבאנר צר, הוא עובר לטור צר בצד */
+  .lt{container:lt / inline-size}
+  @container lt (max-width:700px){
+    .lt .wx{top:6px;bottom:6px;left:8px;padding:0 8px;gap:2px;flex-direction:column;justify-content:center}
+    .lt .wx #wxIco{font-size:20px}
+    .lt .wx b{font-size:20px}
+    .lt .wx small{font-size:11px}
+  }
+</style>
 </head>
 <body>
 
