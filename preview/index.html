@@ -2736,6 +2736,36 @@ f(); renderSides(); syncNow();
   document.addEventListener('fullscreenchange',()=>setTimeout(lay,120));
 }
 </script>
+<style id="organ-css">
+  /* אורגן אורות סביב בר הווליום: עדין, בקצב של האפליקציה, רק כשמתנגן */
+  .lo{display:none}
+  @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
+    .bvol{--beat:.484s}
+    .lo{display:flex;flex-direction:column-reverse;gap:4px;position:absolute;top:0;bottom:0;width:10px;pointer-events:none}
+    .lo.l{left:-16px}.lo.r{right:-16px}
+    .lo i{flex:1;min-height:0;border-radius:6px;background:var(--c);opacity:.3}
+    .bvol .bv-knob{z-index:2}
+    body.is-playing .lo i{animation:loPulse calc(var(--beat)*2) ease-in-out var(--d) infinite alternate}
+    @keyframes loPulse{0%{opacity:.16;box-shadow:0 0 0 0 transparent}100%{opacity:1;box-shadow:0 0 11px 2px var(--c)}}
+    body.is-playing .bvol:not(.meet):not(.muted){animation:loHalo calc(var(--beat)*16) linear infinite}
+    @keyframes loHalo{0%,100%{box-shadow:0 0 22px 5px rgba(255,46,136,.65)}25%{box-shadow:0 0 22px 5px rgba(255,193,90,.65)}50%{box-shadow:0 0 22px 5px rgba(34,227,255,.65)}75%{box-shadow:0 0 22px 5px rgba(169,139,255,.65)}}
+    /* בישיבה או בהשתקה האורות נכבים */
+    .bvol.meet .lo i,.bvol.muted .lo i{animation:none!important;opacity:.1;box-shadow:none}
+  }
+  @media (prefers-reduced-motion:reduce){.lo i,.bvol{animation:none!important}}
+</style>
+<script id="organ-js">
+{
+  const track=document.getElementById('bvTrack');
+  if(track) ['l','r'].forEach((side,s)=>{
+    const d=document.createElement('div'); d.className='lo '+side; d.setAttribute('aria-hidden','true');
+    for(let i=0;i<14;i++){ const e=document.createElement('i');
+      e.style.setProperty('--c', i<4?'#22e3ff':i<8?'#3df58a':i<11?'#ffc15a':'#ff2e88');
+      e.style.setProperty('--d', (-((i*3+s*5)%8)*.121).toFixed(3)+'s'); d.append(e); }
+    track.prepend(d);
+  });
+}
+</script>
 </body>
 
 
