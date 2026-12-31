@@ -756,6 +756,9 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     .lt .wx small{font-size:11px}
   }
 </style>
+<style id="ytnav-big">.ytbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ytbtns #ytRadio{grid-column:1/-1}.ytbtns #ytPrev,.ytbtns #ytNext{font-size:clamp(20px,1.7vw,26px);font-weight:800;padding:18px 4px;border-width:2px;white-space:nowrap}</style>
+<style id="ytnav-arrows">.ytbtns #ytNext::after{content:'\2190';margin-inline-start:6px;font-size:1.25em;line-height:.8;vertical-align:-3px}
+.ytbtns #ytPrev::before{content:'\2192';margin-inline-end:6px;font-size:1.25em;line-height:.8;vertical-align:-3px}</style>
 </head>
 <body>
 
@@ -2031,6 +2034,20 @@ f(); renderSides(); syncNow();
     list.forEach(x=>new Set(words(x.c)).forEach(w=>{ if(!NOISE.has(w))n.set(w,(n.get(w)||0)+1) }));
     return [...n].filter(e=>e[1]>=min).map(e=>e[0]);
   }
+  /* מה שחיפשו הוא שם זמר? אז המילים האלה לא מזהות שיר, גם כשהתוצאות מגיעות מהרבה ערוצים */
+  const queryWords=q=>words(q).filter(w=>!NOISE.has(w)&&!SMALL.has(w));
+  function artistsFor(list,q){
+    const art=artists(list), qw=queryWords(q);
+    const own=x=>{const c=words(x.c).filter(w=>!NOISE.has(w));return c.length>0&&c.every(w=>has(qw,w))&&qw.every(w=>has(c,w))};
+    if(qw.length&&list.some(own))art.push(...qw);
+    return art;
+  }
+  /* בחיפוש זמר שמות השירים בתוצאות שונים זה מזה. בחיפוש שיר, שם המבצע חוזר שוב ושוב */
+  function singerSearch(list,qw){
+    const T=list.map(x=>titleWords(x.t)).filter(t=>qw.every(w=>has(t,w))), n=new Map();
+    T.forEach(t=>new Set(t.filter(w=>!SMALL.has(w)&&!has(qw,w))).forEach(w=>n.set(w,(n.get(w)||0)+1)));
+    return T.length>=4&&Math.max(0,...n.values())<Math.max(3,T.length*.4);
+  }
   /* קרדיט למפיק או „מתוך המופע” אינם חלק משם השיר, אחרת כל שירי אותו מפיק נראים כאותו שיר */
   const bare=t=>String(t||'').replace(/[(\[][^()\[\]]*(\bprod\b|^\s*by\b|מתוך)[^()\[\]]*[)\]]/gi,' ').replace(/[(\[]\s*by\b[^()\[\]]*[)\]]/gi,' ').replace(/\bprod\b\.?\s*(by\b)?.*$/i,' ').replace(/\s[-–|]?\s*מתוך .*$/,' ');
   const titleWords=t=>words(bare(t)).filter(w=>!NOISE.has(w));
@@ -2043,8 +2060,7 @@ f(); renderSides(); syncNow();
   const NOTSONG=/מחרוזת|אוסף|ראיון|אקורדים|שיעור|קריוקי|פלייבק|שעה של|שעתיים|karaoke|instrumental|reaction|tutorial|interview|full album|playlist|non.?stop|megamix/i;
   const long=l=>{const a=String(l||'').split(':').map(Number);return a.length>2||a[0]>=9};
   /* המועמדים להמשך: שיר שלא חולק אף מילה מזהה עם שום שיר שכבר התנגן */
-  function fresh(list,played){
-    const art=artists(list);
+  function fresh(list,played,art=artists(list)){
     return list.filter(x=>{
       if(NOTSONG.test(x.t)||long(x.l))return false;
       const k=songKey(x,art);
@@ -2052,9 +2068,12 @@ f(); renderSides(); syncNow();
     });
   }
   /* מתוך המועמדים: 8 השירים הנצפים ביותר, גרסה אחת מכל שיר */
-  function popular(list,played){
-    const art=artists(list), top=[], keys=[];
-    for(const x of fresh(list,played).sort((a,b)=>(b.v||0)-(a.v||0))){
+  function popular(list,played,q=''){
+    let art=artistsFor(list,q), pool=fresh(list,played,art);
+    const qw=queryWords(q);
+    if(pool.length<3&&qw.length&&singerSearch(list,qw)){art=[...art,...qw];pool=fresh(list,played,art)}
+    const top=[], keys=[];
+    for(const x of pool.sort((a,b)=>(b.v||0)-(a.v||0))){
       const k=songKey(x,art);
       if(keys.some(o=>k.some(w=>has(o,w))))continue;
       keys.push(k); top.push(x); if(top.length===8)break;
@@ -2108,7 +2127,7 @@ f(); renderSides(); syncNow();
     if(!active){wasRadio=state==='playing'||state==='loading'||state==='reconnect';stopRadio();active=true}
     now=s;
     if(!back&&trail[trail.length-1]!==s)trail.push(s);
-    if(!played.some(p=>p.id===s.id)){const art=artists(items), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
+    if(!played.some(p=>p.id===s.id)){const art=artistsFor(items,query), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
     hero.hidden=true; ply.hidden=false; document.body.classList.add('yt-on'); document.body.classList.remove('ep-mode');
     $('ytName').textContent=s.t; $('ytCh').textContent=s.c;
     wanted=s.id;
@@ -2118,7 +2137,7 @@ f(); renderSides(); syncNow();
   /* השיר הבא: באקראי מבין הנצפים ביותר בתוצאות שכבר נטענו (בלי חיפוש נוסף), ורק שיר אחר */
   function next(auto){
     if(!active)return;
-    const c=popular(items,played);
+    const c=popular(items,played,query);
     if(!c.length){ if(auto)playing(false); toast('אין בתוצאות עוד שיר אחר. חפשו זמר או שיר נוסף'); return }
     const s=c[Math.floor(Math.random()*c.length)];
     while(items.indexOf(s)>=shown&&shown<items.length)showMore();
@@ -2915,6 +2934,73 @@ f(); renderSides(); syncNow();
     }
   };
   requestAnimationFrame(tick);
+})();
+</script>
+<style id="ytsug-css">
+#ytRow{position:relative}
+.ytsug{position:absolute;top:calc(100% + 6px);right:0;left:0;z-index:70;background:#161130;border:1.5px solid rgba(255,90,120,.45);border-radius:18px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.6);max-height:min(430px,55vh);overflow:auto}
+.ytsug[hidden]{display:none}
+.ytsug button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#fff;font:600 17px/1.3 Rubik,Arial,sans-serif;text-align:right;padding:9px 14px;border-radius:12px;cursor:pointer}
+.ytsug button:hover,.ytsug button.sel{background:rgba(255,255,255,.12)}
+.ytsug svg{width:18px;height:18px;flex:none;fill:none;stroke:#b9b0d8;stroke-width:2;stroke-linecap:round}
+.ytsug span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+</style>
+<script id="ytsug-js">
+/* הצעות בזמן ההקלדה. מקור: שירות ההשלמה של Google שמשמש את YouTube (לא רשמי, בלי מפתח ובלי מכסה).
+   אם הוא לא עונה פשוט אין הצעות, והחיפוש הרגיל עובד כמו קודם. */
+(()=>{
+  const form=document.getElementById('ytRow'), q=document.getElementById('ytq');
+  if(!form||!q) return;
+  const box=document.createElement('div'); box.className='ytsug'; box.id='ytSug'; box.setAttribute('role','listbox'); box.hidden=true; form.appendChild(box);
+  const cache=new Map(); let n=0, timer=0, sel=-1, typed='';
+  /* כשהרשימה פתוחה האזור הנעוץ עולה מעל הלשוניות, אחרת הן מסתירות אותה */
+  /* וגם מבטלים אז את הדהייה בתחתית שלו, שחותכת את כל מה שיורד ממנו */
+  const lift=on=>{ const pin=form.closest('.pin'); if(!pin)return; pin.style.zIndex=on?'80':''; pin.style.maskImage=pin.style.webkitMaskImage=on?'none':'' };
+  const ask=text=>new Promise(res=>{
+    const name='galimSug'+(++n), s=document.createElement('script');
+    const done=list=>{ window[name]=()=>{}; s.remove(); clearTimeout(kill); res(list) };
+    const kill=setTimeout(()=>done([]),3000);
+    window[name]=d=>done(((d&&d[1])||[]).map(x=>Array.isArray(x)?x[0]:x).filter(x=>typeof x==='string').slice(0,8));
+    s.onerror=()=>done([]);
+    s.referrerPolicy='no-referrer';
+    s.src='https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&hl=iw&gl=il&ie=utf-8&oe=utf-8&jsonp='+name+'&q='+encodeURIComponent(text);
+    document.head.appendChild(s);
+  });
+  const close=()=>{ box.hidden=true; sel=-1; lift(false) };
+  function show(list){
+    box.textContent=''; sel=-1;
+    list.forEach(v=>{
+      const b=document.createElement('button'); b.type='button'; b.setAttribute('role','option');
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span></span>';
+      b.querySelector('span').textContent=v;
+      b.addEventListener('mousedown',e=>e.preventDefault());
+      b.onclick=()=>{ q.value=v; close(); form.requestSubmit() };
+      box.appendChild(b);
+    });
+    box.hidden=!list.length; lift(!box.hidden);
+  }
+  async function update(){
+    const mine=q.value.trim(); typed=mine;
+    if(!mine){ close(); return }
+    const list=cache.get(mine)||await ask(mine);
+    if(list.length) cache.set(mine,list);
+    if(q.value.trim()!==mine||typed!==mine||document.activeElement!==q) return;
+    show(list);
+  }
+  q.addEventListener('input',()=>{ clearTimeout(timer); if(!q.value.trim()){ typed=''; close(); return } timer=setTimeout(update,180) });
+  q.addEventListener('focus',()=>{ if(q.value.trim()&&cache.has(q.value.trim())) update() });
+  q.addEventListener('blur',()=>{ clearTimeout(timer); close() });
+  q.addEventListener('keydown',e=>{
+    if(box.hidden) return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      const items=[...box.children], d=e.key==='ArrowDown'?1:-1;
+      sel+=d; if(sel>=items.length)sel=-1; if(sel<-1)sel=items.length-1;
+      items.forEach((b,i)=>b.classList.toggle('sel',i===sel));
+      q.value=sel<0?typed:items[sel].querySelector('span').textContent;
+    } else if(e.key==='Escape'){ e.preventDefault(); q.value=typed; close() }
+  });
+  form.addEventListener('submit',()=>{ clearTimeout(timer); typed=''; close() });
 })();
 </script>
 </body>
