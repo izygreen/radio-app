@@ -765,7 +765,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="חפשו תחנה או סגנון…" autocomplete="off"></label>
     <button class="carbtn partyb" id="partyOpen" aria-label="מצב מסיבה"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 13l-7 8M12 13l7 8M12 13V21"/><circle cx="12" cy="9" r="3"/><path d="M5.5 4.5a9 9 0 0 1 13 0" opacity=".6"/></svg><span>מצב מסיבה</span></button>
-    <button class="carbtn" id="carOpen">🚗 רכב</button>
+    <button class="carbtn" id="carOpen">מועדפים</button>
   </div>
   <nav id="tabs">
     <button data-tab="il" class="on">🇮🇱 ישראל</button>
@@ -1101,7 +1101,7 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
-    note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במצב רכב, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
+    note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במסך המועדפים, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
     render(favs);
   }
 }
@@ -1387,7 +1387,7 @@ async function carMode(on){
     try{ await document.documentElement.requestFullscreen?.(); }catch(e){}
   } else {
     try{ wake?.release(); wake=null; }catch(e){}
-    if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    if (document.fullscreenElement && !window.fsByButton) document.exitFullscreen().catch(()=>{});
   }
 }
 $('carOpen').onclick = ()=>carMode(true);
@@ -1649,7 +1649,7 @@ f(); renderSides(); syncNow();
   }
   function close(){
     P.hidden = true; document.body.classList.remove('party-open');
-    try{ if (document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+    try{ if (document.fullscreenElement && !window.fsByButton) document.exitFullscreen(); }catch(e){}
     try{ wl && wl.release(); }catch(e){} wl = null;
   }
   /* keep the big title clear of the side boxes on any screen */
@@ -2321,6 +2321,85 @@ f(); renderSides(); syncNow();
     const ring=el('fx-ring'), N=40, cols=['#22e3ff','#a98bff','#ff5aa3','#ffc15a'];
     for(let i=0;i<N;i++){ const b=document.createElement('i'); b.style.cssText=`--r:${i*360/N}deg;--c:${cols[Math.floor(i/N*cols.length)]};--d:${.28+((i*7)%9)*.05}s;--w:-${((i*13)%11)*.06}s`; ring.appendChild(b); }
     disc.appendChild(ring);
+  }
+}
+</script>
+<style id="layout-css">
+  /* סדר חדש: Line team, DJ, YouTube, ואז חיפוש ולשוניות */
+  .pin .hero,.pin .ytp,.pin .lt{margin:0 0 10px}
+  .pin .ytrow{margin:0}
+  main header{position:static;padding:0;margin:0 0 16px;background:none;backdrop-filter:none}
+  main header .top,main header nav{max-width:none;left:0}
+  .topb{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:none}
+  .topb svg{width:18px;height:18px;flex:none}
+  #fsBtn[hidden]{display:none}
+  @media (max-width:560px){.topb .tx{display:none}.carbtn.topb{padding:11px 12px}main header .top{gap:8px}}
+  @media (max-width:420px){main header .logo b{display:none}.ytrow{gap:6px}.ytmic{width:42px!important;height:42px!important}.ytrow .ytgo{padding-inline:12px}.ytrow .ytbox{padding:0 10px;gap:8px}}
+  @media (max-width:560px){#fsBtn{display:none}}
+</style>
+<script id="layout-js">
+{
+  const g=id=>document.getElementById(id), pin=document.querySelector('.pin'), head=document.querySelector('header');
+  pin.append(...[pin.querySelector('.lt'), g('ytP'), g('hero'), g('ytRow')].filter(Boolean));
+  (g('ytRes')||pin).after(head);
+  if (g('ytq') && matchMedia('(max-width:420px)').matches) g('ytq').placeholder='שיר ב-YouTube';
+
+  const svg=(d,fill)=>`<svg viewBox="0 0 24 24" fill="${fill||'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const fav=g('carOpen');
+  fav.classList.add('topb');
+  fav.setAttribute('aria-label','מועדפים');
+  fav.innerHTML=svg('M12 20s-8-4.7-8-11a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 20 9c0 6.3-8 11-8 11z','currentColor')+'<span class="tx">מועדפים</span>';
+
+  const b=document.createElement('button'), root=document.documentElement;
+  b.type='button'; b.id='fsBtn'; b.className='carbtn partyb topb';
+  fav.after(b);
+  b.hidden=!(document.fullscreenEnabled && root.requestFullscreen);
+  const draw=()=>{ const on=!!document.fullscreenElement;
+    b.innerHTML=svg(on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+`<span class="tx">${on?'יציאה ממסך מלא':'מסך מלא'}</span>`;
+    b.setAttribute('aria-label', on?'יציאה ממסך מלא':'מסך מלא'); };
+  /* מסך מלא שהופעל מהכפתור נשאר גם אחרי סגירת מצב מסיבה או מסך המועדפים */
+  window.fsByButton=false;
+  b.onclick=()=>{ if(document.fullscreenElement){ window.fsByButton=false; document.exitFullscreen().catch(()=>{}); } else { window.fsByButton=true; root.requestFullscreen().catch(()=>{ window.fsByButton=false; }); } };
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) window.fsByButton=false; draw(); });
+  draw();
+}
+</script>
+<style id="voice-css">
+  .ytmic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1.5px solid rgba(255,61,80,.55);color:#fff}
+  .ytmic svg{width:22px;height:22px}
+  .ytmic.on{background:#ff3d50;border-color:#ff3d50;animation:micP 1.1s ease-out infinite}
+  @keyframes micP{0%{box-shadow:0 0 0 0 rgba(255,61,80,.7)}100%{box-shadow:0 0 0 14px rgba(255,61,80,0)}}
+</style>
+<script id="voice-js">
+/* חיפוש קולי בשורת YouTube */
+{
+  const row=document.getElementById('ytRow'), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(row && SR){
+    const q=document.getElementById('ytq'), a=document.getElementById('audio'), mute=document.getElementById('mute'), ph=q.placeholder;
+    const b=document.createElement('button');
+    b.type='button'; b.className='ytmic'; b.setAttribute('aria-label','חיפוש קולי'); b.title='חיפוש קולי';
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>';
+    row.querySelector('.ytgo').before(b);
+    const WHY={'not-allowed':'אין הרשאה למיקרופון בדפדפן','service-not-allowed':'הדפדפן חוסם זיהוי דיבור','audio-capture':'לא נמצא מיקרופון','no-speech':'לא נשמע דיבור, נסו שוב','network':'זיהוי הדיבור לא זמין ברשת הזאת'};
+    let rec=null, timer=0;
+    const say=(t,ms)=>{ clearTimeout(timer); q.placeholder=t; if(ms) timer=setTimeout(()=>q.placeholder=ph, ms); };
+    b.onclick=()=>{
+      if(rec){ rec.stop(); return; }
+      const r=new SR(); let text='', err='', muted=false;
+      r.lang='he-IL'; r.interimResults=true; r.continuous=false;
+      r.onresult=e=>{ text=[...e.results].map(x=>x[0].transcript).join('').trim(); q.value=text; };
+      r.onerror=e=>{ err=e.error; };
+      r.onend=()=>{
+        rec=null; b.classList.remove('on');
+        if(muted && a.muted) mute.click();          /* מחזירים את הקול כמו שהיה */
+        if(text && !err){ say(ph); row.requestSubmit(); }
+        else if(err && err!=='aborted') say(WHY[err]||'החיפוש הקולי לא עבד, נסו שוב', 5000);
+        else say(ph);
+      };
+      try{ r.start(); }catch(e){ say('החיפוש הקולי לא עבד, נסו שוב', 5000); return; }
+      rec=r; b.classList.add('on'); q.value=''; say('אמרו עכשיו שם של שיר או זמר…');
+      if(!a.muted){ muted=true; mute.click(); }     /* משתיקים כדי שהמיקרופון לא ישמע את הרדיו */
+    };
   }
 }
 </script>
