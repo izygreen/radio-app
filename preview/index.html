@@ -2813,7 +2813,7 @@ f(); renderSides(); syncNow();
       const src=a.getAttribute('src')||a.currentSrc||'';
       if(!wide.matches || !(a.hasAttribute('crossorigin') || src.startsWith('blob:'))) return;
       try{
-        if(!ctx){ ctx=new AC(); an=ctx.createAnalyser(); an.fftSize=1024; an.smoothingTimeConstant=.6; data=new Uint8Array(an.frequencyBinCount); }
+        if(!ctx){ ctx=new AC(); an=ctx.createAnalyser(); an.fftSize=1024; an.smoothingTimeConstant=.5; an.maxDecibels=-10; data=new Uint8Array(an.frequencyBinCount); }
         ctx.resume();
         const stream=a.captureStream();
         const go=()=>{ if(!stream.getAudioTracks().length) return; if(node) node.disconnect(); node=ctx.createMediaStreamSource(stream); node.connect(an); };
@@ -2831,8 +2831,8 @@ f(); renderSides(); syncNow();
       for(let i=0;i<N;i++){
         const lo=Math.round(Math.pow(256,i/N)), hi=Math.max(lo+1,Math.round(Math.pow(256,(i+1)/N)));
         let v=0; for(let k=lo;k<hi;k++) v=Math.max(v,data[k]); any=Math.max(any,v);
-        peak[i]=Math.max(v,peak[i]*.995,80);
-        const n=Math.pow(v/peak[i],3); lvl[i]+=(n-lvl[i])*(n>lvl[i]?.5:.16);
+        peak[i]=Math.max(v,peak[i]-.4,60);
+        const n=Math.pow(Math.max(0,(v-peak[i]+45)/45),1.5); lvl[i]+=(n-lvl[i])*(n>lvl[i]?.5:.2);
         const s=lvl[i].toFixed(3); cols[0][i].style.setProperty('--v',s); cols[1][i].style.setProperty('--v',s);
       }
       if(any>0) heard=t;
@@ -2842,7 +2842,7 @@ f(); renderSides(); syncNow();
   }
 }
 </script>
-<script>if(location.search.includes('dbg'))setInterval(()=>{let d=document.getElementById('dbgl');if(!d){d=document.createElement('div');d.id='dbgl';d.style='position:fixed;bottom:0;right:0;left:0;z-index:9999;background:#fff;color:#000;font:14px monospace;direction:ltr';document.body.append(d)}const a=document.getElementById('audio'),b=document.getElementById('bvol');let k='';try{k=localStorage.getItem('loCors')}catch(e){}d.textContent='lo='+document.querySelectorAll('.lo').length+' live='+b.classList.contains('live')+' cors='+a.hasAttribute('crossorigin')+' paused='+a.paused+' t='+a.currentTime.toFixed(1)+' known='+k+' errs='+__errs.join(';')},1000)</script></body>
+<script>if(location.search.includes('dbg'))setInterval(()=>{let d=document.getElementById('dbgl');if(!d){d=document.createElement('div');d.id='dbgl';d.style='position:fixed;bottom:0;right:0;left:0;z-index:9999;background:#fff;color:#000;font:14px monospace;direction:ltr';document.body.append(d)}const a=document.getElementById('audio'),b=document.getElementById('bvol');d.textContent=(current?current.name:'')+' live='+b.classList.contains('live')+' cors='+a.hasAttribute('crossorigin')+' paused='+a.paused+' t='+a.currentTime.toFixed(0)+' errs='+__errs.join(';')},1000)</script></body>
 
 
 </html>
