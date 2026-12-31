@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: בישיבה · גלים רדיו</title>
+<title>הדמיה: מסך מלא ותחנות · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 
@@ -2735,6 +2735,42 @@ f(); renderSides(); syncNow();
   body[data-meet] .pz-bar .pz-meet.on{gap:5px}
   body[data-meet] .pz-bar .pz-meet.on::after{font-size:15px}
   @media (min-width:701px){body[data-meet] .pz-bar .pz-meet.on::after{font-size:21px}}
+</style>
+<script id="f11-js">
+{ /* F11 עושה בדיוק מה שכפתור "מסך מלא" עושה. Esc יוצא ממסך מלא לבד, זה הדפדפן (ואי אפשר להיכנס איתו). */
+  let f11Failed=false;
+  document.addEventListener('fullscreenerror',()=>{ f11Failed=true; });
+  /* החלון כבר במסך מלא של הדפדפן עצמו: משאירים ל-F11 של הדפדפן להוציא ממנו */
+  const browserFull=()=>!document.fullscreenElement && (matchMedia('(display-mode: fullscreen)').matches
+    || (screen.availHeight<screen.height && innerHeight>=screen.height && innerWidth>=screen.width));
+  document.addEventListener('keydown',e=>{
+    const b=document.getElementById('fsBtn');
+    if (e.key!=='F11' || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (!b || b.hidden || f11Failed || browserFull()) return;
+    e.preventDefault();
+    if (!e.repeat) b.click();
+  },true);
+}
+</script>
+<style id="tvfit-css">
+@media (min-width:1000px) and (pointer:fine), (min-width:1400px){
+  /* הלשוניות: כולן נראות תמיד, ובמסך צר הן קצת קטנות יותר ויורדות לשורה שנייה אם צריך */
+  main nav{flex-wrap:wrap;overflow:visible;row-gap:8px;container:tabs / inline-size}
+  /* התחנות: לפחות שלוש בשורה */
+  #list.grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,calc((100% - 20px)/3)),1fr));gap:10px;container:stations / inline-size}
+  @container tabs (max-width:900px){
+    main nav button{padding:8px 11px;font-size:14px;margin-inline-end:-2px}
+  }
+  @container stations (max-width:780px){
+    .st{gap:8px;padding:8px;min-height:68px;border-radius:16px}
+    .st .ico{width:40px;height:40px;border-radius:12px;font-size:16px}
+    .st .name{font-size:14px;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+    .st .sub{font-size:11px;margin-top:2px}
+    .st .fav{font-size:18px;padding:3px}
+    .st .eq{display:none!important}
+    .st .rank{min-width:21px;height:21px;font-size:11px;top:-6px;right:-4px}
+  }
+}
 </style>
 </body>
 
