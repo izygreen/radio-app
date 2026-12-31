@@ -2163,6 +2163,68 @@ f(); renderSides(); syncNow();
   $('ytNext').onclick=()=>next(false);
 })();
 </script>
+<style id="bigvol-css">
+  /* big volume bar, between the station list and the news panel (computer screens only) */
+  .bvol{display:none}
+  @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
+    .top,nav,main{max-width:min(1200px, calc(var(--lw,100vw) - 800px));position:relative;left:50px}
+    .bvol{display:flex;flex-direction:column;align-items:center;gap:12px;position:fixed;top:18px;bottom:112px;left:344px;width:92px;z-index:15;
+      padding:12px 0;border-radius:30px;border:1.5px solid transparent;user-select:none;touch-action:none;cursor:pointer;outline:none;
+      background:linear-gradient(180deg,#1d0f45,#0e0722 60%,#220a30) padding-box,var(--neon) border-box;box-shadow:0 0 30px rgba(123,77,255,.4)}
+    .bvol:focus-visible{box-shadow:0 0 0 3px #fff,0 0 30px rgba(123,77,255,.4)}
+  }
+  .bv-num{font:900 40px/1 Rubik,Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;direction:ltr;text-shadow:0 0 10px #22e3ff,0 0 24px rgba(34,227,255,.8)}
+  .bv-tag{font:800 13px/1 Rubik,Arial,sans-serif;color:#b9b0d8;margin-top:-6px;letter-spacing:.06em}
+  .bv-track{position:relative;flex:1;width:56px;min-height:0;margin:8px 0}
+  .bv-segs{position:absolute;inset:0;display:flex;flex-direction:column-reverse;gap:4px}
+  .bv-segs i{flex:1;border-radius:5px;background:rgba(255,255,255,.09);transition:background .08s,box-shadow .08s}
+  .bv-segs i.on{background:var(--c);box-shadow:0 0 12px var(--c)}
+  .bv-knob{position:absolute;left:-11px;right:-11px;height:18px;margin-bottom:-9px;border-radius:999px;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 26px #fff;pointer-events:none}
+  .bv-knob::after{content:"";position:absolute;left:24px;right:24px;top:7px;height:4px;border-radius:2px;background:#1a0b2e;opacity:.55}
+  .bv-ghost{position:absolute;left:-9px;right:-9px;height:0;border-top:3px dashed rgba(255,255,255,.75);pointer-events:none;opacity:0}
+  .bv-ghost b{position:absolute;right:50%;transform:translateX(50%);bottom:5px;font:800 15px/1.3 Rubik,Arial,sans-serif;color:#1a0b2e;background:#fff;border-radius:8px;padding:0 7px}
+  .bvol.hover:not(.drag) .bv-ghost{opacity:1}
+  .bv-mute{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;padding:0}
+  .bv-mute svg{width:32px;height:32px;fill:currentColor}
+  .bv-mute:hover{background:rgba(255,255,255,.18)}
+  .bvol.muted .bv-segs i.on{background:#6b6680;box-shadow:none}
+  .bvol.muted .bv-num{color:#8b84a6;text-shadow:none}
+  .bvol.muted .bv-mute{background:var(--pink);border-color:var(--pink);box-shadow:0 0 18px rgba(255,46,136,.7)}
+  .bvol.meet{box-shadow:0 0 30px rgba(255,193,90,.5)}
+  .bvol.meet .bv-num,.bvol.meet .bv-tag{color:#ffc15a;text-shadow:0 0 14px rgba(255,193,90,.8)}
+  .is-playing .bvol:not(.muted) .bv-segs i.top{animation:bvBeat .97s ease-in-out infinite}
+  @keyframes bvBeat{50%{filter:brightness(1.9)}}
+  @media (prefers-reduced-motion:reduce){.bv-segs i{animation:none!important}}
+</style>
+<div class="bvol" id="bvol" role="slider" tabindex="0" aria-label="עוצמת שמע" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" title="לחיצה, גרירה או גלגלת העכבר">
+  <div class="bv-num" id="bvNum">100</div>
+  <div class="bv-tag" id="bvTag">ווליום</div>
+  <div class="bv-track" id="bvTrack"><div class="bv-segs" id="bvSegs"></div><div class="bv-ghost" id="bvGhost"><b></b></div><div class="bv-knob" id="bvKnob"></div></div>
+  <button type="button" class="bv-mute" id="bvMute" aria-label="השתקה"></button>
+</div>
+<script id="bigvol-js">
+{ const g=id=>document.getElementById(id), a=g('audio'), box=g('bvol'), track=g('bvTrack'), segs=g('bvSegs'), knob=g('bvKnob'), ghost=g('bvGhost'), mute=g('mute'), meet=g('meet'), bm=g('bvMute');
+  const N=28, stops=[[34,227,255],[169,139,255],[255,90,163],[255,193,90]];
+  for(let i=0;i<N;i++){ const s=document.createElement('i'), t=i/(N-1)*(stops.length-1), k=Math.min(stops.length-2,Math.floor(t)), f=t-k;
+    s.style.setProperty('--c','rgb('+stops[k].map((v,j)=>Math.round(v+(stops[k+1][j]-v)*f)).join(',')+')'); segs.appendChild(s); }
+  const draw=()=>{ const v=Math.round(a.volume*100), lit=v?Math.max(1,Math.round(v/100*N)):0;
+    [...segs.children].forEach((s,i)=>{ s.classList.toggle('on',i<lit); s.classList.toggle('top',i<lit&&i>=lit-3); });
+    g('bvNum').textContent=v; knob.style.bottom=v+'%'; box.setAttribute('aria-valuenow',v);
+    setTimeout(()=>{ const on=meet&&meet.classList.contains('on'); box.classList.toggle('muted',a.muted); box.classList.toggle('meet',!!on);
+      g('bvTag').textContent=a.muted?'מושתק':on?'ישיבה':'ווליום'; if(mute) bm.innerHTML=mute.innerHTML; },0); };
+  const set=v=>{ v=Math.round(Math.max(0,Math.min(1,v))*100)/100; if(a.muted&&v>0&&mute) mute.click(); a.volume=v; g('vol').value=v; try{localStorage.setItem('vol',JSON.stringify(v));}catch(e){} };
+  /* the screen can be zoomed by the page, so measure both ends in the same units as the pointer */
+  const at=e=>{ const r=track.getBoundingClientRect(); return Math.max(0,Math.min(1,(r.bottom-e.clientY)/r.height)); };
+  box.addEventListener('pointerdown',e=>{ if(e.target.closest('.bv-mute')) return; e.preventDefault(); box.classList.add('drag'); box.setPointerCapture(e.pointerId); set(at(e)); });
+  box.addEventListener('pointermove',e=>{ if(box.classList.contains('drag')) set(at(e)); const v=at(e); ghost.style.bottom=(v*100)+'%'; ghost.firstChild.textContent=Math.round(v*100); box.classList.toggle('hover',!e.target.closest('.bv-mute')&&Math.abs(v-a.volume)>.04); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>box.addEventListener(n,()=>box.classList.remove('drag')));
+  box.addEventListener('pointerleave',()=>box.classList.remove('hover'));
+  box.addEventListener('wheel',e=>{ e.preventDefault(); if(e.deltaY) set(a.volume+(e.deltaY<0?.05:-.05)); },{passive:false});
+  box.addEventListener('keydown',e=>{ const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[e.key]; if(d){ e.preventDefault(); set(a.volume+d); } });
+  bm.onclick=()=>{ if(mute) mute.click(); draw(); };
+  a.addEventListener('volumechange',draw); if(meet) meet.addEventListener('click',()=>setTimeout(draw,0)); draw();
+}
+</script>
 </body>
 
 
