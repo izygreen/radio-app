@@ -2493,9 +2493,10 @@ f(); renderSides(); syncNow();
   const back=mk(cam.querySelector('.pz-balls')), mid=mk(cam.querySelector('.pz-fog')), front=mk(null);
   const C=['#ff2e88','#22e3ff','#ffc15a','#a98bff','#3df5c0','#ff4f5a','#5c8bff'], BEAT=.484, rnd=Math.random;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,t=0,last=0,raf=0,conf=[],fire=[],notes=[],nextFw=0,drawn=false;
+  let W=0,H=0,t=0,last=0,raf=0,conf=[],fire=[],notes=[],shots=[],emo=[],nextFw=0,lastShot=-1,drawn=false;
   const size=()=>{ W=cam.clientWidth; H=cam.clientHeight; [back,mid,front].forEach(c=>{c.width=W;c.height=H;}); drawn=false;
     conf=Array.from({length:Math.round(W/6)},()=>({x:rnd()*W,y:rnd()*H,v:60+rnd()*120,a:rnd()*7,s:5+rnd()*7,c:C[rnd()*C.length|0]}));
+    emo=['🎉','🔥','🕺','💃','🎧','⚡','🤩','🎊'].map((ch,i)=>({ch,x:rnd()*W,y:rnd()*H,vx:(i%2?1:-1)*(50+rnd()*90),vy:(rnd()<.5?1:-1)*(40+rnd()*70),s:34+rnd()*30,p:rnd()*7}));
     notes=Array.from({length:18},(_,i)=>({x:rnd()*W,y:rnd()*H,v:40+rnd()*60,s:22+rnd()*30,c:C[i%C.length],ch:'♪♫♬'[i%3],p:rnd()*7})); };
   const firework=()=>{ const x=W*(.08+rnd()*.84), y=H*(.08+rnd()*.34), c=C[rnd()*C.length|0];
     for(let i=0;i<46;i++){ const a=i/46*6.283, v=(90+rnd()*110)*H/800; fire.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c}); } };
@@ -2519,6 +2520,9 @@ f(); renderSides(); syncNow();
         g.fillStyle=C[k]; g.globalAlpha=lit?.55+kick*.35:.13; g.beginPath();
         g.moveTo(cx-w0/2+c*w0/cols+2,y0+1); g.lineTo(cx-w0/2+(c+1)*w0/cols-2,y0+1);
         g.lineTo(cx-w1/2+(c+1)*w1/cols-2,y1-1); g.lineTo(cx-w1/2+c*w1/cols+2,y1-1); g.fill(); } }
+    /* טבעות ניאון שיוצאות מה-DJ */
+    for(let k=0;k<4;k++){ const q=((t/BEAT/2+k/4)%1); g.globalAlpha=(1-q)*.7; g.strokeStyle=C[(Math.floor(beat/2)+k)%C.length]; g.lineWidth=3+10*(1-q);
+      g.beginPath(); g.arc(cx,cy,30+q*R*.5,0,6.283); g.stroke(); }
     g.globalAlpha=1;
     /* אקולייזר על עמדת ה-DJ, כמו במסך הראשי */
     g=mid.getContext('2d'); g.clearRect(0,0,W,H);
@@ -2545,6 +2549,18 @@ f(); renderSides(); syncNow();
     g.globalCompositeOperation='source-over';
     for(const q of notes){ q.y-=q.v*dt; if(q.y<-30){ q.y=H+20; q.x=rnd()*W; }
       g.globalAlpha=.9; g.fillStyle=q.c; g.font=`900 ${q.s*(1+kick*.25)}px Rubik,Arial`; g.fillText(q.ch,q.x+Math.sin(t*2+q.p)*24,q.y); }
+    /* תותחי קונפטי מהפינות כל כמה שניות */
+    if(beat%8===4 && beat!==lastShot){ lastShot=beat;
+      for(const [x,d] of [[0,1],[W,-1]]) for(let i=0;i<90;i++){ const a=.75+rnd()*.65, v=H*(.9+rnd()*.8);
+        shots.push({x,y:H,vx:d*Math.cos(a)*v,vy:-Math.sin(a)*v,a:rnd()*7,l:2.6,c:C[rnd()*C.length|0]}); } }
+    shots=shots.filter(p=>p.l>0);
+    for(const p of shots){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=H*.75*dt; p.vx*=.975; p.vy*=.985; p.a+=dt*9; p.l-=dt;
+      g.globalAlpha=Math.min(1,p.l); g.fillStyle=p.c; g.fillRect(p.x,p.y,13*Math.abs(Math.cos(p.a))+2,8); }
+    /* אימוג'ים שמקפצים על המסך */
+    g.globalAlpha=1;
+    for(const e of emo){ e.x+=e.vx*dt; e.y+=e.vy*dt; if(e.x<0||e.x>W-e.s) e.vx*=-1, e.x=Math.max(0,Math.min(W-e.s,e.x)); if(e.y<e.s||e.y>H*.9) e.vy*=-1, e.y=Math.max(e.s,Math.min(H*.9,e.y));
+      g.save(); g.translate(e.x+e.s/2,e.y-e.s/2); g.rotate(Math.sin(t*3+e.p)*.35); g.scale(1+kick*.3,1+kick*.3);
+      g.font=`${e.s}px "Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(e.ch,0,0); g.restore(); }
     g.globalAlpha=1; drawn=true;
   }
   function loop(now){
