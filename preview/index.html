@@ -2325,7 +2325,7 @@ f(); renderSides(); syncNow();
 }
 </script>
 <style id="layout-css">
-  /* סדר חדש: DJ, Line team, YouTube, ואז חיפוש ולשוניות */
+  /* סדר חדש: Line team, DJ, YouTube, ואז חיפוש ולשוניות */
   .pin .hero,.pin .ytp,.pin .lt{margin:0 0 10px}
   .pin .ytrow{margin:0}
   main header{position:static;padding:0;margin:0 0 16px;background:none;backdrop-filter:none}
@@ -2340,7 +2340,7 @@ f(); renderSides(); syncNow();
 <script id="layout-js">
 {
   const g=id=>document.getElementById(id), pin=document.querySelector('.pin'), head=document.querySelector('header');
-  pin.append(...[g('ytP'), g('hero'), pin.querySelector('.lt'), g('ytRow')].filter(Boolean));
+  pin.append(...[pin.querySelector('.lt'), g('ytP'), g('hero'), g('ytRow')].filter(Boolean));
   (g('ytRes')||pin).after(head);
   if (g('ytq') && matchMedia('(max-width:420px)').matches) g('ytq').placeholder='שיר ב-YouTube';
 
