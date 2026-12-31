@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<head>
+<head><script>window.__errs=[];addEventListener("error",e=>__errs.push(e.message+" @"+e.lineno))</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0620">
@@ -2842,7 +2842,7 @@ f(); renderSides(); syncNow();
   }
 }
 </script>
-</body>
+<script>if(location.search.includes('dbg'))setTimeout(()=>{const d=document.createElement('div');d.style='position:fixed;bottom:0;right:0;left:0;z-index:9999;background:#fff;color:#000;font:13px monospace;direction:ltr';const q=[...document.querySelectorAll('.lo')];const r=document.getElementById('bvol').getBoundingClientRect();d.textContent='lo='+q.length+' '+q.map(x=>{const b=x.getBoundingClientRect(),i=x.firstElementChild,c=getComputedStyle(i),ib=i.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)+' '+getComputedStyle(x).display+' i:'+[ib.width,ib.height].map(Math.round)+' op='+c.opacity+' bg='+c.backgroundColor}).join(' | ')+' bvol='+[r.x,r.width].map(Math.round)+' ov='+getComputedStyle(document.getElementById('bvol')).overflow+' errs='+__errs.join(';');document.body.append(d)},4000)</script></body>
 
 
 </html>
