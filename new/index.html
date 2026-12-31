@@ -2736,6 +2736,85 @@ f(); renderSides(); syncNow();
   body[data-meet] .pz-bar .pz-meet.on::after{font-size:15px}
   @media (min-width:701px){body[data-meet] .pz-bar .pz-meet.on::after{font-size:21px}}
 </style>
+<script id="f11-js">
+{ /* F11 עושה בדיוק מה שכפתור "מסך מלא" עושה. Esc יוצא ממסך מלא לבד, זה הדפדפן (ואי אפשר להיכנס איתו). */
+  let f11Failed=false;
+  document.addEventListener('fullscreenerror',()=>{ f11Failed=true; });
+  /* החלון כבר במסך מלא של הדפדפן עצמו: משאירים ל-F11 של הדפדפן להוציא ממנו */
+  const browserFull=()=>!document.fullscreenElement && (matchMedia('(display-mode: fullscreen)').matches
+    || (screen.availHeight<screen.height && innerHeight>=screen.height && innerWidth>=screen.width));
+  document.addEventListener('keydown',e=>{
+    const b=document.getElementById('fsBtn');
+    if (e.key!=='F11' || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (!b || b.hidden || f11Failed || browserFull()) return;
+    e.preventDefault();
+    if (!e.repeat) b.click();
+  },true);
+}
+</script>
+<style id="tvfit-css">
+@media (min-width:1000px) and (pointer:fine), (min-width:1400px){
+  /* הלשוניות: כולן נראות תמיד, ובמסך צר הן קצת קטנות יותר ויורדות לשורה שנייה אם צריך */
+  main nav{flex-wrap:wrap;overflow:visible;row-gap:8px;container:tabs / inline-size}
+  /* התחנות: לפחות שלוש בשורה */
+  #list.grid{grid-template-columns:repeat(auto-fill,minmax(min(270px,calc((100% - 20px)/3)),1fr));gap:10px;container:stations / inline-size}
+  @container tabs (max-width:900px){
+    main nav button{padding:8px 11px;font-size:14px;margin-inline-end:-2px}
+  }
+  @container stations (max-width:780px){
+    .st{gap:8px;padding:8px;min-height:68px;border-radius:16px}
+    .st .ico{width:40px;height:40px;border-radius:12px;font-size:16px}
+    .st .name{font-size:14px;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+    .st .sub{font-size:11px;margin-top:2px}
+    .st .fav{font-size:18px;padding:3px}
+    .st .eq{display:none!important}
+    .st .rank{min-width:21px;height:21px;font-size:11px;top:-6px;right:-4px}
+  }
+}
+</style>
+<style id="vibes-css">
+  /* גל צליל עדין בשטח הריק שליד הכותרת (מסכי מחשב בלבד) */
+  #title,#note{width:fit-content}
+  #vibes{position:absolute;z-index:2;pointer-events:none;border-radius:16px;direction:ltr;
+    background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08)}
+  #vibes[hidden]{display:none}
+  #vibes .vb{position:absolute;inset:8px 18px;display:flex;align-items:center;justify-content:space-between}
+  #vibes .vb i{width:2px;height:var(--h);border-radius:2px;flex:none;
+    background:linear-gradient(180deg,#22e3ff,#7b4dff);opacity:.8;
+    animation:vbWave 1.6s ease-in-out var(--dl) infinite alternate}
+  #vibes .vb::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(95,184,255,.22)}
+  @keyframes vbWave{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
+  @media (prefers-reduced-motion:reduce){#vibes *{animation:none!important}}
+</style>
+<script id="vibes-js">
+(()=>{
+  const byId=id=>document.getElementById(id), hd=byId('title'), row=byId('chips'), txt=byId('note'), area=hd.closest('main');
+  const box=document.createElement('div'); box.id='vibes'; box.hidden=true; box.setAttribute('aria-hidden','true');
+  /* פסים דקים שגובהם יוצר צורה של גל, והתנועה עוברת לאורכם */
+  let bars=''; for(let i=0;i<48;i++){ const h=22+Math.round(78*Math.abs(.65*Math.sin(i*.2+.4)+.35*Math.sin(i*.63+1)));
+    bars+=`<i style="--h:${h}%;--dl:-${(i*.11).toFixed(2)}s"></i>`; }
+  box.innerHTML=`<div class="vb">${bars}</div>`;
+  area.appendChild(box);
+  function place(){
+    const head=hd.parentElement;
+    if(!matchMedia('(min-width:1000px) and (pointer:fine), (min-width:1400px)').matches){ box.hidden=true; return; }
+    /* הקצה השמאלי של הטקסט והכפתורים: הרחבה נכנסת רק למה שנשאר פנוי משמאלם */
+    let edge=Infinity;
+    [hd,txt].forEach(el=>{ if(el && el.offsetWidth) edge=Math.min(edge,el.offsetLeft); });
+    if(row && !row.hidden) [...row.children].forEach(c=>{ edge=Math.min(edge,c.offsetLeft); });
+    const pad=parseFloat(getComputedStyle(area).paddingLeft)||0;
+    const top=head.offsetTop, bottom=txt && txt.offsetHeight ? txt.offsetTop+txt.offsetHeight : head.offsetTop+head.offsetHeight;
+    const w=Math.min(edge-pad-18, 400), h=bottom-top-4;
+    if(!(w>=150 && h>=54)){ box.hidden=true; return; }
+    Object.assign(box.style,{left:pad+'px',top:(top+2)+'px',width:Math.floor(w)+'px',height:Math.floor(h)+'px'});
+    box.hidden=false;
+  }
+  let pending=false; const later=()=>{ if(pending) return; pending=true; requestAnimationFrame(()=>{ pending=false; place(); }); };
+  const mo=new MutationObserver(later); [hd,row,txt].forEach(el=>el && mo.observe(el,{childList:true,subtree:true,characterData:true,attributes:true}));
+  const ro=new ResizeObserver(later); [area,hd,txt,row].forEach(el=>el && ro.observe(el));
+  addEventListener('resize',later); later(); setTimeout(place,800);
+})();
+</script>
 </body>
 
 
