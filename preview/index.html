@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: מועדפים גדולים ומסיבה · גלים רדיו</title>
+<title>הדמיה: חדשות גדולות וכפתור ישיבה · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 
@@ -2451,19 +2451,9 @@ f(); renderSides(); syncNow();
     box.style.setProperty('--fs', fs+'px');
     box.style.setProperty('--logo', Math.floor(Math.max(64, Math.min(w*.8, h-fs*2.3-34)))+'px');
   };
-  /* להדמיה בלבד: משלימים עד 8 תחנות לדוגמה, בלי לשמור אותן */
   const draw=renderCarFavs;
-  renderCarFavs=function(){
-    const saved=favs, fill=shown.filter(s=>s.kind!=='ep' && !saved.some(f=>f.id===s.id));
-    favs=saved.concat(fill.slice(0, Math.max(0, 8-saved.length)));
-    try{ draw(); } finally{ favs=saved; }
-    requestAnimationFrame(fit);
-  };
+  renderCarFavs=function(){ draw(); requestAnimationFrame(fit); };
   addEventListener('resize',()=>requestAnimationFrame(fit));
-  /* ?fav=1 פותח ישר את המסך */
-  if (new URLSearchParams(location.search).has('fav')){
-    const t=setInterval(()=>{ if(shown.length){ clearInterval(t); carMode(true); } },300);
-  }
 }
 </script>
 <script id="partyx-dj">
@@ -2603,6 +2593,63 @@ f(); renderSides(); syncNow();
   add(document.querySelector('.club'),[['🎉',3,10,'24px'],['🎵',13,36,'19px'],['🎧',22,6,'21px'],['✨',52,5,'19px'],['🕺',66,22,'23px'],['🎶',60,3,'20px'],['🥳',76,40,'21px'],['🎊',73,7,'23px'],['⚡',6,48,'19px'],['🔥',84,58,'19px'],['🎸',33,3,'21px'],['😎',17,16,'20px'],['🎷',88,22,'21px']],[8,26,44,62,80],0);
   /* מצב מסיבה: בין הקופסאות בצדדים לבין ה-DJ */
   add(document.querySelector('#party .pz-cam'),[['🎉',24,14,'5vh'],['🎵',30,34,'4vh'],['🎧',26,54,'4.5vh'],['🕺',33,12,'5vh'],['✨',21,40,'4vh'],['🎊',71,13,'5vh'],['🎶',66,32,'4vh'],['🥳',70,48,'5vh'],['⚡',65,11,'4.5vh'],['🔥',68,55,'4.5vh'],['✨',74,21,'4vh'],['🎤',31,62,'4vh'],['🎸',19,66,'4.5vh'],['😎',36,24,'4.5vh'],['🎷',63,58,'4.5vh']],[12,28,42,58,72,88],28);
+}
+</script>
+<style id="bignews-css">
+  /* מצב מסיבה: חדשות ומניה גדולות, מעל ראשי הרוקדים */
+  @media (min-width:1000px) and (min-height:560px){
+    .pz-ui .pz-col-r,.pz-ui .pz-row-l{--ball:clamp(96px,12vmin,150px);--h1:clamp(122px,19vh,200px);--h2:calc(57.5vh - var(--ball) - var(--h1) - 12px);
+      top:calc(4vh + var(--ball));width:clamp(290px,24vw,440px)}
+    .pz-ui .pz-row-l .pz-news-h{font-size:clamp(14px,1.9vh,19px)}
+    .pz-ui .pz-row-l .pz-news-i{font-size:clamp(17px,2.6vh,26px);line-height:1.3}
+    .pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:1.3}
+    .pz-ui .pz-col-r .tv-party .tv-cap{font-size:clamp(11px,1.6vh,15px)}
+  }
+  @media (min-width:1000px) and (min-height:760px){.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:1.65}}
+  @media (min-width:1000px) and (min-height:900px){.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:2}}
+</style>
+<style id="meetpop-css">
+  /* כפתור ישיבה: גדול ובולט יותר, שלושה עיצובים לבחירה */
+  @property --meetA{syntax:'<angle>';initial-value:0deg;inherits:false}
+  body[data-meet] .bv-meet{width:82px;height:82px;font-size:17px;border-radius:24px}
+  body[data-meet] .bv-meet svg{width:34px;height:34px}
+  body[data-meet] .player .cbtn.meet{height:48px;font-size:15px}
+  @media (min-width:701px){
+    body[data-meet] .pz-bar .pz-meet{height:56px;border-radius:28px;padding:0 24px 0 20px;font-size:20px;font-weight:800;gap:9px;align-items:center}
+    body[data-meet] .pz-bar .pz-meet svg{width:28px;height:28px}
+  }
+  /* 1: זהב פועם */
+  body[data-meet="1"] :is(.bv-meet,.pz-bar .pz-meet,.player .cbtn.meet){background:linear-gradient(180deg,#ffe09a,#ffac1f);color:#1a0b2e;border:2px solid #fff2cf;animation:meetHalo 2.4s ease-out infinite}
+  body[data-meet="1"] .pz-bar .pz-meet svg{stroke:#1a0b2e}
+  @keyframes meetHalo{0%{box-shadow:0 0 14px rgba(255,193,90,.9),0 0 0 0 rgba(255,193,90,.85)}70%,100%{box-shadow:0 0 22px rgba(255,193,90,.9),0 0 0 13px rgba(255,193,90,0)}}
+  /* 2: מסגרת ניאון מסתובבת */
+  body[data-meet="2"] :is(.bv-meet,.pz-bar .pz-meet,.player .cbtn.meet){color:#fff;border:4px solid transparent;
+    background:linear-gradient(#14072c,#14072c) padding-box,conic-gradient(from var(--meetA),#22e3ff,#a98bff,#ff2e88,#ffc15a,#22e3ff) border-box;
+    box-shadow:0 0 20px rgba(34,227,255,.7),0 0 34px rgba(255,46,136,.5);animation:meetSpin 4s linear infinite}
+  @keyframes meetSpin{to{--meetA:360deg}}
+  /* 3: שלט אדום קבוע */
+  body[data-meet="3"] :is(.bv-meet,.pz-bar .pz-meet,.player .cbtn.meet){background:linear-gradient(180deg,#ff5a73,#d60f3c);color:#fff;border:2px solid #fff;box-shadow:0 0 24px rgba(255,61,90,.85);animation:none}
+  /* לחוץ (בישיבה): ירוק, זהה בכל העיצובים */
+  body[data-meet] :is(.bv-meet.on,.pz-bar .pz-meet.on,.pz-bar .pz-meet.on:hover,.player .cbtn.meet.on){background:#2ee59d;color:#04180f;border-color:#fff;animation:none;box-shadow:0 0 26px rgba(46,229,157,.9)}
+  body[data-meet] .pz-bar .pz-meet.on svg{stroke:#04180f}
+  body[data-meet] .bv-meet.on::after{content:"✓ פעיל";font:800 12px/1 Rubik,Arial,sans-serif}
+  body[data-meet] .pz-bar .pz-meet.on::after{content:"✓ פעיל"}
+  body[data-meet] .bvol.meet .bv-num{color:#2ee59d;text-shadow:0 0 14px rgba(46,229,157,.8)}
+  body[data-meet] .bvol.meet{box-shadow:0 0 30px rgba(46,229,157,.55)}
+  @media (prefers-reduced-motion:reduce){body[data-meet] :is(.bv-meet,.pz-meet,.cbtn.meet){animation:none!important}}
+  /* מתג להדמיה בלבד */
+  .meetpick{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;gap:6px;align-items:center;direction:rtl;padding:8px 10px;border-radius:999px;background:#fff;color:#14072c;font:800 14px/1 Rubik,Arial,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.6)}
+  .meetpick button{border:2px solid #14072c;background:#fff;color:#14072c;border-radius:999px;padding:7px 11px;font:800 14px/1 Rubik,Arial,sans-serif;cursor:pointer}
+  .meetpick button[aria-pressed="true"]{background:#14072c;color:#fff}
+  @media (max-width:700px){.meetpick{right:6px;bottom:auto;top:6px;font-size:12px;padding:5px 7px;gap:4px}.meetpick button{font-size:12px;padding:5px 8px}}
+</style>
+<script id="meetpick-js">
+{ const box=document.createElement('div'); box.className='meetpick';
+  box.innerHTML='<span>ישיבה:</span><button type="button" data-v="1">1 זהב</button><button type="button" data-v="2">2 ניאון</button><button type="button" data-v="3">3 אדום</button>';
+  const set=v=>{ document.body.dataset.meet=v; box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); };
+  box.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-v]'); if(b) set(b.dataset.v); });
+  box.addEventListener('pointerdown',e=>e.stopPropagation());
+  document.body.append(box); set(new URLSearchParams(location.search).get('meet')||'1');
 }
 </script>
 </body>
