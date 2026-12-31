@@ -1808,7 +1808,7 @@ f(); renderSides(); syncNow();
     document.querySelectorAll('.awake').forEach(el => {
       el.classList.toggle('on', on);
       const l = el.querySelector('.l'), sh = el.querySelector('.s');
-      if (l) l.textContent = on ? 'המסך לא ייכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
+      if (l) l.textContent = on ? 'המסך לא יכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
       if (sh) sh.textContent = on ? 'מסך ער' : 'מסך רגיל';
     }); };
   const keepAwake = async () => {
@@ -2238,7 +2238,9 @@ f(); renderSides(); syncNow();
     body{padding-bottom:20px}
     .player{display:none}
     .side-r,.bvol{bottom:18px}
-    .side-l{bottom:86px}
+    /* the news box reaches down to the keep-awake line */
+    .side-l{bottom:76px}
+    .side-l .now{padding-bottom:8px}
     .toast{bottom:40px}
     .bv-nav{display:flex;flex-direction:column;align-items:center;gap:8px;width:74px;flex:none;padding-top:11px;border-top:1px solid rgba(255,255,255,.16)}
     .bv-nav button{border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff;flex:none}
