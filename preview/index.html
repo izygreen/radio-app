@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: „הבא” בלי אותו שיר · גלים רדיו</title>
+<title>הדמיה: זמרים דומים · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 <link rel="manifest" href="../new/manifest.webmanifest">
@@ -759,6 +759,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
 <style id="ytnav-big">.ytbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ytbtns #ytRadio{grid-column:1/-1}.ytbtns #ytPrev,.ytbtns #ytNext{font-size:clamp(20px,1.7vw,26px);font-weight:800;padding:18px 4px;border-width:2px;white-space:nowrap}</style>
 <style id="ytnav-arrows">.ytbtns #ytNext::after{content:'\2190';margin-inline-start:6px;font-size:1.25em;line-height:.8;vertical-align:-3px}
 .ytbtns #ytPrev::before{content:'\2192';margin-inline-end:6px;font-size:1.25em;line-height:.8;vertical-align:-3px}</style>
+<style id="ytsim">.ytbtns #ytRadio{grid-column:auto}.ytbtns #ytSim{white-space:nowrap;border-width:2px;opacity:.75}.ytbtns #ytSim.on{opacity:1;border-color:#8b7bff}@media (max-width:420px){.ytbtns #ytRadio,.ytbtns #ytSim{font-size:13px;padding-inline:4px}}</style>
 </head>
 <body>
 
@@ -1923,7 +1924,7 @@ f(); renderSides(); syncNow();
   if(!KEY||!pin||!hero) return;
   const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
   const row=el('<form class="ytrow" id="ytRow" role="search"><label class="ytbox"><span class="ytico" aria-hidden="true"></span><input id="ytq" type="search" maxlength="100" placeholder="חפשו שיר ב-YouTube" autocomplete="off" enterkeyhint="search"></label><button class="ytgo" type="submit">חפש</button></form>');
-  const ply=el('<section class="ytp" id="ytP" hidden><div class="ytv"><div id="ytFrame"></div></div><div class="yti"><b id="ytName"></b><small id="ytCh"></small><div class="ytbtns"><button type="button" class="ytx" id="ytPrev">הקודם</button><button type="button" class="ytx" id="ytNext">הבא</button><button type="button" class="ytx toradio" id="ytRadio">📻 חזרה לרדיו</button></div></div></section>');
+  const ply=el('<section class="ytp" id="ytP" hidden><div class="ytv"><div id="ytFrame"></div></div><div class="yti"><b id="ytName"></b><small id="ytCh"></small><div class="ytbtns"><button type="button" class="ytx" id="ytPrev">הקודם</button><button type="button" class="ytx" id="ytNext">הבא</button><button type="button" class="ytx toradio" id="ytRadio">📻 חזרה לרדיו</button><button type="button" class="ytx" id="ytSim"></button></div></div></section>');
   pin.insertBefore(row,hero); pin.insertBefore(ply,hero);
   const res=el('<section class="ytres" id="ytRes" hidden><div class="ytres-h"><b id="ytResT"></b><button type="button" class="ytx" id="ytClose">✕ סגירה</button></div><a class="ytmu" id="ytMusic" target="_blank" rel="noopener"><span class="ytmu-i" aria-hidden="true"></span><span class="ytmu-t"><b id="ytMusicT"></b><small>נפתח מחוץ לגלים, והרדיו נעצר</small></span><span class="ytmu-a" aria-hidden="true">↗</span></a><p class="ytmsg" id="ytMsg" hidden></p><div class="ytlist" id="ytList"></div><button type="button" class="ytmore" id="ytMore" hidden>עוד תוצאות</button><p class="ytlegal">התוצאות והניגון מ-YouTube · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">תנאי השימוש</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">פרטיות</a></p></section>');
   pin.after(res);
@@ -1969,7 +1970,7 @@ f(); renderSides(); syncNow();
     const b=el('<button type="button" class="ytit"><span class="ytth"><img alt="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"><i></i></span><span class="ytm"><b dir="auto"></b><small dir="auto"></small></span></button>');
     if(s.img)b.querySelector('img').src=s.img;
     b.querySelector('i').textContent=s.l; b.querySelector('b').textContent=s.t; b.querySelector('small').textContent=s.c;
-    b.onclick=()=>{fails=0;start(s);window.scrollTo({top:0,behavior:'smooth'})};
+    b.onclick=()=>{fails=0;seed='';start(s);window.scrollTo({top:0,behavior:'smooth'})};
     return b;
   }
   function showMore(){
@@ -2123,7 +2124,7 @@ f(); renderSides(); syncNow();
     const s=now;
     const set=(id,v)=>{const n=$(id);if(n&&n.textContent!==v)n.textContent=v};
     set('pName',s.t); set('pSub','שיר מ-YouTube'); set('sName',s.t); set('sSub',s.c); set('pIco','🎬'); set('sIco','🎬'); set('cName',s.t);
-    $('pLive').classList.remove('on');
+    $('pLive').classList.remove('on'); document.body.classList.toggle('is-playing',isPlaying);
     ['play','cPlay','pdPlay'].forEach(id=>{const n=$(id);if(n)n.innerHTML=isPlaying?PAUSE:PLAY});
   }
   function playing(v){isPlaying=v;paint()}
@@ -2136,6 +2137,7 @@ f(); renderSides(); syncNow();
     if(!s)return;
     if(!active){wasRadio=state==='playing'||state==='loading'||state==='reconnect';stopRadio();active=true}
     now=s;
+    if(!seed)seed=singerOf(s)||(songSearch(items,query)?items.map(singerOf).find(Boolean)||'':'');
     if(!back&&trail[trail.length-1]!==s)trail.push(s);
     if(!played.some(p=>p.id===s.id)){const art=artistsFor(items,query), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
     hero.hidden=true; ply.hidden=false; document.body.classList.add('yt-on'); document.body.classList.remove('ep-mode');
@@ -2185,8 +2187,77 @@ f(); renderSides(); syncNow();
     $('ytMusic').href='https://music.youtube.com/search?q='+encodeURIComponent(a);
     showMore();
   }
+  /* ---------- זמרים דומים (similar-begin) ---------- */
+  /* ל-YouTube אין דרך רשמית לתת לאפליקציה "דומים", אז הקבוצות כאן, לפי סגנון. אפשר להוסיף זמר בשורה שלו */
+  /* בכל קבוצה: מהמושמעים ביותר ואילך. בוחרים קודם מתוך 8 הראשונים */
+  const GROUPS=[
+    'עומר אדם,אייל גולן,עדן חסון,אושר כהן,איתי לוי,פאר טסי,משה פרץ,שרית חדד,עדן בן זקן,ליאור נרקיס,אודיה,ששון שאולוב,דודו אהרון,קובי פרץ,ליאם גולן,אייל לוי,עמיר בניון,בניה ברבי,שלומי שבת,מאור אדרי,נסרין קדרי,עידן רפאל חביב',
+    'זוהר ארגוב,עופרה חזה,חיים משה,זהבה בן,בועז שרעבי,שימי תבורי,אבנר גדסי,ישי לוי,שרית חדד,אביהו מדינה,דקלון',
+    'שלמה ארצי,אריק איינשטיין,עידן רייכל,שלום חנוך,יהודה פוליקר,ריטה,מתי כספי,רמי קליינשטיין,יורם גאון,גידי גוב,נעמי שמר,אביב גפן,דוד ברוזה,חוה אלברשטיין,דני רובס,מאיר אריאל',
+    'משינה,אביב גפן,ברי סחרוף,כוורת,הדג נחש,אתניקס,טיפקס,היהודים,תיסלם,מוניקה סקס,נינט טייב,רמי פורטיס',
+    'ישי ריבו,חנן בן ארי,עידן עמדי,עקיבא,נתן גושן,אברהם פריד,אביתר בנאי,אהרן רזאל,שולי רנד',
+    'נועה קירל,אנה זק,סטטיק ובן אל,עדן גולן,נטע ברזילי,אגם בוחבוט,יסמין מועלם,מרגי,רביב כנר,טונה,נונו',
+    'שרית חדד,עדן בן זקן,שירי מימון,מירי מסיקה,קרן פלס,נינט טייב,ריטה,מאיה בוסקילה,יובל דיין'
+  ].map(g=>g.split(','));
+  const NAMES=[...new Set(GROUPS.flat())];
+  const parts=t=>String(t||'').replace(/["(\[\])]/g,'|').split(/\s*[-–|&,]\s+|\s+[-–|&,x×]\s*/i);
+  function isBy(name,x){
+    const nw=words(name); if(!nw.length)return false;
+    const c=words(x.c); if(nw.every(w=>has(c,w)))return true;
+    return parts(x.t).some(p=>{const sw=words(p).filter(w=>!NOISE.has(w)); return nw.every(w=>has(sw,w))&&(nw.length>1||sw.length===1)});
+  }
+  const singerOf=x=>x?NAMES.find(n=>isBy(n,x))||'':'';
+  const likeSinger=n=>[...new Set(GROUPS.filter(g=>g.includes(n)).flat())].filter(m=>m!==n);
+  const BIG=new Set(GROUPS.flatMap(g=>g.slice(0,8)));
+  /* ---------- (similar-end) ---------- */
+  let simOn=true; try{simOn=localStorage.getItem('galim-sim-on')!=='0'}catch(e){}
+  const SIMDAY=30, WEEK=7*864e5;
+  let seed=''; /* הזמר שבחרת. הדומים נבחרים לפיו, כדי שהסגנון לא יברח */
+  /* כל זמר חדש עולה חיפוש אחד; נשמר לשבוע, ולכל היותר 30 כאלה ביום, כדי להשאיר חיפושים לך */
+  async function simList(name,cacheOnly){
+    const k='galim-sim:'+name;
+    try{const c=JSON.parse(localStorage.getItem(k)); if(c&&Date.now()-c.t<WEEK)return c.list}catch(e){}
+    let u={d:new Date().toDateString(),n:0};
+    try{const v=JSON.parse(localStorage.getItem('galim-sim-used')); if(v&&v.d===u.d)u=v}catch(e){}
+    if(cacheOnly||u.n>=SIMDAY)return null;
+    u.n++; try{localStorage.setItem('galim-sim-used',JSON.stringify(u))}catch(e){}
+    const p=await fetchPage(name,'');
+    if(p.list.length){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),list:p.list}))}catch(e){}}
+    return p.list;
+  }
+  async function toSimilar(who){
+    const mine=seq, recent=new Set(trail.slice(-6).map(singerOf));
+    const all=likeSinger(who).map(n=>[Math.random()+(recent.has(n)?2:0)+(BIG.has(n)?0:1),n]).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
+    let dead=false, empty=0, small=null;
+    for(const name of all){
+      let list=null; try{list=await simList(name,dead)}catch(e){dead=true /* אין חיפוש: ממשיכים רק ממה ששמור */}
+      if(mine!==seq)return null; if(!list)continue;
+      const songs=list.filter(x=>isBy(name,x)), c=popular(songs,played,name);
+      if(!c.length){if(++empty>=3)dead=true; continue}
+      /* זמר שאין לו אף שיר עם מיליון צפיות נשאר כגיבוי, ומחפשים מושמע יותר */
+      if(Math.max(...songs.map(x=>x.v||0))<1e6){small=small||{name,songs,c}; if(++empty>=3)dead=true; continue}
+      return show(name,songs,c);
+    }
+    return small?show(small.name,small.songs,small.c):null;
+  }
+  function show(name,songs,c){
+      ++seq; query=name; items=songs; shown=0; nextToken='';
+      $('ytList').textContent=''; $('ytMsg').hidden=true; $('ytResT').textContent='זמר דומה: „'+name+'”';
+      $('ytMusicT').textContent='לכל השירים: „'+name+'” ב\u2011YouTube Music';
+      $('ytMusic').href='https://music.youtube.com/search?q='+encodeURIComponent(name);
+      showMore();
+      return {name,song:c[Math.floor(Math.random()*c.length)]};
+  }
   async function next(auto){
     if(!active||extending)return;
+    /* „הבא” עובר לזמר אחר, דומה לזה שבחרת */
+    if(simOn&&seed){
+      const was=now; extending=true; if(auto)playing(false);
+      let found=null; try{found=await toSimilar(seed)}catch(e){/* אין חיפוש כרגע */}
+      extending=false;
+      if(!active||now!==was)return;
+      if(found){ while(items.indexOf(found.song)>=shown&&shown<items.length)showMore(); start(found.song); toast('זמר דומה: '+found.name); return }
+    }
     let c=candidates();
     if(!c.length){
       const was=now; extending=true; if(auto)playing(false); toast('מחפשים עוד שירים…');
@@ -2218,6 +2289,8 @@ f(); renderSides(); syncNow();
   }
   function syncVolume(){ if(!ready)return; player.setVolume(Math.round(audio.volume*100)); audio.muted?player.mute():player.unMute() }
 
+  const _setSt=setState; setState=function(v){ _setSt(v); if(active)paint() };
+
   /* ---------- חיבור לרדיו: אותם כפתורים, עוצמה, השתקה וישיבה ---------- */
   const _play=play; play=function(s,list){ close(false); return _play(s,list) };
   const _toggle=toggle; toggle=function(){ if(active)return toggleSong(); return _toggle() };
@@ -2241,6 +2314,9 @@ f(); renderSides(); syncNow();
   $('ytRadio').onclick=()=>{res.hidden=true;close(true)};
   $('ytPrev').onclick=()=>prev();
   $('ytNext').onclick=()=>next(false);
+  const paintSim=()=>{const b=$('ytSim'); b.textContent=simOn?'🔀 זמרים דומים: כן':'🔀 זמרים דומים: לא'; b.setAttribute('aria-pressed',simOn); b.classList.toggle('on',simOn)};
+  $('ytSim').onclick=()=>{simOn=!simOn; try{localStorage.setItem('galim-sim-on',simOn?'1':'0')}catch(e){} paintSim(); toast(simOn?'„הבא” עובר לזמר דומה':'נשארים עם אותו זמר')};
+  paintSim();
 })();
 </script>
 <style id="bigvol-css">
