@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: חדשות גדולות וכפתור ישיבה · גלים רדיו</title>
+<title>הדמיה: בישיבה · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 
@@ -2636,16 +2636,6 @@ f(); renderSides(); syncNow();
   @media (prefers-reduced-motion:reduce){body[data-meet] :is(.bv-meet,.pz-meet,.cbtn.meet){animation:none!important}}
 </style>
 <script id="meetgold-js">document.body.dataset.meet='1';</script>
-<script id="favdemo-js">
-{ /* להדמיה בלבד: משלימים ל-14 תחנות לדוגמה, בלי לשמור אותן */
-  const draw=renderCarFavs;
-  renderCarFavs=function(){
-    const saved=favs, pool=(verifiedData?.lists?.il_top || shown).filter(s=>s.kind!=='ep' && !saved.some(f=>f.id===s.id));
-    favs=saved.concat(pool.slice(0, Math.max(0, 14-saved.length)));
-    try{ draw(); } finally{ favs=saved; }
-  };
-}
-</script>
 <style id="favpage-css">
   /* מועדפים: אריחים גדולים בדפים, עם חצים ימינה ושמאלה */
   .car.big .car-favs{overflow:hidden;margin-bottom:34px;align-content:center}
@@ -2736,6 +2726,16 @@ f(); renderSides(); syncNow();
   document.addEventListener('fullscreenchange',()=>setTimeout(lay,120));
 }
 </script>
+<style id="meetlbl-css">
+  /* כשהכפתור לחוץ כתוב בו "בישיבה" במקום "ישיבה ✓ פעיל" */
+  body[data-meet] :is(.bv-meet.on,.pz-bar .pz-meet.on,.player .cbtn.meet.on){font-size:0}
+  body[data-meet] :is(.bv-meet.on,.pz-bar .pz-meet.on,.player .cbtn.meet.on)::after{content:"בישיבה";font-weight:800;line-height:1.1}
+  body[data-meet] .bv-meet.on::after{font-size:18px}
+  body[data-meet] .player .cbtn.meet.on::after{font-size:15px}
+  body[data-meet] .pz-bar .pz-meet.on{gap:5px}
+  body[data-meet] .pz-bar .pz-meet.on::after{font-size:15px}
+  @media (min-width:701px){body[data-meet] .pz-bar .pz-meet.on::after{font-size:21px}}
+</style>
 </body>
 
 
