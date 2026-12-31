@@ -1101,8 +1101,8 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='gems'){
     title.textContent = 'עוד תחנות';
-    note.textContent = 'תחנות מוזיקה מהעולם.';
-    load(async()=>(await lists()).gems.filter(s=>s.country!=='CH'), false);
+    note.textContent = 'תחנות מוזיקה מהעולם שאין בלשוניות האחרות.';
+    load(async()=>(await lists()).gems.filter(s=>['KCRW','The Current','KUTX','WFMU'].some(n=>s.name.startsWith(n))), false);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
     note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במסך המועדפים, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
