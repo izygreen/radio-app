@@ -2775,6 +2775,10 @@ f(); renderSides(); syncNow();
 <style id="vibes-css">
   /* גל צליל בשטח הריק שליד הכותרת (מסכי מחשב בלבד). זז לפי המוזיקה כשהתחנה מאפשרת, אחרת בקצב קבוע */
   #title,#note{width:fit-content}
+  /* ההסבר הארוך יורד לשתי שורות, כדי שהגל יגיע עד כפתור "כל התחנות" */
+  @media (min-width:1000px) and (pointer:fine), (min-width:1400px){
+    #chips:not([hidden]):not(:has(> :nth-child(4))) + #note{max-width:250px}
+  }
   #vibes{position:absolute;z-index:2;pointer-events:none;border-radius:16px;direction:ltr;
     background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08)}
   #vibes[hidden]{display:none}
