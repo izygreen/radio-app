@@ -2773,46 +2773,148 @@ f(); renderSides(); syncNow();
 }
 </style>
 <style id="vibes-css">
-  /* גל צליל עדין בשטח הריק שליד הכותרת (מסכי מחשב בלבד) */
+  /* גל צליל בשטח הריק שליד הכותרת (מסכי מחשב בלבד). זז לפי המוזיקה כשהתחנה מאפשרת, אחרת בקצב קבוע */
   #title,#note{width:fit-content}
+  /* ההסבר הארוך יורד לשתי שורות, כדי שהגל יגיע עד כפתור "כל התחנות" */
+  @media (min-width:1000px) and (pointer:fine), (min-width:1400px){
+    #chips:not([hidden]):not(:has(> :nth-child(4))) + #note{max-width:250px}
+  }
   #vibes{position:absolute;z-index:2;pointer-events:none;border-radius:16px;direction:ltr;
     background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08)}
   #vibes[hidden]{display:none}
   #vibes .vb{position:absolute;inset:8px 18px;display:flex;align-items:center;justify-content:space-between}
-  #vibes .vb i{width:2px;height:var(--h);border-radius:2px;flex:none;
+  #vibes .vb i{width:2px;height:var(--h);border-radius:2px;flex:none;transform:scaleY(.22);
     background:linear-gradient(180deg,#22e3ff,#7b4dff);opacity:.8;
     animation:vbWave 1.6s ease-in-out var(--dl) infinite alternate}
   #vibes .vb::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(95,184,255,.22)}
   @keyframes vbWave{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
+  /* כשלא מתנגן כלום, או בישיבה ובהשתקה: הגל נרגע */
+  #vibes.rest .vb i{animation:vbRest 4s ease-in-out var(--dl) infinite alternate}
+  @keyframes vbRest{from{transform:scaleY(.06)}to{transform:scaleY(.15)}}
+  #vibes.live .vb i{animation:none;height:100%}
   @media (prefers-reduced-motion:reduce){#vibes *{animation:none!important}}
 </style>
 <script id="vibes-js">
 (()=>{
-  const byId=id=>document.getElementById(id), hd=byId('title'), row=byId('chips'), txt=byId('note'), area=hd.closest('main');
+  const byId=id=>document.getElementById(id), hd=byId('title'), row=byId('chips'), txt=byId('note'), area=hd.closest('main'), a=byId('audio');
+  const wide=matchMedia('(min-width:1000px) and (pointer:fine), (min-width:1400px)');
   const box=document.createElement('div'); box.id='vibes'; box.hidden=true; box.setAttribute('aria-hidden','true');
-  /* פסים דקים שגובהם יוצר צורה של גל, והתנועה עוברת לאורכם */
-  let bars=''; for(let i=0;i<48;i++){ const h=22+Math.round(78*Math.abs(.65*Math.sin(i*.2+.4)+.35*Math.sin(i*.63+1)));
-    bars+=`<i style="--h:${h}%;--dl:-${(i*.11).toFixed(2)}s"></i>`; }
-  box.innerHTML=`<div class="vb">${bars}</div>`;
+  box.innerHTML='<div class="vb"></div>';
   area.appendChild(box);
+  const wrap=box.firstChild; let bars=[], shape=[];
+  /* מספר הפסים לפי הרוחב הפנוי */
+  function build(w){
+    const n=Math.max(24,Math.min(160,Math.round((w-36)/8)));
+    if(n===bars.length) return;
+    shape=Array.from({length:n},(_,i)=>.22+.78*Math.abs(.65*Math.sin(i*.2+.4)+.35*Math.sin(i*.63+1)));
+    wrap.innerHTML=shape.map((h,i)=>`<i style="--h:${Math.round(h*100)}%;--dl:-${(i*.11).toFixed(2)}s"></i>`).join('');
+    bars=[...wrap.children];
+  }
   function place(){
     const head=hd.parentElement;
-    if(!matchMedia('(min-width:1000px) and (pointer:fine), (min-width:1400px)').matches){ box.hidden=true; return; }
-    /* הקצה השמאלי של הטקסט והכפתורים: הרחבה נכנסת רק למה שנשאר פנוי משמאלם */
+    if(!wide.matches){ box.hidden=true; return; }
+    /* הקצה השמאלי של הטקסט והכפתורים: הגל ממלא את כל מה שפנוי משמאלם */
     let edge=Infinity;
     [hd,txt].forEach(el=>{ if(el && el.offsetWidth) edge=Math.min(edge,el.offsetLeft); });
     if(row && !row.hidden) [...row.children].forEach(c=>{ edge=Math.min(edge,c.offsetLeft); });
     const pad=parseFloat(getComputedStyle(area).paddingLeft)||0;
     const top=head.offsetTop, bottom=txt && txt.offsetHeight ? txt.offsetTop+txt.offsetHeight : head.offsetTop+head.offsetHeight;
-    const w=Math.min(edge-pad-18, 400), h=bottom-top-4;
+    const w=edge-pad-18, h=bottom-top-4;
     if(!(w>=150 && h>=54)){ box.hidden=true; return; }
     Object.assign(box.style,{left:pad+'px',top:(top+2)+'px',width:Math.floor(w)+'px',height:Math.floor(h)+'px'});
-    box.hidden=false;
+    build(w); box.hidden=false;
   }
   let pending=false; const later=()=>{ if(pending) return; pending=true; requestAnimationFrame(()=>{ pending=false; place(); }); };
   const mo=new MutationObserver(later); [hd,row,txt].forEach(el=>el && mo.observe(el,{childList:true,subtree:true,characterData:true,attributes:true}));
   const ro=new ResizeObserver(later); [area,hd,txt,row].forEach(el=>el && ro.observe(el));
   addEventListener('resize',later); later(); setTimeout(place,800);
+
+  /* ---- תגובה לצליל עצמו ----
+     הדפדפן מרשה לקרוא את הצליל רק כשהתחנה מאשרת זאת. בודקים קודם, ורק אז טוענים במצב הזה.
+     הנגינה עצמה לא עוברת דרך שום דבר חדש, וכל תקלה חוזרת לטעינה רגילה. */
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const B=24, peak=new Array(B).fill(80), lvl=new Array(B).fill(0);
+  let ctx=null, an=null, node=null, cap=null, data=null, heard=0;
+  const drop=()=>{ try{ if(node) node.disconnect(); if(cap){ cap.onaddtrack=null; cap.getTracks().forEach(t=>t.stop()); } }catch(e){} node=null; cap=null; heard=0; };
+
+  if(a && AC && a.captureStream && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const known={}; try{ (JSON.parse(localStorage.getItem('loCors'))||[]).forEach(u=>known[u]=true); }catch(e){}
+    const save=()=>{ try{ localStorage.setItem('loCors',JSON.stringify(Object.keys(known).filter(u=>known[u]).slice(-200))); }catch(e){} };
+    const desc=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');
+    Object.defineProperty(a,'src',{configurable:true, get(){ return desc.get.call(this); },
+      set(v){ if(wide.matches && known[v]===true) this.crossOrigin='anonymous'; else this.removeAttribute('crossorigin'); desc.set.call(this,v); }});
+
+    const busy=new Set();
+    const probe=async url=>{
+      if(!wide.matches || url in known || busy.has(url) || !/^https:/.test(url)) return;
+      busy.add(url); const c=new AbortController(), t=setTimeout(()=>c.abort(),5000);
+      try{ const r=await fetch(url,{mode:'cors',cache:'no-store',signal:c.signal}); known[url]=r.ok; save(); }
+      catch(e){ if(e.name!=='AbortError') known[url]=false; }
+      clearTimeout(t); c.abort(); busy.delete(url);
+      if(known[url] && a.getAttribute('src')===url && wantPlay && !userPause && current && current.kind!=='ep'){
+        a.src=url; a.play().catch(e=>{ if(e.name!=='AbortError') onFail(); }); }
+    };
+    /* אם טעינה במצב הזה נכשלת, קודם מנסים רגיל */
+    const fail=onFail; let plainUntil=0;
+    onFail=function(){
+      if(Date.now()<plainUntil) return;
+      const u=current && current.url;
+      if(u && a.hasAttribute('crossorigin') && a.getAttribute('src')===u){
+        known[u]=false; save(); plainUntil=Date.now()+800; a.src=u;
+        a.play().catch(e=>{ if(e.name!=='AbortError'){ plainUntil=0; fail(); } }); return;
+      }
+      fail();
+    };
+
+    const hook=()=>{
+      drop();
+      const src=a.getAttribute('src')||a.currentSrc||'';
+      if(!wide.matches || !(a.hasAttribute('crossorigin') || src.startsWith('blob:'))) return;
+      try{
+        if(!ctx){ ctx=new AC(); an=ctx.createAnalyser(); an.fftSize=1024; an.smoothingTimeConstant=.6; an.maxDecibels=-10; data=new Uint8Array(an.frequencyBinCount); }
+        ctx.resume();
+        cap=a.captureStream();
+        const go=()=>{ if(!cap || !cap.getAudioTracks().length) return; if(node) node.disconnect(); node=ctx.createMediaStreamSource(cap); node.connect(an); };
+        go(); cap.onaddtrack=go;
+      }catch(e){ drop(); }
+    };
+    a.addEventListener('loadstart',()=>{ drop(); if(current && a.getAttribute('src')===current.url && !a.hasAttribute('crossorigin')) probe(current.url); });
+    a.addEventListener('playing',hook);
+    ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ if(ctx) ctx.resume(); }));
+  }
+
+  let last=0, mode='';
+  /* לבדיקה בלבד: עם ?dbg בכתובת, שם הדף מראה באיזה מצב הגל */
+  const dbg=/[?&]dbg/.test(location.search);
+  const setMode=m=>{ if(m===mode) return; if(mode==='live') bars.forEach(b=>b.style.transform=''); mode=m; if(dbg) document.title='wave:'+m; };
+  const tick=t=>{
+    requestAnimationFrame(tick);
+    if(t-last<33 || box.hidden) return; last=t;
+    const bv=byId('bvol'), playing=document.body.classList.contains('is-playing')||document.body.classList.contains('yt-playing');
+    const quiet=!playing || (bv && (bv.classList.contains('meet')||bv.classList.contains('muted')));
+    if(node && !quiet && !a.paused){
+      an.getByteFrequencyData(data); let any=0;
+      for(let i=0;i<B;i++){
+        const lo=Math.round(Math.pow(256,i/B)), hi=Math.max(lo+1,Math.round(Math.pow(256,(i+1)/B)));
+        let v=0; for(let k=lo;k<hi;k++) v=Math.max(v,data[k]); any=Math.max(any,v);
+        peak[i]=Math.max(v,peak[i]-.4,60);
+        const n=Math.pow(Math.max(0,(v-peak[i]+45)/45),1.4); lvl[i]+=(n-lvl[i])*(n>lvl[i]?.45:.16);
+      }
+      if(any>0) heard=t;
+    }
+    setMode(quiet ? 'rest' : (heard>0 && t-heard<3000 ? 'live' : 'steady'));
+    box.classList.toggle('rest',mode==='rest'); box.classList.toggle('live',mode==='live');
+    if(mode==='live'){
+      /* הבס במרכז הגל והצלילים הגבוהים בקצוות */
+      const half=(bars.length-1)/2;
+      bars.forEach((b,i)=>{
+        const x=Math.abs(i-half)/half, f=x*(B-1), k=Math.floor(f), m=f-k;
+        const v=(lvl[k]*(1-m)+lvl[Math.min(B-1,k+1)]*m)*(1-.3*x)*(.45+.55*shape[i]);
+        b.style.transform=`scaleY(${Math.max(.05,v).toFixed(3)})`;
+      });
+    }
+  };
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
