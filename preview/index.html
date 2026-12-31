@@ -2216,7 +2216,7 @@ f(); renderSides(); syncNow();
   /* the screen can be zoomed by the page, so measure both ends in the same units as the pointer */
   const at=e=>{ const r=track.getBoundingClientRect(); return Math.max(0,Math.min(1,(r.bottom-e.clientY)/r.height)); };
   box.addEventListener('pointerdown',e=>{ if(e.target.closest('.bv-mute')) return; e.preventDefault(); box.classList.add('drag'); box.setPointerCapture(e.pointerId); set(at(e)); });
-  box.addEventListener('pointermove',e=>{ if(box.classList.contains('drag')) set(at(e)); const v=at(e); ghost.style.bottom=(v*100)+'%'; ghost.firstChild.textContent=Math.round(v*100); box.classList.toggle('hover',!e.target.closest('.bv-mute')); });
+  box.addEventListener('pointermove',e=>{ if(box.classList.contains('drag')) set(at(e)); const v=at(e); ghost.style.bottom=(v*100)+'%'; ghost.firstChild.textContent=Math.round(v*100); box.classList.toggle('hover',!e.target.closest('.bv-mute')&&Math.abs(v-a.volume)>.04); });
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>box.addEventListener(n,()=>box.classList.remove('drag')));
   box.addEventListener('pointerleave',()=>box.classList.remove('hover'));
   box.addEventListener('wheel',e=>{ e.preventDefault(); if(e.deltaY) set(a.volume+(e.deltaY<0?.05:-.05)); },{passive:false});
