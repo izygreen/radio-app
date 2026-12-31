@@ -774,7 +774,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     <button data-tab="pods">🎙️ הסכתים</button>
     <button data-tab="clean">✨ בלי פרסומות</button>
     <button data-tab="genres">🎧 סגנונות</button>
-    <button data-tab="favs">❤️ שלי</button>
+    <button data-tab="gems">📻 עוד תחנות</button>
   </nav>
 </header>
 
@@ -942,7 +942,7 @@ function fromApi(list){
 const playable = list => (list||[]).filter(s=>!bad.has(s.id) && (!needHttps || s.url.startsWith('https:')));
 
 const IL = [['il_top','🏆 25 המובילות בארץ'],['il_all','כל התחנות']];
-const WORLD = [['world_top','🏆 25 המובילות בעולם'],['us10','⭐ הכי טובות בארה״ב'],['gems','💎 יחידי סגולה'],
+const WORLD = [['world_top','🏆 25 המובילות בעולם'],['us10','⭐ הכי טובות בארה״ב'],
   ['US','🇺🇸 ארה״ב'],['AZ','🌵 אריזונה'],['UAE','🇦🇪 אמירויות'],['GB','🇬🇧 אנגליה'],['AR','🇦🇷 ארגנטינה'],['ES','🇪🇸 ספרד'],['MX','🇲🇽 מקסיקו'],
   ['CO','🇨🇴 קולומביה'],['CL','🇨🇱 צ׳ילה'],['CA','🇨🇦 קנדה'],['AU','🇦🇺 אוסטרליה'],['IE','🇮🇪 אירלנד']];
 const GENRES = [['pop','פופ'],['rock','רוק'],['dance','דאנס'],['80s','שנות ה-80'],['90s','שנות ה-90'],
@@ -1072,7 +1072,7 @@ async function showTab(t, sub){
     note.textContent = k==='il_top' ? 'התחנות הכי מושמעות בארץ, לפי האזנות ב-24 השעות האחרונות.' : 'כל התחנות הישראליות שבדקנו שעובדות.';
     load(async()=>(await lists())[k], k==='il_top');
   } else if (t==='world'){
-    const k = sub || store.get('world','world_top'); store.set('world', k);
+    let k = sub || store.get('world','world_top'); if(k==='gems') k='world_top'; store.set('world', k);
     title.textContent = 'עולם'; chips(WORLD, k, 'w');
     note.textContent = k==='world_top' ? 'הלהיטים של העולם: 25 התחנות הכי מבוקשות כרגע, באנגלית ובספרדית.'
       : k==='us10' ? 'התחנות הכי טובות בארה״ב: פופ ורוק משנות ה-70, 80, 90, 2000 ועד היום, וגם מוזיקה רגועה.'
@@ -1099,6 +1099,10 @@ async function showTab(t, sub){
     const g = sub || store.get('genre','pop'); store.set('genre', g);
     title.textContent = 'סגנונות'; chips(GENRES, g, 'g'); note.textContent = '';
     load(async()=>(await lists())['genre_'+g] || [], true);
+  } else if (t==='gems'){
+    title.textContent = 'עוד תחנות';
+    note.textContent = 'תחנות מוזיקה מהעולם שאין בלשוניות האחרות.';
+    load(async()=>(await lists()).gems.filter(s=>['KCRW','The Current','KUTX','WFMU'].some(n=>s.name.startsWith(n))).concat([{"id":"extra-1","name":"JAZZ.FM91","url":"https://jazzfm91.streamb.live/SB00009","hls":false,"icon":"","country":"CA","tags":"טורונטו · תחנת ג׳אז","bitrate":0,"clicks":0},{"id":"extra-2","name":"KSDS Jazz 88.3","url":"https://ksds-ice.streamguys1.com/ksds.mp3","hls":false,"icon":"","country":"US","tags":"סן דייגו · ג׳אז","bitrate":0,"clicks":0},{"id":"extra-3","name":"Swiss Groove","url":"https://relay1.swissgroove.ch/;","hls":false,"icon":"","country":"CH","tags":"ג׳אז, סול ופאנק","bitrate":0,"clicks":0},{"id":"extra-4","name":"Cafe del Mar","url":"https://streams.radio.co/se1a320b47/listen","hls":false,"icon":"","country":"ES","tags":"איביזה · צ׳ילאאוט","bitrate":0,"clicks":0},{"id":"extra-5","name":"Poolsuite FM","url":"https://s5.radio.co/sc9cb59935/listen","hls":false,"icon":"","country":"","tags":"דיסקו ופופ קיצי","bitrate":0,"clicks":0},{"id":"extra-6","name":"Worldwide FM","url":"https://worldwide-fm.radiocult.fm/stream","hls":false,"icon":"","country":"GB","tags":"לונדון · מוזיקה אקלקטית מכל העולם","bitrate":0,"clicks":0},{"id":"extra-7","name":"Folk Alley","url":"https://freshgrass.streamguys1.com/folkalley-128mp3","hls":false,"icon":"","country":"US","tags":"פולק ואמריקנה","bitrate":0,"clicks":0},{"id":"extra-8","name":"Radio Woodstock","url":"https://stream.revma.ihrhls.com/zc7332","hls":false,"icon":"","country":"US","tags":"ניו יורק · רוק ואלטרנטיב","bitrate":0,"clicks":0},{"id":"extra-9","name":"WNCW","url":"https://wncw-live-a.edge.audiocdn.com/6286_56k.aac","hls":false,"icon":"","country":"US","tags":"צפון קרוליינה · אמריקנה, בלוז ורוק","bitrate":0,"clicks":0}]), false);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
     note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במסך המועדפים, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
@@ -2593,6 +2597,133 @@ f(); renderSides(); syncNow();
   add(document.querySelector('.club'),[['🎉',3,10,'24px'],['🎵',13,36,'19px'],['🎧',22,6,'21px'],['✨',52,5,'19px'],['🕺',66,22,'23px'],['🎶',60,3,'20px'],['🥳',76,40,'21px'],['🎊',73,7,'23px'],['⚡',6,48,'19px'],['🔥',84,58,'19px'],['🎸',33,3,'21px'],['😎',17,16,'20px'],['🎷',88,22,'21px']],[8,26,44,62,80],0);
   /* מצב מסיבה: בין הקופסאות בצדדים לבין ה-DJ */
   add(document.querySelector('#party .pz-cam'),[['🎉',24,14,'5vh'],['🎵',30,34,'4vh'],['🎧',26,54,'4.5vh'],['🕺',33,12,'5vh'],['✨',21,40,'4vh'],['🎊',71,13,'5vh'],['🎶',66,32,'4vh'],['🥳',70,48,'5vh'],['⚡',65,11,'4.5vh'],['🔥',68,55,'4.5vh'],['✨',74,21,'4vh'],['🎤',31,62,'4vh'],['🎸',19,66,'4.5vh'],['😎',36,24,'4.5vh'],['🎷',63,58,'4.5vh']],[12,28,42,58,72,88],28);
+}
+</script>
+<style id="bignews-css">
+  /* מצב מסיבה: חדשות ומניה גדולות, מעל ראשי הרוקדים */
+  @media (min-width:1000px) and (min-height:560px){
+    .pz-ui .pz-col-r,.pz-ui .pz-row-l{--ball:clamp(96px,12vmin,150px);--h1:clamp(122px,19vh,200px);--h2:calc(57.5vh - var(--ball) - var(--h1) - 12px);
+      top:calc(4vh + var(--ball));width:clamp(290px,24vw,440px)}
+    .pz-ui .pz-row-l .pz-news-h{font-size:clamp(14px,1.9vh,19px)}
+    .pz-ui .pz-row-l .pz-news-i{font-size:clamp(17px,2.6vh,26px);line-height:1.3}
+    .pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:1.15}
+    .pz-ui .pz-col-r .tv-party .tv-cap{font-size:clamp(11px,1.6vh,15px)}
+  }
+  /* המניה: מגדילים רק כשיש מספיק רוחב, כדי שהשם INTC לא ייחתך */
+  @media (min-width:1600px) and (min-height:760px){.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:1.35}}
+  @media (min-width:1800px) and (min-height:900px){.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:1.55}}
+</style>
+<style id="meetpop-css">
+  /* כפתור ישיבה: גדול ובולט יותר, בזהב */
+  body[data-meet] .bv-meet{width:82px;height:82px;font-size:17px;border-radius:24px}
+  body[data-meet] .bv-meet svg{width:34px;height:34px}
+  body[data-meet] .player .cbtn.meet{height:48px;font-size:15px}
+  @media (min-width:701px){
+    body[data-meet] .pz-bar .pz-meet{height:56px;border-radius:28px;padding:0 24px 0 20px;font-size:20px;font-weight:800;gap:9px;align-items:center}
+    body[data-meet] .pz-bar .pz-meet svg{width:28px;height:28px}
+  }
+  /* זהב פועם */
+  body[data-meet="1"] :is(.bv-meet,.pz-bar .pz-meet,.player .cbtn.meet){background:linear-gradient(180deg,#ffe09a,#ffac1f);color:#1a0b2e;border:2px solid #fff2cf;animation:meetHalo 2.4s ease-out infinite}
+  body[data-meet="1"] .pz-bar .pz-meet svg{stroke:#1a0b2e}
+  @keyframes meetHalo{0%{box-shadow:0 0 14px rgba(255,193,90,.9),0 0 0 0 rgba(255,193,90,.85)}70%,100%{box-shadow:0 0 22px rgba(255,193,90,.9),0 0 0 13px rgba(255,193,90,0)}}
+  /* לחוץ (בישיבה): ירוק, כדי שיהיה ברור שזה פעיל */
+  body[data-meet] :is(.bv-meet.on,.pz-bar .pz-meet.on,.pz-bar .pz-meet.on:hover,.player .cbtn.meet.on){background:#2ee59d;color:#04180f;border-color:#fff;animation:none;box-shadow:0 0 26px rgba(46,229,157,.9)}
+  body[data-meet] .pz-bar .pz-meet.on svg{stroke:#04180f}
+  body[data-meet] .bv-meet.on::after{content:"✓ פעיל";font:800 12px/1 Rubik,Arial,sans-serif}
+  body[data-meet] .pz-bar .pz-meet.on::after{content:"✓ פעיל"}
+  body[data-meet] .bvol.meet .bv-num{color:#2ee59d;text-shadow:0 0 14px rgba(46,229,157,.8)}
+  body[data-meet] .bvol.meet{box-shadow:0 0 30px rgba(46,229,157,.55)}
+  @media (prefers-reduced-motion:reduce){body[data-meet] :is(.bv-meet,.pz-meet,.cbtn.meet){animation:none!important}}
+</style>
+<script id="meetgold-js">document.body.dataset.meet='1';</script>
+<style id="favpage-css">
+  /* מועדפים: אריחים גדולים בדפים, עם חצים ימינה ושמאלה */
+  .car.big .car-favs{overflow:hidden;margin-bottom:34px;align-content:center}
+  .car.big.paged .car-favs{margin-left:96px;margin-right:96px}
+  .car.big .car-favs button.off{display:none}
+  .favnav,.favdots{display:none}
+  .car.big.paged .favnav{display:grid}
+  .favnav{position:absolute;z-index:5;place-items:center;width:82px;height:82px;padding:0;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#ff2e88,#8a4dff);color:#fff;cursor:pointer;transform:translateY(-50%);box-shadow:0 0 24px rgba(255,46,136,.75)}
+  .favnav:hover{filter:brightness(1.2)}
+  .favnav:active{transform:translateY(-50%) scale(.92)}
+  .favnav svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+  .car.big.paged .favdots{display:flex}
+  .favdots{position:absolute;left:0;right:0;justify-content:center;align-items:center;gap:12px;direction:rtl;height:30px}
+  .favdots button{width:18px;height:18px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .2s}
+  .favdots button[aria-current="true"]{width:46px;background:#fff}
+  .favdots b{font:800 20px/1 Rubik,Arial,sans-serif;color:#fff;margin-inline-start:8px;direction:ltr}
+  @media (orientation:portrait){
+    .car.big .car-top button{white-space:nowrap;font-size:15px;padding:10px 12px}
+    .car.big.paged .car-favs{margin-left:46px;margin-right:46px}
+    .favnav{width:44px;height:44px;border-width:2px}
+    .favnav svg{width:26px;height:26px}
+    .favdots{gap:8px}
+    .favdots button{width:12px;height:12px}
+    .favdots button[aria-current="true"]{width:30px}
+    .favdots b{font-size:15px}
+  }
+</style>
+<script id="favpage-js">
+{
+  const g=id=>document.getElementById(id), car=g('car'), box=g('carFavs'), gap=14;
+  let page=0, pages=1, per=1;
+  const arrow=(label,d,step)=>{ const b=document.createElement('button'); b.type='button'; b.className='favnav'; b.setAttribute('aria-label',label);
+    b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`; b.onclick=()=>{ page=(page+step+pages)%pages; lay(); }; car.append(b); return b; };
+  /* בעברית: חץ שמאלה ממשיך קדימה, חץ ימינה חוזר אחורה */
+  const next=arrow('התחנות הבאות','M15 4l-8 8 8 8',1), prev=arrow('התחנות הקודמות','M9 4l8 8-8 8',-1);
+  const dots=document.createElement('div'); dots.className='favdots'; car.append(dots);
+  const measure=n=>{
+    const W=box.clientWidth-4, H=box.clientHeight-8;
+    if(W<=0 || H<=0) return null;
+    let cols, rows, w, h;
+    if(innerWidth>innerHeight){
+      cols=Math.max(1,Math.floor((W+gap)/(360+gap))); rows=Math.max(1,Math.floor((H+gap)/(340+gap)));
+      per=cols*rows;
+      if(n<=per){ cols=Math.min(n,cols); rows=Math.ceil(n/cols); }
+      w=(W-gap*(cols-1))/cols; h=(H-gap*(rows-1))/rows;
+    } else {
+      cols=2; w=(W-gap)/2; rows=Math.max(1,Math.floor((H+gap)/(w*1.05+gap)));
+      per=cols*rows;
+      h=Math.min((H-gap*(rows-1))/rows, w*1.3);
+    }
+    return {cols,w,h};
+  };
+  function lay(){
+    const items=[...box.children], n=items.length;
+    if(!car.classList.contains('show') || !n) return;
+    car.classList.remove('paged');
+    items.forEach(b=>b.classList.remove('off'));
+    let m=measure(n); if(!m) return;
+    if(n>per){ car.classList.add('paged'); m=measure(n); }
+    pages=Math.ceil(n/per);
+    if(page<0){ const i=items.findIndex(b=>b.classList.contains('playing')); page=i<0?0:Math.floor(i/per); }
+    page=Math.min(page,pages-1);
+    items.forEach((b,i)=>b.classList.toggle('off', i<page*per || i>=(page+1)*per));
+    const fs=Math.round(Math.max(18, Math.min(52, m.h*.11, m.w*.1)));
+    box.style.gridTemplateColumns=`repeat(${m.cols},minmax(0,1fr))`;
+    box.style.gridAutoRows=Math.floor(m.h)+'px';
+    box.style.setProperty('--fs', fs+'px');
+    box.style.setProperty('--logo', Math.floor(Math.max(64, Math.min(m.w*.8, m.h-fs*2.3-34)))+'px');
+    if(pages<2) return;
+    const mid=box.offsetTop+box.offsetHeight/2, side=(innerWidth>innerHeight?96:46);
+    [next,prev].forEach(b=>b.style.top=mid+'px');
+    next.style.left=(box.offsetLeft-side+(side-next.offsetWidth)/2)+'px';
+    prev.style.left=(box.offsetLeft+box.offsetWidth+(side-prev.offsetWidth)/2)+'px';
+    dots.style.top=(box.offsetTop+box.offsetHeight+2)+'px';
+    dots.innerHTML='';
+    for(let p=0;p<pages;p++){ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','דף '+(p+1)); b.setAttribute('aria-current',p===page); b.onclick=()=>{ page=p; lay(); }; dots.append(b); }
+    const t=document.createElement('b'); t.textContent=`${page+1} / ${pages}`; dots.append(t);
+  }
+  /* בלי לשונית "שלי": הסידור והמחיקה של המועדפים נפתחים מכאן */
+  const edit=document.createElement('button'); edit.type='button'; edit.className='favedit'; edit.textContent='✎ עריכה';
+  edit.onclick=()=>{ carMode(false); showTab('favs'); setTimeout(()=>g('title').scrollIntoView({block:'center'}),250); };
+  car.querySelector('.car-top').insertBefore(edit, car.querySelector('.car-fh'));
+  const later=()=>requestAnimationFrame(lay);
+  const draw=renderCarFavs;
+  renderCarFavs=function(){ draw(); later(); };
+  g('carOpen').addEventListener('click',()=>{ page=-1; });
+  addEventListener('resize',later);
+  document.addEventListener('fullscreenchange',()=>setTimeout(lay,120));
 }
 </script>
 </body>
