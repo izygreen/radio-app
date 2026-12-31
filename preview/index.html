@@ -1422,7 +1422,7 @@ let m=false;try{m=localStorage.getItem('muted')==='1'}catch(e){}
 const draw=()=>{a.muted=m;b.innerHTML=m?off:on;b.classList.toggle('on',m);b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',m?'ביטול השתקה':'השתקה');};
 b.onclick=()=>{m=!m;try{localStorage.setItem('muted',m?'1':'0')}catch(e){}draw();};draw();}</script>
 <script>{const c=document.getElementById('heroWave');let t=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function f(){const on=document.body.classList.contains('is-playing');if(on)t+=.015;const r=c.getBoundingClientRect(),d=devicePixelRatio||1;
+function f(){const on=document.body.classList.contains('is-playing');if(on)t+=.035;const r=c.getBoundingClientRect(),d=devicePixelRatio||1;
 if(r.width){if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);}
 const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);const w=r.width,h=r.height;
 [['rgba(34,227,255,.55)',1,0],['rgba(123,77,255,.6)',1.5,2],['rgba(255,46,136,.6)',2.1,4]].forEach(([col,k,p])=>{x.beginPath();x.moveTo(0,h);
@@ -1790,7 +1790,7 @@ f(); renderSides(); syncNow();
     let rot = 0, last = 0, raf = 0;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const tick = (ts)=>{ raf = 0; if (P.hidden || !document.body.classList.contains('is-playing') || calm.matches) return;
-      if (ts - last > 33){ rot = (rot + (ts - last ? Math.min(ts - last, 100) : 33) * .013) % 360; last = ts; draw(rot); }
+      if (ts - last > 33){ rot = (rot + (ts - last ? Math.min(ts - last, 100) : 33) * .03) % 360; last = ts; draw(rot); }
       raf = requestAnimationFrame(tick); }
     const go = ()=>{ if (!raf && !P.hidden){ last = performance.now(); raf = requestAnimationFrame(tick); } }
     draw(0);
@@ -2466,119 +2466,6 @@ f(); renderSides(); syncNow();
   }
 }
 </script>
-<style id="partyx-css">
-  /* מצב מסיבה: הרבה יותר חיים */
-  #party .pz-fan{animation:none;opacity:.95}
-  #party .pz-fan line{stroke-width:2.6;opacity:.95}
-  #party .pz-beams i{opacity:.34}
-  .px{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  #party .pz-dance{animation:pxjump var(--beat) ease-in-out infinite}
-  @keyframes pxjump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
-  /* ה-DJ בגודל פרופורציונלי לרקדנים, וקופץ חזק */
-  @keyframes pxv{0%{fill:#22e3ff}25%{fill:#ffc15a}50%{fill:#3df5c0}75%{fill:#ff2e88}100%{fill:#22e3ff}}
-  #pzDance>g:nth-child(6n+1) g{stroke:#ff2e88;fill:#ff2e88}
-  #pzDance>g:nth-child(6n+2) g{stroke:#22e3ff;fill:#22e3ff}
-  #pzDance>g:nth-child(6n+3) g{stroke:#ffc15a;fill:#ffc15a}
-  #pzDance>g:nth-child(6n+4) g{stroke:#3df5c0;fill:#3df5c0}
-  #pzDance>g:nth-child(6n+5) g{stroke:#a98bff;fill:#a98bff}
-  #pzDance>g:nth-child(6n) g{stroke:#ff4f5a;fill:#ff4f5a}
-  #party .pz-team{animation:pxtitle var(--beat) ease-out infinite;filter:drop-shadow(0 0 18px #ff2e88)}
-  @keyframes pxtitle{0%{transform:scale(1.05)}60%,100%{transform:scale(1)}}
-  body:not(.is-playing) #party .pz-dance,body:not(.is-playing) #party .pz-dj .dj-body,body:not(.is-playing) #party .pz-team{animation-play-state:paused}
-  @media (prefers-reduced-motion:reduce){#party .pz-dance,#party .pz-dj .dj-body,#party .pz-team{animation:none}}
-</style>
-<script id="partyx-js">
-{
-  const P=document.getElementById('party'), cam=P.querySelector('.pz-cam');
-
-  const mk=before=>{ const c=document.createElement('canvas'); c.className='px'; cam.insertBefore(c,before); return c; };
-  const back=mk(cam.querySelector('.pz-balls')), mid=mk(cam.querySelector('.pz-fog')), front=mk(null);
-  const C=['#ff2e88','#22e3ff','#ffc15a','#a98bff','#3df5c0','#ff4f5a','#5c8bff'], BEAT=.484, rnd=Math.random;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,t=0,last=0,raf=0,conf=[],fire=[],notes=[],shots=[],emo=[],nextFw=0,lastShot=-1,drawn=false;
-  const size=()=>{ W=cam.clientWidth; H=cam.clientHeight; [back,mid,front].forEach(c=>{c.width=W;c.height=H;}); drawn=false;
-    conf=Array.from({length:Math.round(W/6)},()=>({x:rnd()*W,y:rnd()*H,v:60+rnd()*120,a:rnd()*7,s:5+rnd()*7,c:C[rnd()*C.length|0]}));
-    emo=['🎉','🔥','🕺','💃','🎧','⚡','🤩','🎊'].map((ch,i)=>({ch,x:rnd()*W,y:rnd()*H,vx:(i%2?1:-1)*(50+rnd()*90),vy:(rnd()<.5?1:-1)*(40+rnd()*70),s:34+rnd()*30,p:rnd()*7}));
-    notes=Array.from({length:18},(_,i)=>({x:rnd()*W,y:rnd()*H,v:40+rnd()*60,s:22+rnd()*30,c:C[i%C.length],ch:'♪♫♬'[i%3],p:rnd()*7})); };
-  const firework=()=>{ const x=W*(.08+rnd()*.84), y=H*(.08+rnd()*.34), c=C[rnd()*C.length|0];
-    for(let i=0;i<46;i++){ const a=i/46*6.283, v=(90+rnd()*110)*H/800; fire.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c}); } };
-  function frame(dt){
-    const beat=Math.floor(t/BEAT), ph=(t/BEAT)%1, kick=Math.exp(-ph*4);
-    let g=back.getContext('2d'); g.clearRect(0,0,W,H);
-    /* קרני צבע מסתובבות מאחורי ה-DJ */
-    const cx=W/2, cy=H*.58, R=Math.hypot(W,H);
-    for(let i=0;i<18;i++){ const a=i/18*6.283+t*.18; g.fillStyle=C[(i+beat)%C.length]; g.globalAlpha=.07+kick*.06;
-      g.beginPath(); g.moveTo(cx,cy); g.arc(cx,cy,R,a,a+.13); g.fill(); }
-    /* קיר אקולייזר ענק */
-    const n=44, bw=W/n;
-    for(let i=0;i<n;i++){ const v=.25+.45*Math.abs(Math.sin(t*3.1+i*.55)*Math.cos(t*1.7+i*.21))+kick*.3*Math.abs(Math.sin(i*2.3+beat));
-      const h=H*.5*Math.min(1,v); g.fillStyle=`hsl(${(i*8+t*60)%360} 100% 60%)`;
-      for(let y=0;y<h;y+=16){ g.globalAlpha=.22+.45*(y/h); g.fillRect(i*bw+2,H*.72-y-12,bw-4,11); } }
-    /* רצפת ריקודים מוארת */
-    const top=H*.72, rows=6, cols=14;
-    for(let r=0;r<rows;r++){ const y0=top+(H-top)*Math.pow(r/rows,1.4), y1=top+(H-top)*Math.pow((r+1)/rows,1.4);
-      const w0=W*(.75+1.1*r/rows), w1=W*(.75+1.1*(r+1)/rows);
-      for(let c=0;c<cols;c++){ const k=(c*7+r*3+beat*5)%C.length, lit=(c+r+beat)%3===0;
-        g.fillStyle=C[k]; g.globalAlpha=lit?.55+kick*.35:.13; g.beginPath();
-        g.moveTo(cx-w0/2+c*w0/cols+2,y0+1); g.lineTo(cx-w0/2+(c+1)*w0/cols-2,y0+1);
-        g.lineTo(cx-w1/2+(c+1)*w1/cols-2,y1-1); g.lineTo(cx-w1/2+c*w1/cols+2,y1-1); g.fill(); } }
-    /* טבעות ניאון שיוצאות מה-DJ */
-    for(let k=0;k<4;k++){ const q=((t/BEAT/2+k/4)%1); g.globalAlpha=(1-q)*.7; g.strokeStyle=C[(Math.floor(beat/2)+k)%C.length]; g.lineWidth=3+10*(1-q);
-      g.beginPath(); g.arc(cx,cy,30+q*R*.5,0,6.283); g.stroke(); }
-    g.globalAlpha=1;
-    /* אקולייזר על עמדת ה-DJ, כמו במסך הראשי */
-    g=mid.getContext('2d'); g.clearRect(0,0,W,H);
-    const s=Math.max(W/1600,H/900), X=v=>W/2+(v-800)*s, Y=v=>H-(900-v)*s;
-    for(let i=0;i<30;i++){ const h=12+70*Math.abs(Math.sin(t*5+i*.7))*(.45+kick*.55); g.fillStyle=C[(i+beat)%C.length];
-      g.fillRect(X(505+i*20),Y(766-h),14*s,h*s); }
-    /* רמקולים פועמים בצדדים */
-    for(const side of [330,1270]){ g.fillStyle='#08060f'; g.fillRect(X(side-70),Y(470),140*s,230*s);
-      for(const [yy,r] of [[520,28],[620,52]]){ g.strokeStyle=C[(beat+(side>800?3:0))%C.length]; g.lineWidth=(4+kick*5)*s;
-        g.beginPath(); g.arc(X(side),Y(yy),r*s*(1+kick*.18),0,6.283); g.stroke(); } }
-    /* קונפטי, זיקוקים, תווים ועמודי אש */
-    g=front.getContext('2d'); g.clearRect(0,0,W,H);
-    for(const p of conf){ p.y+=p.v*dt; p.a+=dt*5; p.x+=Math.sin(p.a)*30*dt; if(p.y>H){ p.y=-10; p.x=rnd()*W; }
-      g.fillStyle=p.c; g.fillRect(p.x,p.y,p.s*Math.abs(Math.cos(p.a))+1,p.s*.55); }
-    if(t>nextFw){ firework(); if(rnd()<.45) firework(); nextFw=t+BEAT*2; }
-    fire=fire.filter(p=>p.l>0);
-    g.globalCompositeOperation='lighter';
-    for(const p of fire){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=60*dt; p.vx*=.985; p.l-=dt*.75;
-      g.globalAlpha=Math.max(0,p.l); g.fillStyle=p.c; g.beginPath(); g.arc(p.x,p.y,3.4,0,6.283); g.fill();
-      g.fillRect(p.x-p.vx*.05,p.y-p.vy*.05,2,2); }
-    if(beat%8<2){ const hh=H*.55*(1-ph*.6);
-      for(const x of [W*.09,W*.91]){ for(let i=0;i<34;i++){ const f=rnd(); g.globalAlpha=(1-f)*.5; g.fillStyle=f<.3?'#ffe9a0':f<.65?'#ff9a2e':'#ff2e6e';
-        g.beginPath(); g.arc(x+(rnd()-.5)*(20+f*90), H*.92-f*hh, 6+(1-f)*16, 0, 6.283); g.fill(); } } }
-    g.globalCompositeOperation='source-over';
-    for(const q of notes){ q.y-=q.v*dt; if(q.y<-30){ q.y=H+20; q.x=rnd()*W; }
-      g.globalAlpha=.9; g.fillStyle=q.c; g.font=`900 ${q.s*(1+kick*.25)}px Rubik,Arial`; g.fillText(q.ch,q.x+Math.sin(t*2+q.p)*24,q.y); }
-    /* תותחי קונפטי מהפינות כל כמה שניות */
-    if(beat%8===4 && beat!==lastShot){ lastShot=beat;
-      for(const [x,d] of [[0,1],[W,-1]]) for(let i=0;i<90;i++){ const a=.75+rnd()*.65, v=H*(.9+rnd()*.8);
-        shots.push({x,y:H,vx:d*Math.cos(a)*v,vy:-Math.sin(a)*v,a:rnd()*7,l:2.6,c:C[rnd()*C.length|0]}); } }
-    shots=shots.filter(p=>p.l>0);
-    for(const p of shots){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=H*.75*dt; p.vx*=.975; p.vy*=.985; p.a+=dt*9; p.l-=dt;
-      g.globalAlpha=Math.min(1,p.l); g.fillStyle=p.c; g.fillRect(p.x,p.y,13*Math.abs(Math.cos(p.a))+2,8); }
-    /* אימוג'ים שמקפצים על המסך */
-    g.globalAlpha=1;
-    for(const e of emo){ e.x+=e.vx*dt; e.y+=e.vy*dt; if(e.x<0||e.x>W-e.s) e.vx*=-1, e.x=Math.max(0,Math.min(W-e.s,e.x)); if(e.y<e.s||e.y>H*.9) e.vy*=-1, e.y=Math.max(e.s,Math.min(H*.9,e.y));
-      g.save(); g.translate(e.x+e.s/2,e.y-e.s/2); g.rotate(Math.sin(t*3+e.p)*.35); g.scale(1+kick*.3,1+kick*.3);
-      g.font=`${e.s}px "Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(e.ch,0,0); g.restore(); }
-    g.globalAlpha=1; drawn=true;
-  }
-  function loop(now){
-    if(P.hidden){ raf=0; return; }
-    raf=requestAnimationFrame(loop);
-    if(now-last<30) return;                       /* בערך 30 פריימים בשנייה, קל למחשב */
-    const dt=Math.min(.06,(now-last)/1000); last=now;
-    const on=document.body.classList.contains('is-playing') && !still;
-    if(on){ t+=dt*.5; frame(dt*.5); } else if(!drawn){ t=t||2.1; for(let i=0;i<3;i++) firework(); frame(.25); nextFw=t; }
-  }
-  const go=()=>{ if(!P.hidden){ size(); if(!raf) raf=requestAnimationFrame(loop); } };
-  new MutationObserver(go).observe(P,{attributes:true,attributeFilter:['hidden']});
-  addEventListener('resize',()=>setTimeout(go,150));
-}
-</script>
-
 <script id="partyx-dj">
 { /* DJ בפרופורציה של אדם: ראש, צוואר, כתפיים, ידיים */
   const d=document.querySelector('#party .pz-dj .dj-body');
@@ -2592,43 +2479,58 @@ f(); renderSides(); syncNow();
       <path d="M760 396 C760 336 840 336 840 396" fill="none" ${R} stroke-width="7" stroke-linecap="round"/>
       <rect x="752" y="382" width="17" height="34" rx="8" fill="#000" ${R} stroke-width="2.5"/>
       <rect x="831" y="382" width="17" height="34" rx="8" fill="#000" ${R} stroke-width="2.5"/>
-      ${limb('M732 494 L668 560 L624 602',27)}
+      <g class="dj-arm" style="transform-origin:732px 494px">${limb('M732 494 L668 560 L624 602',27)}</g>
       ${limb('M868 494 L930 500 L852 418',27)}
       <circle cx="800" cy="536" r="31" fill="none" class="dj-logo-ring" ${R}/><image class="dj-logo" href="https://s3-symbol-logo.tradingview.com/intel--big.svg" x="772" y="508" width="56" height="56" style="clip-path:circle(50%)"/></g>`;
   }
 }
 </script>
 <style id="herox-css">
-  /* באנר ה-DJ: מסגרת גבוהה יותר, DJ בפרופורציה, תנועה רגועה */
+  /* באנר ה-DJ נראה ונע כמו מצב המסיבה */
   @media (min-width:1100px), (min-width:1000px) and (pointer:fine){
     .hero{--cw:500px}
     .pin .hero{min-height:204px}
     body.yt-on .pin .hero{min-height:0}
   }
-  .is-playing .pin .hero{box-shadow:0 0 18px rgba(255,46,136,.4)}
-  .club .c-dj,.club .c-booth{transform-origin:300px 170px;transform-box:view-box;transform:scale(1.1)}
-  .club svg g[transform^="translate("]:nth-of-type(3n+1) g{stroke:#d9609f;fill:#d9609f}
-  .club svg g[transform^="translate("]:nth-of-type(3n+2) g{stroke:#5cc4dc;fill:#5cc4dc}
-  .club svg g[transform^="translate("]:nth-of-type(3n) g{stroke:#a98bff;fill:#a98bff}
+  .pin .hero{background:radial-gradient(34% 110% at 30% 75%,color-mix(in srgb,var(--t3) 34%,transparent),transparent 70%) padding-box,
+    radial-gradient(60% 130% at 32% 55%,color-mix(in srgb,var(--t2) 34%,transparent),transparent 75%) padding-box,
+    linear-gradient(#05020b,#05020b) padding-box,var(--neon) border-box}
+  .club{--beat:.484s}
+  .club svg>.c-booth,.club svg>g[opacity=".9"],.club svg>.c-strobe,.club svg>ellipse{display:none}
+  .club svg>g[transform^="translate("] g{stroke:#06040c!important;fill:#06040c!important}
+  .club svg>g[transform^="translate("]{filter:drop-shadow(0 0 1px color-mix(in srgb,var(--t1) 90%,#fff)) drop-shadow(0 0 6px color-mix(in srgb,var(--t2) 75%,transparent))}
+  .club .px-fan{mix-blend-mode:screen;transform-origin:300px 150px;animation:pxfan 7s ease-in-out infinite alternate}
+  .club .px-fan line{stroke-width:1.4;opacity:.75}
+  @keyframes pxfan{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  .club .px-ball{transform-box:fill-box;transform-origin:50% 0;animation:pxswing 7s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--t1) 55%,#fff))}
+  @keyframes pxswing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+  .club .px-specks circle{animation:pztw 2.2s ease-in-out infinite alternate}
+  .club .px-mini .dj-body{filter:drop-shadow(0 0 1.1px color-mix(in srgb,var(--t2) 60%,#fff)) drop-shadow(0 0 7px color-mix(in srgb,var(--t3) 55%,transparent))}
+  .club .px-mini .rim{stroke-width:5;opacity:.85}
+  .club .px-crowd{animation:pzbob calc(var(--beat)*2) ease-in-out infinite alternate;fill:#020104;filter:drop-shadow(0 -1px 2px color-mix(in srgb,var(--t3) 80%,transparent))}
+  body:not(.is-playing) .club *{animation-play-state:paused!important}
+  @media (prefers-reduced-motion:reduce){.club *{animation:none!important}}
 </style>
 <script id="herox-js">
-{ /* DJ בפרופורציה של אדם: ראש, צוואר, כתפיים, ידיים על העמדה ועל האוזנייה */
-  const dj=document.querySelector('.club .c-dj');
-  if(dj){
-    const R='url(#rim)', F='#2a1458';
-    const bob='<animateTransform attributeName="transform" type="translate" values="0 0;0 1.8;0 0" dur="0.938s" repeatCount="indefinite"/>';
-    const limb=p=>`<path d="${p}" fill="none" stroke="${R}" stroke-width="10.4"/><path d="${p}" fill="none" stroke="${F}" stroke-width="8"/>`;
-    dj.innerHTML=`<g>${bob}
-      <path d="M284 126 L277 93 C275 83 283 80 293 79 L307 79 C317 80 325 83 323 93 L316 126 Z" fill="${F}" stroke="${R}" stroke-width="1.4"/>
-      <rect x="295.5" y="70" width="9" height="11" rx="3" fill="${F}" stroke="${R}" stroke-width="1"/>
-      <ellipse cx="300" cy="61" rx="10.5" ry="12.5" fill="${F}" stroke="${R}" stroke-width="1.4"/>
-      <path d="M288 61 C288 43 312 43 312 61" fill="none" stroke="${R}" stroke-width="2.6"/>
-      <rect x="285.5" y="57" width="5.5" height="10.5" rx="2.7" fill="#07030f" stroke="${R}" stroke-width="1.2"/>
-      <rect x="309" y="57" width="5.5" height="10.5" rx="2.7" fill="#07030f" stroke="${R}" stroke-width="1.2"/>
-      ${limb('M280 86 L268 107 L259 118')}
-      ${limb('M320 86 L338 91 L314 68')}
-      <image href="https://s3-symbol-logo.tradingview.com/intel--big.svg" x="290" y="89" width="20" height="20" style="clip-path:circle(50%)"/>
-    </g>`;
+{ const svg=document.querySelector('.club svg'), party=document.querySelector('#party .pz-dj');
+  if(svg && party){
+    const NS='http://www.w3.org/2000/svg', C=['#ff2e88','#22e3ff','#ffc15a','#a98bff','#3df5c0','#ff4f5a','#5c8bff'];
+    const el=(html)=>{ const t=document.createElementNS(NS,'svg'); t.innerHTML=html; return t.firstElementChild; };
+    let fan='<g class="px-fan">'; for(let i=0;i<13;i++) fan+=`<line x1="300" y1="150" x2="${300+(i-6)*78}" y2="-30" stroke="${C[i%C.length]}"/>`; fan+='</g>';
+    const ball=(x,n)=>{ let g=''; for(let k=-14;k<=14;k+=5) g+=`<path d="M${x-17} ${34+k}H${x+17}M${x+k} 17V51" />`;
+      return `<g class="px-ball"><path d="M${x} -10V18" stroke="#aab" stroke-width="1"/><clipPath id="pxb${n}"><circle cx="${x}" cy="34" r="16"/></clipPath><circle cx="${x}" cy="34" r="16" fill="#6d6488"/><g clip-path="url(#pxb${n})"><g stroke="#0b0716" stroke-width="1" fill="none">${g}</g><rect x="${x-10}" y="24" width="4" height="4" fill="#fff"/><rect x="${x+5}" y="34" width="4" height="4" fill="#22e3ff"/><rect x="${x-5}" y="39" width="4" height="4" fill="#ff2e88"/><rect x="${x}" y="29" width="4" height="4" fill="#ffc15a"/></g></g>`; };
+    let sp='<g class="px-specks">'; for(let i=0;i<46;i++) sp+=`<circle cx="${(i*137)%640}" cy="${(i*71)%150}" r="${1+(i%3)*.5}" fill="${C[i%C.length]}" style="animation-delay:${-(i%11)*.2}s"/>`; sp+='</g>';
+    const beams=svg.querySelector('.c-beams'), dj=svg.querySelector('.c-dj');
+    [el(fan),el(sp),el(ball(150,1)),el(ball(455,2))].forEach(n=>svg.insertBefore(n,dj));
+    /* ה-DJ והעמדה מועתקים ממצב המסיבה */
+    const mini=document.createElementNS(NS,'g'); mini.setAttribute('class','pz-dj px-mini');
+    mini.setAttribute('transform','translate(300 122) scale(.29) translate(-800 -626)');
+    mini.innerHTML=party.innerHTML; mini.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    dj.innerHTML=''; dj.append(mini);
+    let crowd='<g class="px-crowd">'; for(let i=0;i<30;i++){ const x=i*22+((i*13)%9), y=168+((i*7)%6); crowd+=`<circle cx="${x}" cy="${y}" r="6"/><ellipse cx="${x}" cy="${y+13}" rx="11" ry="9"/>`; } crowd+='</g>';
+    svg.append(el(crowd));
+    const leds=document.getElementById('pzLeds');
+    if(leds){ const fill=()=>{ const g=mini.querySelector('.jogs'); if(leds.childElementCount && g && !mini.querySelector('.px-leds')){ const c=leds.cloneNode(true); c.removeAttribute('id'); c.setAttribute('class','px-leds'); mini.append(c); } }; fill(); setTimeout(fill,1500); }
   }
 }
 </script>
@@ -2645,18 +2547,6 @@ f(); renderSides(); syncNow();
 </style>
 <script id="toplogo-js">
 { const l=document.querySelector('header .logo'), lt=document.querySelector('.lt'); if(l&&lt) lt.prepend(l); }
-</script>
-<script id="slow-js">
-{ /* הכל בבאנר ובמסיבה זז בחצי מהירות */
-  const roots=[document.querySelector('.pin'), document.getElementById('party')].filter(Boolean);
-  const smil=root=>root.querySelectorAll('animate:not([data-slow]),animateTransform:not([data-slow])').forEach(a=>{
-    a.setAttribute('data-slow','1');
-    for(const k of ['dur','begin']){ const v=parseFloat(a.getAttribute(k)); if(v) a.setAttribute(k,(v*2).toFixed(3)+'s'); }
-  });
-  roots.forEach(r=>{ smil(r); new MutationObserver(()=>smil(r)).observe(r,{childList:true,subtree:true}); });
-  const css=()=>document.getAnimations().forEach(a=>{ const el=a.effect&&a.effect.target; if(el && a.playbackRate!==.5 && roots.some(r=>r.contains(el))) a.playbackRate=.5; });
-  document.addEventListener('animationstart',css,true); setInterval(css,400); css();
-}
 </script>
 </body>
 
