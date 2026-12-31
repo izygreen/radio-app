@@ -2567,11 +2567,17 @@ f(); renderSides(); syncNow();
   .fx u{position:absolute;top:3px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:fxbulb calc(var(--beat)*4) ease-in-out infinite alternate}
   @keyframes fxbulb{from{opacity:.55}to{opacity:1}}
   .club{overflow:hidden}
+  /* אימוג'ים שעפים ברקע, מאחורי ה-DJ והרקדנים */
+  .fx s{position:absolute;top:0;height:100%;width:0;text-decoration:none;animation:fxfly linear infinite}
+  @keyframes fxfly{0%{transform:translate(0,104%)}50%{transform:translate(18px,45%)}100%{transform:translate(-8px,-18%)}}
+  .fx.fly b{opacity:.9}
   .club svg{position:relative;z-index:1}
   .club .fx{z-index:2}
   .pz-cam>.fx{z-index:3}
+  .club .fx.fly{z-index:0}
+  .pz-cam>.fx.fly{z-index:auto}
   body:not(.is-playing) .fx *{animation-play-state:paused!important}
-  @media (max-width:700px){.fx b{font-size:13px!important}.fx u{display:none}.pz-cam>.fx b{margin-top:20vh}}
+  @media (max-width:700px){.fx b{font-size:13px!important}.fx u{display:none}.pz-cam>.fx:not(.fly) b{margin-top:20vh}}
   @media (prefers-reduced-motion:reduce){.fx *{animation:none!important}}
 </style>
 <script id="fx-js">
@@ -2581,10 +2587,16 @@ f(); renderSides(); syncNow();
     for(let k=0;k<bulbs;k++) h+=`<u style="left:${(k+.5)*100/bulbs}%;--c:${C[k%C.length]};animation-delay:${-(k%4)*.5}s"></u>`;
     emojis.forEach(([e,x,y,s],i)=>h+=`<b style="left:${x}%;top:${y}%;font-size:${s};animation-delay:${-i*.37}s">${e}</b>`);
     d.innerHTML=h; host.append(d); };
+  const E=['🎉','🎵','🎸','🥳','🎶','😎','🎷','✨','🎧','🎊','🕺','⚡'];
+  const fly=(host,before,n,size)=>{ if(!host) return; const d=document.createElement('div'); d.className='fx fly'; let h='';
+    for(let i=0;i<n;i++){ const sec=6+(i*7%5); h+=`<s style="left:${3+(i*94/n)}%;animation-duration:${sec}s;animation-delay:${-((i*5)%n)*sec/n}s"><b style="top:0;font-size:${size(i)}">${E[i%E.length]}</b></s>`; }
+    d.innerHTML=h; host.insertBefore(d,before||host.firstChild); };
+  const club=document.querySelector('.club'); fly(club,null,14,i=>(15+i%3*3)+'px');
+  const cam=document.querySelector('#party .pz-cam'); fly(cam,cam&&cam.querySelector('.pz-dj'),24,i=>(3+i%3*.8)+'vh');
   /* באנר: האימוג'ים בצדדים ולמעלה, לא על ה-DJ ולא על הטקסט */
-  add(document.querySelector('.club'),[['🎉',3,10,'24px'],['🎵',13,36,'19px'],['🎧',22,6,'21px'],['✨',52,5,'19px'],['🕺',66,22,'23px'],['🎶',60,3,'20px'],['🥳',76,40,'21px'],['🎊',73,7,'23px'],['⚡',6,48,'19px'],['🔥',84,58,'19px']],[8,26,44,62,80],0);
+  add(document.querySelector('.club'),[['🎉',3,10,'24px'],['🎵',13,36,'19px'],['🎧',22,6,'21px'],['✨',52,5,'19px'],['🕺',66,22,'23px'],['🎶',60,3,'20px'],['🥳',76,40,'21px'],['🎊',73,7,'23px'],['⚡',6,48,'19px'],['🔥',84,58,'19px'],['🎸',33,3,'21px'],['😎',17,16,'20px'],['🎷',88,22,'21px']],[8,26,44,62,80],0);
   /* מצב מסיבה: בין הקופסאות בצדדים לבין ה-DJ */
-  add(document.querySelector('#party .pz-cam'),[['🎉',24,14,'5vh'],['🎵',30,34,'4vh'],['🎧',26,54,'4.5vh'],['🕺',33,12,'5vh'],['✨',21,40,'4vh'],['🎊',71,13,'5vh'],['🎶',66,32,'4vh'],['🥳',70,48,'5vh'],['⚡',65,11,'4.5vh'],['🔥',68,55,'4.5vh'],['✨',74,21,'4vh'],['🎤',31,62,'4vh']],[12,28,42,58,72,88],28);
+  add(document.querySelector('#party .pz-cam'),[['🎉',24,14,'5vh'],['🎵',30,34,'4vh'],['🎧',26,54,'4.5vh'],['🕺',33,12,'5vh'],['✨',21,40,'4vh'],['🎊',71,13,'5vh'],['🎶',66,32,'4vh'],['🥳',70,48,'5vh'],['⚡',65,11,'4.5vh'],['🔥',68,55,'4.5vh'],['✨',74,21,'4vh'],['🎤',31,62,'4vh'],['🎸',19,66,'4.5vh'],['😎',36,24,'4.5vh'],['🎷',63,58,'4.5vh']],[12,28,42,58,72,88],28);
 }
 </script>
 </body>
