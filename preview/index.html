@@ -2285,6 +2285,17 @@ f(); renderSides(); syncNow();
   .fx-note{position:absolute;bottom:-24px;font:900 22px/1 Rubik,Arial,sans-serif;color:var(--c);text-shadow:0 0 10px var(--c);opacity:0}
   .is-playing .fx-note{animation:fxNote var(--d) linear var(--w) infinite}
   @keyframes fxNote{0%{transform:translate(0,0) rotate(-12deg);opacity:0}12%{opacity:1}50%{transform:translate(14px,-95px) rotate(14deg)}85%{opacity:.8}100%{transform:translate(-8px,-190px) rotate(-10deg);opacity:0}}
+  /* stage lights: lamps with cones, and a running row of bulbs */
+  .fx-spot{position:absolute;top:8px;width:0;height:0}
+  .fx-spot::before{content:"";position:absolute;left:-55px;top:8px;width:110px;height:190px;transform-origin:50% 0;transform:rotate(var(--a));
+    clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(180deg,var(--c),transparent 85%);opacity:.22;mix-blend-mode:screen}
+  .fx-spot::after{content:"";position:absolute;left:-10px;top:0;width:20px;height:13px;border-radius:5px 5px 10px 10px;background:linear-gradient(#3a2a66,#140a2e);border-bottom:4px solid var(--c);box-shadow:0 6px 14px var(--c)}
+  .is-playing .fx-spot::before{opacity:.7;animation:fxSpot var(--d) ease-in-out infinite alternate}
+  @keyframes fxSpot{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+  .fx-bulbs{position:absolute;left:8px;right:8px;top:0;height:7px;display:flex;justify-content:space-between}
+  .fx-bulbs i{width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.35}
+  .is-playing .fx-bulbs i{animation:fxChase .9s linear var(--w) infinite}
+  @keyframes fxChase{0%,30%{opacity:1;box-shadow:0 0 9px 2px var(--c)}55%,100%{opacity:.25;box-shadow:none}}
   /* 3. record: tone arm, or a ring of light bars */
   .fx-arm{position:absolute;left:72%;top:0;width:44%;height:74%;z-index:3;overflow:visible;pointer-events:none}
   .fx-arm .a{transform-origin:40px 10px;transform:rotate(-4deg);transition:transform .9s cubic-bezier(.4,0,.2,1)}
@@ -2307,6 +2318,8 @@ f(); renderSides(); syncNow();
   const club=document.querySelector('.club');
   if(club){ const back=el('fx-back'); back.setAttribute('aria-hidden','true');
     [['4%','#22e3ff','8deg','52deg','2.4s'],['12%','#a98bff','-6deg','38deg','3.1s'],['88%','#ffc15a','6deg','-38deg','2.8s'],['96%','#ff4fa0','-8deg','-52deg','2.2s']].forEach(([x,c,a,b,d])=>back.appendChild(el('fx-laser',`left:${x};--c:${c};--a:${a};--b:${b};--d:${d}`)));
+    [['13%','#22e3ff','-28deg','14deg','2.6s'],['32%','#ff4fa0','-16deg','24deg','3.4s'],['68%','#ffc15a','18deg','-22deg','3s'],['87%','#a98bff','28deg','-14deg','2.3s']].forEach(([x,c,a,b,d])=>back.appendChild(el('fx-spot',`left:${x};--c:${c};--a:${a};--b:${b};--d:${d}`)));
+    const bulbs=el('fx-bulbs'); for(let i=0;i<24;i++){ const b=document.createElement('i'); b.style.cssText=`--c:${['#22e3ff','#ff5aa3','#ffc15a','#a98bff'][i%4]};--w:-${(i%6)*.15}s`; bulbs.appendChild(b); } back.appendChild(bulbs);
     back.appendChild(el('fx-ball'));
     ['♪','♫','♬','♪','♫','♪','♬'].forEach((n,i)=>{ const s=el('fx-note',`left:${6+i*14}%;--c:${['#22e3ff','#ff5aa3','#ffc15a','#a98bff'][i%4]};--d:${3+(i%3)*.7}s;--w:${(i*.55)%3}s`); s.textContent=n; back.appendChild(s); });
     club.prepend(back); }
