@@ -2134,10 +2134,53 @@ f(); renderSides(); syncNow();
     if(ready)player.loadVideoById(s.id); else if(window.YT?.Player)makePlayer(); else loadApi();
     mark(); isPlaying=true; paint();
   }
-  /* השיר הבא: באקראי מבין הנצפים ביותר בתוצאות שכבר נטענו (בלי חיפוש נוסף), ורק שיר אחר */
-  function next(auto){
-    if(!active)return;
+  /* השיר הבא: באקראי מבין הנצפים ביותר בתוצאות, ורק שיר אחר. נגמרו? מביאים עוד, כדי ש„הבא” לא ייעצר */
+  const NOTMUSIC=/ראיון|אקורדים|שיעור|קריוקי|פלייבק|karaoke|instrumental|reaction|tutorial|interview/i;
+  const isMix=x=>long(x.l)||/מחרוזת|אוסף|megamix|full album|playlist|non.?stop|שעה של|שעתיים/i.test(x.t);
+  function candidates(){
     const c=popular(items,played,query);
+    if(c.length||!now||!isMix(now))return c;
+    /* מי שמאזין למחרוזות או לאוספים ארוכים ממשיך לאוסף אחר */
+    return items.filter(x=>isMix(x)&&!NOTMUSIC.test(x.t)&&!played.some(p=>p.id===x.id)).slice(0,8);
+  }
+  /* שם הזמר של השיר שמתנגן: מהערוץ הרשמי שלו, ואם אין כזה, מתחילת הכותרת */
+  function artistOf(s){
+    if(!s)return '';
+    const OFF=/\s*[-–|]?\s*(topic|הערוץ הרשמי|ערוץ רשמי|official( (artist )?channel)?|vevo)\s*$/i;
+    if(OFF.test(s.c))return s.c.replace(OFF,'').trim();
+    const m=/^([^-–|]{2,40}?)\s*[-–]\s+\S/.exec(s.t.replace(/^[^\p{L}\p{N}]+/u,''));
+    return m?m[1].trim():'';
+  }
+  let extending=false; const tried=new Set();
+  async function extend(){
+    const mine=seq;
+    /* 1) העמוד הבא של אותו חיפוש */
+    if(nextToken){
+      const p=await fetchPage(query,nextToken); if(mine!==seq)return;
+      nextToken=p.next; items.push(...p.list.filter(x=>!items.some(y=>y.id===x.id))); showMore();
+      if(candidates().length)return;
+    }
+    /* 2) עוד שירים של אותו זמר */
+    const a=artistOf(now);
+    if(!a||a===query||tried.has(a))return;
+    tried.add(a);
+    const p=await fetchPage(a,''); if(mine!==seq||!p.list.length)return;
+    ++seq; query=a; items=p.list; shown=0; nextToken=p.next;
+    $('ytList').textContent=''; $('ytMsg').hidden=true; $('ytResT').textContent='עוד שירים: „'+a+'”';
+    $('ytMusicT').textContent='לכל השירים: „'+a+'” ב\u2011YouTube Music';
+    $('ytMusic').href='https://music.youtube.com/search?q='+encodeURIComponent(a);
+    showMore();
+  }
+  async function next(auto){
+    if(!active||extending)return;
+    let c=candidates();
+    if(!c.length){
+      const was=now; extending=true; if(auto)playing(false); toast('מחפשים עוד שירים…');
+      try{await extend()}catch(e){/* אין חיפוש כרגע */}
+      extending=false;
+      if(!active||now!==was)return; /* בינתיים בחרו שיר אחר או חזרו לרדיו */
+      c=candidates();
+    }
     if(!c.length){ if(auto)playing(false); toast('אין בתוצאות עוד שיר אחר. חפשו זמר או שיר נוסף'); return }
     const s=c[Math.floor(Math.random()*c.length)];
     while(items.indexOf(s)>=shown&&shown<items.length)showMore();
