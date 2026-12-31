@@ -2785,6 +2785,10 @@ f(); renderSides(); syncNow();
   #vibes .vd{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c);
     animation:vbDot var(--d) cubic-bezier(.3,.6,.5,1) var(--dl) infinite alternate}
   #vibes .ve{position:absolute;top:4px;font-size:20px;line-height:1;animation:vbHop .52s ease-in-out var(--dl) infinite alternate}
+  /* כשהמקום נמוך: פחות צפוף */
+  #vibes.low .vd{display:none}
+  #vibes.low .ve{font-size:15px;top:2px}
+  #vibes.low .vb{top:48%;bottom:4px}
   @keyframes vbBar{from{transform:scaleY(.18)}to{transform:scaleY(var(--top))}}
   @keyframes vbDot{from{transform:translateY(0);opacity:.55}to{transform:translateY(-14px);opacity:1}}
   @keyframes vbHop{from{transform:translateY(5px) rotate(-10deg)}to{transform:translateY(-3px) rotate(10deg)}}
@@ -2813,6 +2817,7 @@ f(); renderSides(); syncNow();
     const w=Math.min(edge-pad-18, 400), h=bottom-top-4;
     if(!(w>=150 && h>=54)){ box.hidden=true; return; }
     Object.assign(box.style,{left:pad+'px',top:(top+2)+'px',width:Math.floor(w)+'px',height:Math.floor(h)+'px'});
+    box.classList.toggle('low', h<76);
     box.hidden=false;
   }
   let pending=false; const later=()=>{ if(pending) return; pending=true; requestAnimationFrame(()=>{ pending=false; place(); }); };
