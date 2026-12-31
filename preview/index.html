@@ -2220,8 +2220,9 @@ f(); renderSides(); syncNow();
   const set=v=>{ v=Math.round(Math.max(0,Math.min(1,v))*100)/100; if(a.muted&&v>0&&mute) mute.click(); a.volume=v; g('vol').value=v; try{localStorage.setItem('vol',JSON.stringify(v));}catch(e){} };
   /* the screen can be zoomed by the page, so measure both ends in the same units as the pointer */
   const at=e=>{ const r=track.getBoundingClientRect(); return Math.max(0,Math.min(1,(r.bottom-e.clientY)/r.height)); };
-  box.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; e.preventDefault(); box.classList.add('drag'); box.setPointerCapture(e.pointerId); set(at(e)); });
-  box.addEventListener('pointermove',e=>{ if(box.classList.contains('drag')) set(at(e)); const v=at(e); ghost.style.bottom=(v*100)+'%'; ghost.firstChild.textContent=Math.round(v*100); box.classList.toggle('hover',!e.target.closest('button')&&Math.abs(v-a.volume)>.04); });
+  const near=e=>{ const r=track.getBoundingClientRect(); return e.clientY>=r.top-14&&e.clientY<=r.bottom+14; };
+  box.addEventListener('pointerdown',e=>{ if(e.target.closest('button')||!near(e)) return; e.preventDefault(); box.classList.add('drag'); box.setPointerCapture(e.pointerId); set(at(e)); });
+  box.addEventListener('pointermove',e=>{ if(box.classList.contains('drag')) set(at(e)); const v=at(e); ghost.style.bottom=(v*100)+'%'; ghost.firstChild.textContent=Math.round(v*100); box.classList.toggle('hover',!e.target.closest('button')&&near(e)&&Math.abs(v-a.volume)>.04); });
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>box.addEventListener(n,()=>box.classList.remove('drag')));
   box.addEventListener('pointerleave',()=>box.classList.remove('hover'));
   box.addEventListener('wheel',e=>{ e.preventDefault(); if(e.deltaY) set(a.volume+(e.deltaY<0?.05:-.05)); },{passive:false});
@@ -2229,6 +2230,41 @@ f(); renderSides(); syncNow();
   bm.onclick=()=>{ if(mute) mute.click(); draw(); };
   bt.onclick=()=>{ if(meet) meet.click(); };
   a.addEventListener('volumechange',draw); if(meet) meet.addEventListener('click',()=>setTimeout(draw,0)); draw();
+}
+</script>
+<style id="nobar-css">
+  /* computer screens: no bottom player, its buttons live in the left volume bar */
+  @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
+    body{padding-bottom:20px}
+    .player{display:none}
+    .side-r,.bvol{bottom:18px}
+    .side-l{bottom:86px}
+    .toast{bottom:40px}
+    .bv-nav{display:flex;flex-direction:column;align-items:center;gap:8px;width:74px;flex:none;padding-top:11px;border-top:1px solid rgba(255,255,255,.16)}
+    .bv-nav button{border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff;flex:none}
+    .bv-play{width:68px;height:68px;border:0;background:linear-gradient(135deg,#22e3ff,#5fb8ff);box-shadow:0 0 20px rgba(34,227,255,.65)}
+    .bv-play svg{width:34px;height:34px;fill:currentColor}
+    .bv-skip{display:flex;gap:6px;direction:rtl}
+    .bv-skip button{width:36px;height:36px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
+    .bv-skip button:hover{background:rgba(255,255,255,.22)}
+    .bv-skip svg{width:20px;height:20px;fill:currentColor}
+    .now .seek{width:100%;margin-top:0;flex:none}
+  }
+</style>
+<script id="nobar-js">
+{ const g=id=>document.getElementById(id), box=g('bvol'), prev=g('prev'), play=g('play'), next=g('next');
+  const nav=document.createElement('div'); nav.className='bv-nav';
+  nav.innerHTML='<button type="button" class="bv-play" aria-label="נגן/השהה"></button><div class="bv-skip"><button type="button" aria-label="תחנה קודמת"></button><button type="button" aria-label="תחנה הבאה"></button></div>';
+  box.appendChild(nav);
+  const [bplay,bprev,bnext]=nav.querySelectorAll('button');
+  /* press the original buttons, so radio, podcasts and songs behave as before */
+  bplay.onclick=()=>play.click(); bprev.onclick=()=>prev.click(); bnext.onclick=()=>next.click();
+  const copy=()=>{ bplay.innerHTML=play.innerHTML; bprev.innerHTML=prev.innerHTML; bnext.innerHTML=next.innerHTML; };
+  new MutationObserver(copy).observe(play,{childList:true,subtree:true,attributes:true}); copy();
+  /* podcast position controls move next to the now-playing disc */
+  const seek=document.querySelector('#player .seek'), home=seek.parentNode, mq=matchMedia('(min-width:1400px), (min-width:1000px) and (pointer:fine)');
+  const place=()=>{ if(mq.matches) g('sSub').after(seek); else home.appendChild(seek); };
+  mq.addEventListener('change',place); place();
 }
 </script>
 </body>
