@@ -1101,8 +1101,8 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='gems'){
     title.textContent = 'יחידי סגולה';
-    note.textContent = 'תחנות מערביות נדירות ואיכותיות, שאנשי מוזיקה בכל העולם מאזינים להן.';
-    load(async()=>(await lists()).gems, false);
+    note.textContent = 'תחנות מוזיקה בעברית ובאנגלית: קודם ישראליות, אחריהן מהעולם.';
+    load(async()=>{ const L=await lists(); const il=['cf46c74f','e8c19fc3','80d7414f','b5b9d7ed','e77ab056','d60c0b3d','82333dc7'].map(p=>L.il_all.find(s=>String(s.id).startsWith(p))).filter(Boolean); return il.concat(L.gems.filter(s=>!['ES','CH'].includes(s.country))); }, false);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
     note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במסך המועדפים, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
