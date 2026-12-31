@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: סדר חדש · גלים רדיו</title>
+<title>הדמיה: מועדפים גדולים ומסיבה · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 
@@ -765,7 +765,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="חפשו תחנה או סגנון…" autocomplete="off"></label>
     <button class="carbtn partyb" id="partyOpen" aria-label="מצב מסיבה"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 13l-7 8M12 13l7 8M12 13V21"/><circle cx="12" cy="9" r="3"/><path d="M5.5 4.5a9 9 0 0 1 13 0" opacity=".6"/></svg><span>מצב מסיבה</span></button>
-    <button class="carbtn" id="carOpen">🚗 רכב</button>
+    <button class="carbtn" id="carOpen">מועדפים</button>
   </div>
   <nav id="tabs">
     <button data-tab="il" class="on">🇮🇱 ישראל</button>
@@ -1387,7 +1387,7 @@ async function carMode(on){
     try{ await document.documentElement.requestFullscreen?.(); }catch(e){}
   } else {
     try{ wake?.release(); wake=null; }catch(e){}
-    if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    if (document.fullscreenElement && !window.fsByButton) document.exitFullscreen().catch(()=>{});
   }
 }
 $('carOpen').onclick = ()=>carMode(true);
@@ -1649,7 +1649,7 @@ f(); renderSides(); syncNow();
   }
   function close(){
     P.hidden = true; document.body.classList.remove('party-open');
-    try{ if (document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+    try{ if (document.fullscreenElement && !window.fsByButton) document.exitFullscreen(); }catch(e){}
     try{ wl && wl.release(); }catch(e){} wl = null;
   }
   /* keep the big title clear of the side boxes on any screen */
@@ -2358,10 +2358,9 @@ f(); renderSides(); syncNow();
     b.innerHTML=svg(on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+`<span class="tx">${on?'יציאה ממסך מלא':'מסך מלא'}</span>`;
     b.setAttribute('aria-label', on?'יציאה ממסך מלא':'מסך מלא'); };
   /* מסך מלא שהופעל מהכפתור נשאר גם אחרי סגירת מצב מסיבה או מסך המועדפים */
-  let own=false; const exit=document.exitFullscreen?.bind(document);
-  if (exit) document.exitFullscreen=()=> own ? Promise.resolve() : exit();
-  b.onclick=()=>{ if(document.fullscreenElement){ own=false; exit().catch(()=>{}); } else { own=true; root.requestFullscreen().catch(()=>{ own=false; }); } };
-  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) own=false; draw(); });
+  window.fsByButton=false;
+  b.onclick=()=>{ if(document.fullscreenElement){ window.fsByButton=false; document.exitFullscreen().catch(()=>{}); } else { window.fsByButton=true; root.requestFullscreen().catch(()=>{ window.fsByButton=false; }); } };
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) window.fsByButton=false; draw(); });
   draw();
 }
 </script>
@@ -2402,6 +2401,163 @@ f(); renderSides(); syncNow();
       if(!a.muted){ muted=true; mute.click(); }     /* משתיקים כדי שהמיקרופון לא ישמע את הרדיו */
     };
   }
+}
+</script>
+<style id="favbig-css">
+  /* מועדפים: תחנות גדולות שרואים מרחוק */
+  .car.big.show{grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "favs favs" "now ctrls";gap:12px 24px}
+  .car.big .car-top{gap:16px}
+  .car.big .car-fh{font-size:28px;align-self:center;justify-content:center;gap:14px}
+  .car.big .car-favs{gap:14px;grid-template-columns:repeat(2,1fr);align-content:center}
+  .car.big .car-favs button{min-height:0;height:100%;min-width:0;overflow:hidden;padding:10px;gap:8px;border-width:2px;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2)}
+  .car.big .car-favs button.playing{border:6px solid var(--pink);background:rgba(255,61,139,.28);box-shadow:inset 0 0 40px rgba(255,61,139,.45)}
+  .car.big .car-favs .ico{width:var(--logo,96px);height:var(--logo,96px);border-radius:14%;font-size:calc(var(--logo,96px) * .36);overflow:hidden}
+  .car.big .car-favs .ico img{width:100%;height:100%;object-fit:contain}
+  .car.big .car-favs .ico svg{width:100%;height:100%}
+  .car.big .car-favs span{font-size:var(--fs,20px);font-weight:900;line-height:1.15;white-space:normal;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+  .car.big .car-favs .num{font-size:20px}
+  .car.big .car-now .ico{width:72px;height:72px}
+  .car.big .car-name{font-size:28px;-webkit-line-clamp:1}
+  .car.big .car-ctrls{align-self:center}
+  .car.big .car-ctrls .cbtn{width:72px;height:72px}
+  .car.big .car-ctrls .cbtn.big{width:92px;height:92px}
+  @media (orientation:portrait){
+    .car.big.show{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top" "favs" "now" "ctrls"}
+    .car.big .car-fh{font-size:18px;flex-direction:column;align-items:center;gap:0}
+    .car.big .car-favs{align-content:start}
+    .car.big .car-name{font-size:20px}
+  }
+</style>
+<script id="favbig-js">
+{
+  const g=id=>document.getElementById(id), car=g('car'), box=g('carFavs');
+  car.classList.add('big');
+  car.querySelector('.car-top').insertBefore(car.querySelector('.car-fh'), g('clock'));
+  const fit=()=>{
+    const n=box.children.length, W=box.clientWidth-4, H=box.clientHeight-8, gap=14;
+    if(!n || W<=0 || H<=0) return;
+    let cols=2, w=(W-gap)/2, h=w*1.05;
+    if (innerWidth>innerHeight){
+      let best=0;
+      for(let c=1;c<=Math.min(n,8);c++){ const r=Math.ceil(n/c), cw=(W-gap*(c-1))/c, ch=(H-gap*(r-1))/r, s=Math.min(cw*.85, ch*.68); if(s>best){ best=s; cols=c; w=cw; h=ch; } }
+      /* הרבה מאוד תחנות: שומרים על גודל קריא וגוללים */
+      if (h<190){ cols=Math.max(2,Math.floor((W+gap)/(260+gap))); w=(W-gap*(cols-1))/cols; h=Math.max(190,(H-gap)/2); }
+    }
+    const fs=Math.round(Math.max(18, Math.min(52, h*.11, w*.1)));
+    box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+    box.style.gridAutoRows=Math.floor(h)+'px';
+    box.style.setProperty('--fs', fs+'px');
+    box.style.setProperty('--logo', Math.floor(Math.max(64, Math.min(w*.8, h-fs*2.3-34)))+'px');
+  };
+  /* להדמיה בלבד: משלימים עד 8 תחנות לדוגמה, בלי לשמור אותן */
+  const draw=renderCarFavs;
+  renderCarFavs=function(){
+    const saved=favs, fill=shown.filter(s=>s.kind!=='ep' && !saved.some(f=>f.id===s.id));
+    favs=saved.concat(fill.slice(0, Math.max(0, 8-saved.length)));
+    try{ draw(); } finally{ favs=saved; }
+    requestAnimationFrame(fit);
+  };
+  addEventListener('resize',()=>requestAnimationFrame(fit));
+  /* ?fav=1 פותח ישר את המסך */
+  if (new URLSearchParams(location.search).has('fav')){
+    const t=setInterval(()=>{ if(shown.length){ clearInterval(t); carMode(true); } },300);
+  }
+}
+</script>
+<style id="partyx-css">
+  /* מצב מסיבה: הרבה יותר חיים */
+  #party .pz-fan{animation:none;opacity:.95}
+  #party .pz-fan line{stroke-width:2.6;opacity:.95}
+  #party .pz-beams i{opacity:.34}
+  .px{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #party .pz-dance{animation:pxjump var(--beat) ease-in-out infinite}
+  @keyframes pxjump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+  #party .pz-dj .dj-body{animation:pxdj var(--beat) ease-in-out infinite;transform-origin:800px 640px;transform-box:view-box}
+  @keyframes pxdj{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-16px) rotate(-3deg)}75%{transform:translateY(-10px) rotate(3deg)}}
+  #party .pz-dj .rim{stroke:#ff5aa3;stroke-width:3}
+  #pzDance>g:nth-child(6n+1) g{stroke:#ff2e88;fill:#ff2e88}
+  #pzDance>g:nth-child(6n+2) g{stroke:#22e3ff;fill:#22e3ff}
+  #pzDance>g:nth-child(6n+3) g{stroke:#ffc15a;fill:#ffc15a}
+  #pzDance>g:nth-child(6n+4) g{stroke:#3df5c0;fill:#3df5c0}
+  #pzDance>g:nth-child(6n+5) g{stroke:#a98bff;fill:#a98bff}
+  #pzDance>g:nth-child(6n) g{stroke:#ff4f5a;fill:#ff4f5a}
+  #party .pz-team{animation:pxtitle var(--beat) ease-out infinite;filter:drop-shadow(0 0 18px #ff2e88)}
+  @keyframes pxtitle{0%{transform:scale(1.05)}60%,100%{transform:scale(1)}}
+  body:not(.is-playing) #party .pz-dance,body:not(.is-playing) #party .pz-dj .dj-body,body:not(.is-playing) #party .pz-team{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){#party .pz-dance,#party .pz-dj .dj-body,#party .pz-team{animation:none}}
+</style>
+<script id="partyx-js">
+{
+  const P=document.getElementById('party'), cam=P.querySelector('.pz-cam');
+  const mk=before=>{ const c=document.createElement('canvas'); c.className='px'; cam.insertBefore(c,before); return c; };
+  const back=mk(cam.querySelector('.pz-balls')), mid=mk(cam.querySelector('.pz-fog')), front=mk(null);
+  const C=['#ff2e88','#22e3ff','#ffc15a','#a98bff','#3df5c0','#ff4f5a','#5c8bff'], BEAT=.484, rnd=Math.random;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,t=0,last=0,raf=0,conf=[],fire=[],notes=[],nextFw=0,drawn=false;
+  const size=()=>{ W=cam.clientWidth; H=cam.clientHeight; [back,mid,front].forEach(c=>{c.width=W;c.height=H;}); drawn=false;
+    conf=Array.from({length:Math.round(W/6)},()=>({x:rnd()*W,y:rnd()*H,v:60+rnd()*120,a:rnd()*7,s:5+rnd()*7,c:C[rnd()*C.length|0]}));
+    notes=Array.from({length:18},(_,i)=>({x:rnd()*W,y:rnd()*H,v:40+rnd()*60,s:22+rnd()*30,c:C[i%C.length],ch:'♪♫♬'[i%3],p:rnd()*7})); };
+  const firework=()=>{ const x=W*(.08+rnd()*.84), y=H*(.08+rnd()*.34), c=C[rnd()*C.length|0];
+    for(let i=0;i<46;i++){ const a=i/46*6.283, v=(90+rnd()*110)*H/800; fire.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c}); } };
+  function frame(dt){
+    const beat=Math.floor(t/BEAT), ph=(t/BEAT)%1, kick=Math.exp(-ph*4);
+    let g=back.getContext('2d'); g.clearRect(0,0,W,H);
+    /* קרני צבע מסתובבות מאחורי ה-DJ */
+    const cx=W/2, cy=H*.58, R=Math.hypot(W,H);
+    for(let i=0;i<18;i++){ const a=i/18*6.283+t*.18; g.fillStyle=C[(i+beat)%C.length]; g.globalAlpha=.07+kick*.06;
+      g.beginPath(); g.moveTo(cx,cy); g.arc(cx,cy,R,a,a+.13); g.fill(); }
+    /* קיר אקולייזר ענק */
+    const n=44, bw=W/n;
+    for(let i=0;i<n;i++){ const v=.25+.45*Math.abs(Math.sin(t*3.1+i*.55)*Math.cos(t*1.7+i*.21))+kick*.3*Math.abs(Math.sin(i*2.3+beat));
+      const h=H*.5*Math.min(1,v); g.fillStyle=`hsl(${(i*8+t*60)%360} 100% 60%)`;
+      for(let y=0;y<h;y+=16){ g.globalAlpha=.22+.45*(y/h); g.fillRect(i*bw+2,H*.72-y-12,bw-4,11); } }
+    /* רצפת ריקודים מוארת */
+    const top=H*.72, rows=6, cols=14;
+    for(let r=0;r<rows;r++){ const y0=top+(H-top)*Math.pow(r/rows,1.4), y1=top+(H-top)*Math.pow((r+1)/rows,1.4);
+      const w0=W*(.75+1.1*r/rows), w1=W*(.75+1.1*(r+1)/rows);
+      for(let c=0;c<cols;c++){ const k=(c*7+r*3+beat*5)%C.length, lit=(c+r+beat)%3===0;
+        g.fillStyle=C[k]; g.globalAlpha=lit?.55+kick*.35:.13; g.beginPath();
+        g.moveTo(cx-w0/2+c*w0/cols+2,y0+1); g.lineTo(cx-w0/2+(c+1)*w0/cols-2,y0+1);
+        g.lineTo(cx-w1/2+(c+1)*w1/cols-2,y1-1); g.lineTo(cx-w1/2+c*w1/cols+2,y1-1); g.fill(); } }
+    g.globalAlpha=1;
+    /* אקולייזר על עמדת ה-DJ, כמו במסך הראשי */
+    g=mid.getContext('2d'); g.clearRect(0,0,W,H);
+    const s=Math.max(W/1600,H/900), X=v=>W/2+(v-800)*s, Y=v=>H-(900-v)*s;
+    for(let i=0;i<30;i++){ const h=12+70*Math.abs(Math.sin(t*5+i*.7))*(.45+kick*.55); g.fillStyle=C[(i+beat)%C.length];
+      g.fillRect(X(505+i*20),Y(766-h),14*s,h*s); }
+    /* רמקולים פועמים בצדדים */
+    for(const side of [330,1270]){ g.fillStyle='#08060f'; g.fillRect(X(side-70),Y(470),140*s,230*s);
+      for(const [yy,r] of [[520,28],[620,52]]){ g.strokeStyle=C[(beat+(side>800?3:0))%C.length]; g.lineWidth=(4+kick*5)*s;
+        g.beginPath(); g.arc(X(side),Y(yy),r*s*(1+kick*.18),0,6.283); g.stroke(); } }
+    /* קונפטי, זיקוקים, תווים ועמודי אש */
+    g=front.getContext('2d'); g.clearRect(0,0,W,H);
+    for(const p of conf){ p.y+=p.v*dt; p.a+=dt*5; p.x+=Math.sin(p.a)*30*dt; if(p.y>H){ p.y=-10; p.x=rnd()*W; }
+      g.fillStyle=p.c; g.fillRect(p.x,p.y,p.s*Math.abs(Math.cos(p.a))+1,p.s*.55); }
+    if(t>nextFw){ firework(); if(rnd()<.45) firework(); nextFw=t+BEAT*2; }
+    fire=fire.filter(p=>p.l>0);
+    g.globalCompositeOperation='lighter';
+    for(const p of fire){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=60*dt; p.vx*=.985; p.l-=dt*.75;
+      g.globalAlpha=Math.max(0,p.l); g.fillStyle=p.c; g.beginPath(); g.arc(p.x,p.y,3.4,0,6.283); g.fill();
+      g.fillRect(p.x-p.vx*.05,p.y-p.vy*.05,2,2); }
+    if(beat%8<2){ const hh=H*.55*(1-ph*.6);
+      for(const x of [W*.09,W*.91]){ for(let i=0;i<34;i++){ const f=rnd(); g.globalAlpha=(1-f)*.5; g.fillStyle=f<.3?'#ffe9a0':f<.65?'#ff9a2e':'#ff2e6e';
+        g.beginPath(); g.arc(x+(rnd()-.5)*(20+f*90), H*.92-f*hh, 6+(1-f)*16, 0, 6.283); g.fill(); } } }
+    g.globalCompositeOperation='source-over';
+    for(const q of notes){ q.y-=q.v*dt; if(q.y<-30){ q.y=H+20; q.x=rnd()*W; }
+      g.globalAlpha=.9; g.fillStyle=q.c; g.font=`900 ${q.s*(1+kick*.25)}px Rubik,Arial`; g.fillText(q.ch,q.x+Math.sin(t*2+q.p)*24,q.y); }
+    g.globalAlpha=1; drawn=true;
+  }
+  function loop(now){
+    if(P.hidden){ raf=0; return; }
+    raf=requestAnimationFrame(loop);
+    if(now-last<30) return;                       /* בערך 30 פריימים בשנייה, קל למחשב */
+    const dt=Math.min(.06,(now-last)/1000); last=now;
+    const on=document.body.classList.contains('is-playing') && !still;
+    if(on){ t+=dt; frame(dt); } else if(!drawn){ t=t||2.1; for(let i=0;i<3;i++) firework(); frame(.25); nextFw=t; }
+  }
+  const go=()=>{ if(!P.hidden){ size(); if(!raf) raf=requestAnimationFrame(loop); } };
+  new MutationObserver(go).observe(P,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',()=>setTimeout(go,150));
 }
 </script>
 </body>
