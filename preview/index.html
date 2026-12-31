@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: ווליום גדול · גלים רדיו</title>
+<title>הדמיה: סדר חדש · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 
@@ -1101,7 +1101,7 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
-    note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במצב רכב, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
+    note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במסך המועדפים, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
     render(favs);
   }
 }
@@ -2298,22 +2298,13 @@ f(); renderSides(); syncNow();
   .fx-bulbs i{width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.35}
   .is-playing .fx-bulbs i{animation:fxChase .9s linear var(--w) infinite}
   @keyframes fxChase{0%,30%{opacity:1;box-shadow:0 0 9px 2px var(--c)}55%,100%{opacity:.25;box-shadow:none}}
-  /* 3. record: tone arm, or a ring of light bars */
-  .fx-arm{position:absolute;left:72%;top:0;width:44%;height:74%;z-index:3;overflow:visible;pointer-events:none}
-  .fx-arm .a{transform-origin:40px 10px;transform:rotate(-18deg);transition:transform .9s cubic-bezier(.4,0,.2,1)}
-  .is-playing .fx-arm .a{transform:rotate(5deg)}
-  .is-playing .fx-arm .b{transform-origin:40px 10px;animation:fxTrack 1.9s ease-in-out .9s infinite}
-  @keyframes fxTrack{50%{transform:rotate(1.4deg)}}
-  .fx-ring{position:absolute;inset:-12px;pointer-events:none;display:none}
+  /* 3. record: a ring of light bars */
+  .fx-ring{position:absolute;inset:-12px;pointer-events:none}
   .fx-ring i{position:absolute;left:50%;top:0;width:4px;height:50%;margin-left:-2px;transform-origin:50% 100%;transform:rotate(var(--r))}
   .fx-ring i::after{content:"";position:absolute;left:0;bottom:calc(100% - 9px);width:4px;height:5px;border-radius:2px;background:var(--c);box-shadow:0 0 6px var(--c)}
   .is-playing .fx-ring i::after{animation:fxBar var(--d) ease-in-out var(--w) infinite alternate}
   @keyframes fxBar{to{height:13px}}
-  .bigdisc.ring .fx-ring{display:block}.bigdisc.ring .fx-arm{display:none}
-  .fx-pick{margin-top:6px;display:flex;gap:6px;flex:none;align-items:center;font-size:11px;color:var(--muted);direction:rtl}
-  .fx-pick button{font:700 12px Rubik,sans-serif;color:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer;background:transparent}
-  .fx-pick button.on{background:#fff;color:#1a0b2e}
-  @media (prefers-reduced-motion:reduce){.fx-back *,.fx-arm *,.fx-ring i::after{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){.fx-back *,.fx-ring i::after{animation:none!important}}
 </style>
 <script id="fx-js">
 { const el=(c,st)=>{const d=document.createElement('div');d.className=c;if(st)d.style.cssText=st;return d};
@@ -2327,16 +2318,49 @@ f(); renderSides(); syncNow();
     club.prepend(back); }
   const disc=document.querySelector('.bigdisc');
   if(disc){
-    disc.insertAdjacentHTML('beforeend','<svg class="fx-arm" viewBox="0 0 60 100" aria-hidden="true"><g class="a"><g class="b"><path d="M40 10 L40 62 L30 82" fill="none" stroke="#e8e6ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="78" width="14" height="20" rx="3" transform="rotate(27 28 88)" fill="#ff2e88" stroke="#fff" stroke-width="2"/><rect x="34" y="0" width="12" height="8" rx="2" fill="#a98bff"/></g></g><circle cx="40" cy="10" r="8" fill="#2a1a55" stroke="#22e3ff" stroke-width="3"/></svg>');
     const ring=el('fx-ring'), N=40, cols=['#22e3ff','#a98bff','#ff5aa3','#ffc15a'];
     for(let i=0;i<N;i++){ const b=document.createElement('i'); b.style.cssText=`--r:${i*360/N}deg;--c:${cols[Math.floor(i/N*cols.length)]};--d:${.28+((i*7)%9)*.05}s;--w:-${((i*13)%11)*.06}s`; ring.appendChild(b); }
     disc.appendChild(ring);
-    /* mock only: switch between the two record ideas */
-    const pick=el('fx-pick'); pick.innerHTML='להדמיה:<button type="button" class="on">1 זרוע</button><button type="button">2 טבעת אור</button>';
-    disc.after(pick); const [b1,b2]=pick.querySelectorAll('button');
-    const set=r=>{ disc.classList.toggle('ring',r); b1.classList.toggle('on',!r); b2.classList.toggle('on',r); };
-    b1.onclick=()=>set(false); b2.onclick=()=>set(true);
   }
+}
+</script>
+<style id="layout-css">
+  /* סדר חדש: DJ, Line team, YouTube, ואז חיפוש ולשוניות */
+  .pin .hero,.pin .ytp,.pin .lt{margin:0 0 10px}
+  .pin .ytrow{margin:0}
+  main header{position:static;padding:0;margin:0 0 16px;background:none;backdrop-filter:none}
+  main header .top,main header nav{max-width:none}
+  .topb{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:none}
+  .topb svg{width:18px;height:18px;flex:none}
+  #fsBtn[hidden]{display:none}
+  @media (max-width:560px){.topb .tx{display:none}.carbtn.topb{padding:11px 12px}main header .top{gap:8px}}
+  @media (max-width:420px){main header .logo b{display:none}}
+</style>
+<script id="layout-js">
+{
+  const g=id=>document.getElementById(id), pin=document.querySelector('.pin'), head=document.querySelector('header');
+  pin.append(...[g('ytP'), g('hero'), pin.querySelector('.lt'), g('ytRow')].filter(Boolean));
+  (g('ytRes')||pin).after(head);
+
+  const svg=(d,fill)=>`<svg viewBox="0 0 24 24" fill="${fill||'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const fav=g('carOpen');
+  fav.classList.add('topb');
+  fav.setAttribute('aria-label','מועדפים');
+  fav.innerHTML=svg('M12 20s-8-4.7-8-11a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 20 9c0 6.3-8 11-8 11z','currentColor')+'<span class="tx">מועדפים</span>';
+
+  const b=document.createElement('button'), root=document.documentElement;
+  b.type='button'; b.id='fsBtn'; b.className='carbtn partyb topb';
+  fav.after(b);
+  b.hidden=!(document.fullscreenEnabled && root.requestFullscreen);
+  const draw=()=>{ const on=!!document.fullscreenElement;
+    b.innerHTML=svg(on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+`<span class="tx">${on?'יציאה ממסך מלא':'מסך מלא'}</span>`;
+    b.setAttribute('aria-label', on?'יציאה ממסך מלא':'מסך מלא'); };
+  /* מסך מלא שהופעל מהכפתור נשאר גם אחרי סגירת מצב מסיבה או מסך המועדפים */
+  let own=false; const exit=document.exitFullscreen?.bind(document);
+  if (exit) document.exitFullscreen=()=> own ? Promise.resolve() : exit();
+  b.onclick=()=>{ if(document.fullscreenElement){ own=false; exit().catch(()=>{}); } else { own=true; root.requestFullscreen().catch(()=>{ own=false; }); } };
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) own=false; draw(); });
+  draw();
 }
 </script>
 </body>
