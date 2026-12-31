@@ -2784,7 +2784,7 @@ f(); renderSides(); syncNow();
       set(v){ if(wide.matches && known[v]===true) this.crossOrigin='anonymous'; else this.removeAttribute('crossorigin'); desc.set.call(this,v); }});
 
     const busy=new Set();
-    async function probe(url){
+    const loProbe=async url=>{
       if(!wide.matches || url in known || busy.has(url) || !/^https:/.test(url)) return;
       busy.add(url); const c=new AbortController(), t=setTimeout(()=>c.abort(),5000);
       try{ const r=await fetch(url,{mode:'cors',cache:'no-store',signal:c.signal}); known[url]=r.ok; save(); }
@@ -2792,7 +2792,7 @@ f(); renderSides(); syncNow();
       clearTimeout(t); c.abort(); busy.delete(url);
       if(known[url] && a.getAttribute('src')===url && wantPlay && !userPause && current && current.kind!=='ep'){
         a.src=url; a.play().catch(e=>{ if(e.name!=='AbortError') onFail(); }); }
-    }
+    };
     /* אם טעינה במצב הזה נכשלת, קודם מנסים רגיל */
     const fail=onFail; let plainUntil=0;
     onFail=function(){
@@ -2808,7 +2808,7 @@ f(); renderSides(); syncNow();
     let ctx=null, an=null, node=null, data=null, last=0, heard=0;
     const peak=new Array(N).fill(80), lvl=new Array(N).fill(0);
     const drop=()=>{ if(node){ node.disconnect(); node=null; } heard=0; box.classList.remove('live'); };
-    function hook(){
+    const loHook=()=>{
       drop();
       const src=a.getAttribute('src')||a.currentSrc||'';
       if(!wide.matches || !(a.hasAttribute('crossorigin') || src.startsWith('blob:'))) return;
@@ -2819,12 +2819,12 @@ f(); renderSides(); syncNow();
         const go=()=>{ if(!stream.getAudioTracks().length) return; if(node) node.disconnect(); node=ctx.createMediaStreamSource(stream); node.connect(an); };
         go(); stream.onaddtrack=go;
       }catch(e){ drop(); }
-    }
-    a.addEventListener('loadstart',()=>{ drop(); if(current && a.getAttribute('src')===current.url && !a.hasAttribute('crossorigin')) probe(current.url); });
-    a.addEventListener('playing',hook);
+    };
+    a.addEventListener('loadstart',()=>{ drop(); if(current && a.getAttribute('src')===current.url && !a.hasAttribute('crossorigin')) loProbe(current.url); });
+    a.addEventListener('playing',loHook);
     document.addEventListener('pointerdown',()=>{ if(ctx) ctx.resume(); });
-    function tick(t){
-      requestAnimationFrame(tick);
+    const loTick=t=>{
+      requestAnimationFrame(loTick);
       if(!node || t-last<33) return; last=t;
       if(a.paused){ box.classList.remove('live'); return; }
       an.getByteFrequencyData(data); let any=0;
@@ -2837,12 +2837,12 @@ f(); renderSides(); syncNow();
       }
       if(any>0) heard=t;
       box.classList.toggle('live', heard>0 && t-heard<3000);
-    }
-    requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(loTick);
   }
 }
 </script>
-<script>if(location.search.includes('dbg'))setTimeout(()=>{const d=document.createElement('div');d.style='position:fixed;bottom:0;right:0;left:0;z-index:9999;background:#fff;color:#000;font:13px monospace;direction:ltr';const q=[...document.querySelectorAll('.lo')];const r=document.getElementById('bvol').getBoundingClientRect();d.textContent='lo='+q.length+' '+q.map(x=>{const b=x.getBoundingClientRect(),i=x.firstElementChild,c=getComputedStyle(i),ib=i.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)+' '+getComputedStyle(x).display+' i:'+[ib.width,ib.height].map(Math.round)+' op='+c.opacity+' bg='+c.backgroundColor}).join(' | ')+' bvol='+[r.x,r.width].map(Math.round)+' ov='+getComputedStyle(document.getElementById('bvol')).overflow+' errs='+__errs.join(';');document.body.append(d)},4000)</script></body>
+<script>if(location.search.includes('dbg'))setInterval(()=>{let d=document.getElementById('dbgl');if(!d){d=document.createElement('div');d.id='dbgl';d.style='position:fixed;bottom:0;right:0;left:0;z-index:9999;background:#fff;color:#000;font:14px monospace;direction:ltr';document.body.append(d)}const a=document.getElementById('audio'),b=document.getElementById('bvol');let k='';try{k=localStorage.getItem('loCors')}catch(e){}d.textContent='lo='+document.querySelectorAll('.lo').length+' live='+b.classList.contains('live')+' cors='+a.hasAttribute('crossorigin')+' paused='+a.paused+' t='+a.currentTime.toFixed(1)+' known='+k+' errs='+__errs.join(';')},1000)</script></body>
 
 
 </html>
