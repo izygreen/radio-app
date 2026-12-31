@@ -1808,7 +1808,7 @@ f(); renderSides(); syncNow();
     document.querySelectorAll('.awake').forEach(el => {
       el.classList.toggle('on', on);
       const l = el.querySelector('.l'), sh = el.querySelector('.s');
-      if (l) l.textContent = on ? 'המסך לא ייכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
+      if (l) l.textContent = on ? 'המסך לא יכבה' : ('wakeLock' in navigator ? 'המסך עלול להיכבות' : 'הדפדפן לא תומך');
       if (sh) sh.textContent = on ? 'מסך ער' : 'מסך רגיל';
     }); };
   const keepAwake = async () => {
