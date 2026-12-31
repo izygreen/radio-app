@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: מסך מלא ותחנות · גלים רדיו</title>
+<title>הדמיה: מסך מלא, תחנות ורחבה · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 
@@ -2772,6 +2772,55 @@ f(); renderSides(); syncNow();
   }
 }
 </style>
+<style id="vibes-css">
+  /* רחבת ריקודים קטנה בשטח הריק שליד הכותרת (מסכי מחשב בלבד) */
+  #title,#note{width:fit-content}
+  #vibes{position:absolute;z-index:2;pointer-events:none;border-radius:20px;border:1.5px solid transparent;direction:ltr;
+    background:linear-gradient(180deg,rgba(29,15,69,.9),rgba(14,7,34,.9)) padding-box,var(--neon) border-box;box-shadow:0 0 22px rgba(123,77,255,.35)}
+  #vibes[hidden]{display:none}
+  #vibes .vb{position:absolute;left:12px;right:12px;bottom:6px;top:34%;display:flex;align-items:flex-end;gap:3px}
+  #vibes .vb i{flex:1;min-width:0;height:100%;border-radius:4px 4px 2px 2px;transform-origin:bottom;
+    background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 25%,transparent));box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent);
+    animation:vbBar var(--d) ease-in-out var(--dl) infinite alternate}
+  #vibes .vd{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c);
+    animation:vbDot var(--d) cubic-bezier(.3,.6,.5,1) var(--dl) infinite alternate}
+  #vibes .ve{position:absolute;top:4px;font-size:20px;line-height:1;animation:vbHop .52s ease-in-out var(--dl) infinite alternate}
+  @keyframes vbBar{from{transform:scaleY(.18)}to{transform:scaleY(var(--top))}}
+  @keyframes vbDot{from{transform:translateY(0);opacity:.55}to{transform:translateY(-14px);opacity:1}}
+  @keyframes vbHop{from{transform:translateY(5px) rotate(-10deg)}to{transform:translateY(-3px) rotate(10deg)}}
+  @media (prefers-reduced-motion:reduce){#vibes *{animation:none!important}}
+</style>
+<script id="vibes-js">
+(()=>{
+  const byId=id=>document.getElementById(id), hd=byId('title'), row=byId('chips'), txt=byId('note'), area=hd.closest('main');
+  const box=document.createElement('div'); box.id='vibes'; box.hidden=true; box.setAttribute('aria-hidden','true');
+  const cols=['#22e3ff','#5fb8ff','#7b4dff','#b44dff','#ff2e88','#ff6a5a','#ffc15a','#2ee59d'];
+  const rnd=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
+  let bars=''; for(let i=0;i<28;i++) bars+=`<i style="--c:${cols[i%8]};--d:${rnd(.38,.62)}s;--dl:-${rnd(0,1)}s;--top:${rnd(.45,1)}"></i>`;
+  let dots=''; for(let i=0;i<6;i++) dots+=`<span class="vd" style="--c:${cols[(i*3)%8]};left:${9+i*16}%;top:${i%2?38:48}%;--d:${rnd(.45,.65)}s;--dl:-${rnd(0,1)}s"></span>`;
+  const emo=['🎵','🕺','🎶','🥳','✨'].map((e,i)=>`<span class="ve" style="left:${7+i*20}%;--dl:-${(i*.21).toFixed(2)}s">${e}</span>`).join('');
+  box.innerHTML=`<div class="vb">${bars}</div>${dots}${emo}`;
+  area.appendChild(box);
+  function place(){
+    const head=hd.parentElement;
+    if(!matchMedia('(min-width:1000px) and (pointer:fine), (min-width:1400px)').matches){ box.hidden=true; return; }
+    /* הקצה השמאלי של הטקסט והכפתורים: הרחבה נכנסת רק למה שנשאר פנוי משמאלם */
+    let edge=Infinity;
+    [hd,txt].forEach(el=>{ if(el && el.offsetWidth) edge=Math.min(edge,el.offsetLeft); });
+    if(row && !row.hidden) [...row.children].forEach(c=>{ edge=Math.min(edge,c.offsetLeft); });
+    const pad=parseFloat(getComputedStyle(area).paddingLeft)||0;
+    const top=head.offsetTop, bottom=txt && txt.offsetHeight ? txt.offsetTop+txt.offsetHeight : head.offsetTop+head.offsetHeight;
+    const w=Math.min(edge-pad-18, 400), h=bottom-top-4;
+    if(!(w>=150 && h>=54)){ box.hidden=true; return; }
+    Object.assign(box.style,{left:pad+'px',top:(top+2)+'px',width:Math.floor(w)+'px',height:Math.floor(h)+'px'});
+    box.hidden=false;
+  }
+  let pending=false; const later=()=>{ if(pending) return; pending=true; requestAnimationFrame(()=>{ pending=false; place(); }); };
+  const mo=new MutationObserver(later); [hd,row,txt].forEach(el=>el && mo.observe(el,{childList:true,subtree:true,characterData:true,attributes:true}));
+  const ro=new ResizeObserver(later); [area,hd,txt,row].forEach(el=>el && ro.observe(el));
+  addEventListener('resize',later); later(); setTimeout(place,800);
+})();
+</script>
 </body>
 
 
