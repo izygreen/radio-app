@@ -2585,16 +2585,16 @@ f(); renderSides(); syncNow();
   if(d){
     const R='style="stroke:color-mix(in srgb,var(--t2) 70%,#fff)"', F='#1b0c38';
     const limb=(path,w)=>`<path d="${path}" fill="none" ${R} stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="${path}" fill="none" stroke="${F}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    d.innerHTML=`
+    d.innerHTML=`<g transform="translate(800 640) scale(.8) translate(-800 -640)">
       <path d="M742 640 L724 512 C718 480 742 466 776 462 L824 462 C858 466 882 480 876 512 L858 640 Z" fill="${F}" ${R} stroke-width="2.5"/>
       <rect x="785" y="432" width="30" height="36" rx="11" fill="${F}" ${R} stroke-width="2"/>
       <ellipse cx="800" cy="398" rx="36" ry="44" fill="${F}" ${R} stroke-width="2.5"/>
       <path d="M760 396 C760 336 840 336 840 396" fill="none" ${R} stroke-width="7" stroke-linecap="round"/>
       <rect x="752" y="382" width="17" height="34" rx="8" fill="#000" ${R} stroke-width="2.5"/>
       <rect x="831" y="382" width="17" height="34" rx="8" fill="#000" ${R} stroke-width="2.5"/>
-      ${limb('M732 494 L694 566 L650 604',27)}
+      ${limb('M732 494 L668 560 L624 602',27)}
       ${limb('M868 494 L930 500 L852 418',27)}
-      <circle cx="800" cy="536" r="31" fill="none" class="dj-logo-ring" ${R}/><image class="dj-logo" href="https://s3-symbol-logo.tradingview.com/intel--big.svg" x="772" y="508" width="56" height="56" style="clip-path:circle(50%)"/>`;
+      <circle cx="800" cy="536" r="31" fill="none" class="dj-logo-ring" ${R}/><image class="dj-logo" href="https://s3-symbol-logo.tradingview.com/intel--big.svg" x="772" y="508" width="56" height="56" style="clip-path:circle(50%)"/></g>`;
   }
 }
 </script>
