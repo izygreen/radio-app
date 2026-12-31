@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: גל צליל לפי המוזיקה · גלים רדיו</title>
+<title>הדמיה: הבא ב-YouTube וכפתורים גדולים · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
-
+<link rel="manifest" href="../new/manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -756,6 +756,7 @@ body:not(.is-playing) .party *{animation-play-state:paused!important}
     .lt .wx small{font-size:11px}
   }
 </style>
+<style id="ytnav-big">.ytbtns{flex-wrap:wrap}.ytbtns #ytPrev,.ytbtns #ytNext{font-size:19px;font-weight:800;padding:12px 20px;min-width:100px}</style>
 </head>
 <body>
 
@@ -1412,7 +1413,7 @@ document.addEventListener('keydown', e=>{
 });
 
 /* ---------- start ---------- */
-if ('serviceWorker' in navigator && location.protocol === 'https:') void 0 && navigator.serviceWorker.register('sw.js').catch(()=>{});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 setState('idle');
 const last = store.get('last', null);
 if (last){ current = last; document.body.classList.toggle('ep-mode', last.kind==='ep'); updateNow(); setState('paused'); }
@@ -2031,6 +2032,20 @@ f(); renderSides(); syncNow();
     list.forEach(x=>new Set(words(x.c)).forEach(w=>{ if(!NOISE.has(w))n.set(w,(n.get(w)||0)+1) }));
     return [...n].filter(e=>e[1]>=min).map(e=>e[0]);
   }
+  /* מה שחיפשו הוא שם זמר? אז המילים האלה לא מזהות שיר, גם כשהתוצאות מגיעות מהרבה ערוצים */
+  const queryWords=q=>words(q).filter(w=>!NOISE.has(w)&&!SMALL.has(w));
+  function artistsFor(list,q){
+    const art=artists(list), qw=queryWords(q);
+    const own=x=>{const c=words(x.c).filter(w=>!NOISE.has(w));return c.length>0&&c.every(w=>has(qw,w))&&qw.every(w=>has(c,w))};
+    if(qw.length&&list.some(own))art.push(...qw);
+    return art;
+  }
+  /* בחיפוש זמר שמות השירים בתוצאות שונים זה מזה. בחיפוש שיר, שם המבצע חוזר שוב ושוב */
+  function singerSearch(list,qw){
+    const T=list.map(x=>titleWords(x.t)).filter(t=>qw.every(w=>has(t,w))), n=new Map();
+    T.forEach(t=>new Set(t.filter(w=>!SMALL.has(w)&&!has(qw,w))).forEach(w=>n.set(w,(n.get(w)||0)+1)));
+    return T.length>=4&&Math.max(0,...n.values())<Math.max(3,T.length*.4);
+  }
   /* קרדיט למפיק או „מתוך המופע” אינם חלק משם השיר, אחרת כל שירי אותו מפיק נראים כאותו שיר */
   const bare=t=>String(t||'').replace(/[(\[][^()\[\]]*(\bprod\b|^\s*by\b|מתוך)[^()\[\]]*[)\]]/gi,' ').replace(/[(\[]\s*by\b[^()\[\]]*[)\]]/gi,' ').replace(/\bprod\b\.?\s*(by\b)?.*$/i,' ').replace(/\s[-–|]?\s*מתוך .*$/,' ');
   const titleWords=t=>words(bare(t)).filter(w=>!NOISE.has(w));
@@ -2043,8 +2058,7 @@ f(); renderSides(); syncNow();
   const NOTSONG=/מחרוזת|אוסף|ראיון|אקורדים|שיעור|קריוקי|פלייבק|שעה של|שעתיים|karaoke|instrumental|reaction|tutorial|interview|full album|playlist|non.?stop|megamix/i;
   const long=l=>{const a=String(l||'').split(':').map(Number);return a.length>2||a[0]>=9};
   /* המועמדים להמשך: שיר שלא חולק אף מילה מזהה עם שום שיר שכבר התנגן */
-  function fresh(list,played){
-    const art=artists(list);
+  function fresh(list,played,art=artists(list)){
     return list.filter(x=>{
       if(NOTSONG.test(x.t)||long(x.l))return false;
       const k=songKey(x,art);
@@ -2052,9 +2066,12 @@ f(); renderSides(); syncNow();
     });
   }
   /* מתוך המועמדים: 8 השירים הנצפים ביותר, גרסה אחת מכל שיר */
-  function popular(list,played){
-    const art=artists(list), top=[], keys=[];
-    for(const x of fresh(list,played).sort((a,b)=>(b.v||0)-(a.v||0))){
+  function popular(list,played,q=''){
+    let art=artistsFor(list,q), pool=fresh(list,played,art);
+    const qw=queryWords(q);
+    if(pool.length<3&&qw.length&&singerSearch(list,qw)){art=[...art,...qw];pool=fresh(list,played,art)}
+    const top=[], keys=[];
+    for(const x of pool.sort((a,b)=>(b.v||0)-(a.v||0))){
       const k=songKey(x,art);
       if(keys.some(o=>k.some(w=>has(o,w))))continue;
       keys.push(k); top.push(x); if(top.length===8)break;
@@ -2108,7 +2125,7 @@ f(); renderSides(); syncNow();
     if(!active){wasRadio=state==='playing'||state==='loading'||state==='reconnect';stopRadio();active=true}
     now=s;
     if(!back&&trail[trail.length-1]!==s)trail.push(s);
-    if(!played.some(p=>p.id===s.id)){const art=artists(items), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
+    if(!played.some(p=>p.id===s.id)){const art=artistsFor(items,query), k=songKey(s,art); played.push({id:s.id,key:k.length?k:titleWords(s.t)})}
     hero.hidden=true; ply.hidden=false; document.body.classList.add('yt-on'); document.body.classList.remove('ep-mode');
     $('ytName').textContent=s.t; $('ytCh').textContent=s.c;
     wanted=s.id;
@@ -2118,7 +2135,7 @@ f(); renderSides(); syncNow();
   /* השיר הבא: באקראי מבין הנצפים ביותר בתוצאות שכבר נטענו (בלי חיפוש נוסף), ורק שיר אחר */
   function next(auto){
     if(!active)return;
-    const c=popular(items,played);
+    const c=popular(items,played,query);
     if(!c.length){ if(auto)playing(false); toast('אין בתוצאות עוד שיר אחר. חפשו זמר או שיר נוסף'); return }
     const s=c[Math.floor(Math.random()*c.length)];
     while(items.indexOf(s)>=shown&&shown<items.length)showMore();
@@ -2250,10 +2267,14 @@ f(); renderSides(); syncNow();
     .bv-nav button{border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff;flex:none}
     .bv-play{width:68px;height:68px;border:0;background:linear-gradient(135deg,#22e3ff,#5fb8ff);box-shadow:0 0 20px rgba(34,227,255,.65)}
     .bv-play svg{width:34px;height:34px;fill:currentColor}
-    .bv-skip{display:flex;gap:6px;direction:rtl}
-    .bv-skip button{width:36px;height:36px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
+    .bv-skip{display:flex;flex-direction:column;gap:8px}
+    .bv-skip button{width:74px;height:62px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px!important;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
     .bv-skip button:hover{background:rgba(255,255,255,.22)}
-    .bv-skip svg{width:20px;height:20px;fill:currentColor}
+    .bv-skip svg{width:30px;height:30px;fill:currentColor}
+    .bv-skip button:first-child{order:2}
+    .bv-skip button::after{font:800 14px/1 Rubik,Arial,sans-serif}
+    .bv-skip button:first-child::after{content:'הקודם'}
+    .bv-skip button:last-child::after{content:'הבא'}
     .now .seek{width:100%;margin-top:0;flex:none}
   }
 </style>
@@ -2884,7 +2905,9 @@ f(); renderSides(); syncNow();
   }
 
   let last=0, mode='';
-  const setMode=m=>{ if(m===mode) return; if(mode==='live') bars.forEach(b=>b.style.transform=''); mode=m; };
+  /* לבדיקה בלבד: עם ?dbg בכתובת, שם הדף מראה באיזה מצב הגל */
+  const dbg=/[?&]dbg/.test(location.search);
+  const setMode=m=>{ if(m===mode) return; if(mode==='live') bars.forEach(b=>b.style.transform=''); mode=m; if(dbg) document.title='wave:'+m; };
   const tick=t=>{
     requestAnimationFrame(tick);
     if(t-last<33 || box.hidden) return; last=t;
