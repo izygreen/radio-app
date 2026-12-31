@@ -2610,8 +2610,7 @@ f(); renderSides(); syncNow();
   @media (min-width:1800px) and (min-height:900px){.pz-ui .pz-col-r .tv-party .tradingview-widget-container{zoom:1.55}}
 </style>
 <style id="meetpop-css">
-  /* כפתור ישיבה: גדול ובולט יותר, שלושה עיצובים לבחירה */
-  @property --meetA{syntax:'<angle>';initial-value:0deg;inherits:false}
+  /* כפתור ישיבה: גדול ובולט יותר, בזהב */
   body[data-meet] .bv-meet{width:82px;height:82px;font-size:17px;border-radius:24px}
   body[data-meet] .bv-meet svg{width:34px;height:34px}
   body[data-meet] .player .cbtn.meet{height:48px;font-size:15px}
@@ -2619,18 +2618,11 @@ f(); renderSides(); syncNow();
     body[data-meet] .pz-bar .pz-meet{height:56px;border-radius:28px;padding:0 24px 0 20px;font-size:20px;font-weight:800;gap:9px;align-items:center}
     body[data-meet] .pz-bar .pz-meet svg{width:28px;height:28px}
   }
-  /* 1: זהב פועם */
+  /* זהב פועם */
   body[data-meet="1"] :is(.bv-meet,.pz-bar .pz-meet,.player .cbtn.meet){background:linear-gradient(180deg,#ffe09a,#ffac1f);color:#1a0b2e;border:2px solid #fff2cf;animation:meetHalo 2.4s ease-out infinite}
   body[data-meet="1"] .pz-bar .pz-meet svg{stroke:#1a0b2e}
   @keyframes meetHalo{0%{box-shadow:0 0 14px rgba(255,193,90,.9),0 0 0 0 rgba(255,193,90,.85)}70%,100%{box-shadow:0 0 22px rgba(255,193,90,.9),0 0 0 13px rgba(255,193,90,0)}}
-  /* 2: מסגרת ניאון מסתובבת */
-  body[data-meet="2"] :is(.bv-meet,.pz-bar .pz-meet,.player .cbtn.meet){color:#fff;border:4px solid transparent;
-    background:linear-gradient(#14072c,#14072c) padding-box,conic-gradient(from var(--meetA),#22e3ff,#a98bff,#ff2e88,#ffc15a,#22e3ff) border-box;
-    box-shadow:0 0 20px rgba(34,227,255,.7),0 0 34px rgba(255,46,136,.5);animation:meetSpin 4s linear infinite}
-  @keyframes meetSpin{to{--meetA:360deg}}
-  /* 3: שלט אדום קבוע */
-  body[data-meet="3"] :is(.bv-meet,.pz-bar .pz-meet,.player .cbtn.meet){background:linear-gradient(180deg,#ff5a73,#d60f3c);color:#fff;border:2px solid #fff;box-shadow:0 0 24px rgba(255,61,90,.85);animation:none}
-  /* לחוץ (בישיבה): ירוק, זהה בכל העיצובים */
+  /* לחוץ (בישיבה): ירוק, כדי שיהיה ברור שזה פעיל */
   body[data-meet] :is(.bv-meet.on,.pz-bar .pz-meet.on,.pz-bar .pz-meet.on:hover,.player .cbtn.meet.on){background:#2ee59d;color:#04180f;border-color:#fff;animation:none;box-shadow:0 0 26px rgba(46,229,157,.9)}
   body[data-meet] .pz-bar .pz-meet.on svg{stroke:#04180f}
   body[data-meet] .bv-meet.on::after{content:"✓ פעיל";font:800 12px/1 Rubik,Arial,sans-serif}
@@ -2638,21 +2630,8 @@ f(); renderSides(); syncNow();
   body[data-meet] .bvol.meet .bv-num{color:#2ee59d;text-shadow:0 0 14px rgba(46,229,157,.8)}
   body[data-meet] .bvol.meet{box-shadow:0 0 30px rgba(46,229,157,.55)}
   @media (prefers-reduced-motion:reduce){body[data-meet] :is(.bv-meet,.pz-meet,.cbtn.meet){animation:none!important}}
-  /* מתג להדמיה בלבד */
-  .meetpick{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;gap:6px;align-items:center;direction:rtl;padding:8px 10px;border-radius:999px;background:#fff;color:#14072c;font:800 14px/1 Rubik,Arial,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.6)}
-  .meetpick button{border:2px solid #14072c;background:#fff;color:#14072c;border-radius:999px;padding:7px 11px;font:800 14px/1 Rubik,Arial,sans-serif;cursor:pointer}
-  .meetpick button[aria-pressed="true"]{background:#14072c;color:#fff}
-  @media (max-width:700px){.meetpick{right:6px;bottom:168px;top:auto;font-size:12px;padding:5px 7px;gap:4px}.meetpick button{font-size:12px;padding:5px 8px}}
 </style>
-<script id="meetpick-js">
-{ const box=document.createElement('div'); box.className='meetpick';
-  box.innerHTML='<span>ישיבה:</span><button type="button" data-v="1">1 זהב</button><button type="button" data-v="2">2 ניאון</button><button type="button" data-v="3">3 אדום</button>';
-  const set=v=>{ document.body.dataset.meet=v; box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); };
-  box.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-v]'); if(b) set(b.dataset.v); });
-  box.addEventListener('pointerdown',e=>e.stopPropagation());
-  document.body.append(box); set(new URLSearchParams(location.search).get('meet')||'1');
-}
-</script>
+<script id="meetgold-js">document.body.dataset.meet='1';</script>
 </body>
 
 
