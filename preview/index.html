@@ -2334,13 +2334,15 @@ f(); renderSides(); syncNow();
   .topb svg{width:18px;height:18px;flex:none}
   #fsBtn[hidden]{display:none}
   @media (max-width:560px){.topb .tx{display:none}.carbtn.topb{padding:11px 12px}main header .top{gap:8px}}
-  @media (max-width:420px){main header .logo b{display:none}}
+  @media (max-width:420px){main header .logo b{display:none}.ytrow{gap:6px}.ytmic{width:42px!important;height:42px!important}.ytrow .ytgo{padding-inline:12px}.ytrow .ytbox{padding:0 10px;gap:8px}}
+  @media (max-width:560px){#fsBtn{display:none}}
 </style>
 <script id="layout-js">
 {
   const g=id=>document.getElementById(id), pin=document.querySelector('.pin'), head=document.querySelector('header');
   pin.append(...[g('ytP'), g('hero'), pin.querySelector('.lt'), g('ytRow')].filter(Boolean));
   (g('ytRes')||pin).after(head);
+  if (g('ytq') && matchMedia('(max-width:420px)').matches) g('ytq').placeholder='שיר ב-YouTube';
 
   const svg=(d,fill)=>`<svg viewBox="0 0 24 24" fill="${fill||'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const fav=g('carOpen');
