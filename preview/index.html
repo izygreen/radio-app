@@ -2637,14 +2637,14 @@ f(); renderSides(); syncNow();
   .pin .lt .logo{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:3;direction:rtl;gap:9px}
   .pin .lt .logo b{display:inline;font-size:27px;color:#fff}
   @media (max-width:640px){
-    .pin .lt .logo{right:8px;top:8px;transform:none;gap:5px}
+    .pin .lt .logo{position:relative;right:auto;top:auto;transform:none;gap:6px;justify-content:center;margin:0 auto 3px}
     .pin .lt .logo-mark{width:27px;height:27px;border-radius:9px}
     .pin .lt .logo-mark svg{width:17px;height:17px}
     .pin .lt .logo b{font-size:16px}
   }
 </style>
 <script id="toplogo-js">
-{ const l=document.querySelector('header .logo'), lt=document.querySelector('.lt'); if(l&&lt) lt.append(l); }
+{ const l=document.querySelector('header .logo'), lt=document.querySelector('.lt'); if(l&&lt) lt.prepend(l); }
 </script>
 <script id="slow-js">
 { /* הכל בבאנר ובמסיבה זז בחצי מהירות */
