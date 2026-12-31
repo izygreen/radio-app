@@ -2403,6 +2403,198 @@ f(); renderSides(); syncNow();
   }
 }
 </script>
+<style id="favbig-css">
+  /* מועדפים: תחנות גדולות שרואים מרחוק */
+  .car.big.show{grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "favs favs" "now ctrls";gap:12px 24px}
+  .car.big .car-top{gap:16px}
+  .car.big .car-fh{font-size:28px;align-self:center;justify-content:center;gap:14px}
+  .car.big .car-favs{gap:14px;grid-template-columns:repeat(2,1fr);align-content:center}
+  .car.big .car-favs button{min-height:0;height:100%;min-width:0;overflow:hidden;padding:10px;gap:8px;border-width:2px;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2)}
+  .car.big .car-favs button.playing{border:6px solid var(--pink);background:rgba(255,61,139,.28);box-shadow:inset 0 0 40px rgba(255,61,139,.45)}
+  .car.big .car-favs .ico{width:var(--logo,96px);height:var(--logo,96px);border-radius:14%;font-size:calc(var(--logo,96px) * .36);overflow:hidden}
+  .car.big .car-favs .ico img{width:100%;height:100%;object-fit:contain}
+  .car.big .car-favs .ico svg{width:100%;height:100%}
+  /* לוגו לבן (כאן ב) נעלם על רקע לבן */
+  .ico img[src*="%D7%9C%D7%91%D7%9F"]{background:#14518c}
+  .car.big .car-favs span{font-size:var(--fs,20px);font-weight:900;line-height:1.15;white-space:normal;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+  .car.big .car-favs .num{font-size:20px}
+  .car.big .car-now .ico{width:72px;height:72px}
+  .car.big .car-name{font-size:28px;-webkit-line-clamp:1}
+  .car.big .car-ctrls{align-self:center}
+  .car.big .car-ctrls .cbtn{width:72px;height:72px}
+  .car.big .car-ctrls .cbtn.big{width:92px;height:92px}
+  @media (orientation:portrait){
+    .car.big.show{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top" "favs" "now" "ctrls"}
+    .car.big .car-fh{font-size:18px;flex-direction:column;align-items:center;gap:0}
+    .car.big .car-favs{align-content:start}
+    .car.big .car-name{font-size:20px}
+  }
+</style>
+<script id="favbig-js">
+{
+  const g=id=>document.getElementById(id), car=g('car'), box=g('carFavs');
+  car.classList.add('big');
+  car.querySelector('.car-top').insertBefore(car.querySelector('.car-fh'), g('clock'));
+  const fit=()=>{
+    const n=box.children.length, W=box.clientWidth-4, H=box.clientHeight-8, gap=14;
+    if(!n || W<=0 || H<=0) return;
+    let cols=2, w=(W-gap)/2, h=w*1.05;
+    if (innerWidth>innerHeight){
+      let best=0;
+      for(let c=1;c<=Math.min(n,8);c++){ const r=Math.ceil(n/c), cw=(W-gap*(c-1))/c, ch=(H-gap*(r-1))/r, s=Math.min(cw*.85, ch*.68); if(s>best){ best=s; cols=c; w=cw; h=ch; } }
+      /* הרבה מאוד תחנות: שומרים על גודל קריא וגוללים */
+      if (h<190){ cols=Math.max(2,Math.floor((W+gap)/(260+gap))); w=(W-gap*(cols-1))/cols; h=Math.max(190,(H-gap)/2); }
+    }
+    const fs=Math.round(Math.max(18, Math.min(52, h*.11, w*.1)));
+    box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+    box.style.gridAutoRows=Math.floor(h)+'px';
+    box.style.setProperty('--fs', fs+'px');
+    box.style.setProperty('--logo', Math.floor(Math.max(64, Math.min(w*.8, h-fs*2.3-34)))+'px');
+  };
+  const draw=renderCarFavs;
+  renderCarFavs=function(){ draw(); requestAnimationFrame(fit); };
+  addEventListener('resize',()=>requestAnimationFrame(fit));
+}
+</script>
+<script id="partyx-dj">
+{ /* DJ בפרופורציה של אדם: ראש, צוואר, כתפיים, ידיים */
+  const d=document.querySelector('#party .pz-dj .dj-body');
+  if(d){
+    const R='style="stroke:color-mix(in srgb,var(--t2) 70%,#fff)"', F='#1b0c38';
+    const limb=(path,w)=>`<path d="${path}" fill="none" ${R} stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="${path}" fill="none" stroke="${F}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    d.innerHTML=`<g transform="translate(800 640) scale(.8) translate(-800 -640)">
+      <path d="M742 640 L724 512 C718 480 742 466 776 462 L824 462 C858 466 882 480 876 512 L858 640 Z" fill="${F}" ${R} stroke-width="2.5"/>
+      <rect x="785" y="432" width="30" height="36" rx="11" fill="${F}" ${R} stroke-width="2"/>
+      <ellipse cx="800" cy="398" rx="36" ry="44" fill="${F}" ${R} stroke-width="2.5"/>
+      <path d="M760 396 C760 336 840 336 840 396" fill="none" ${R} stroke-width="7" stroke-linecap="round"/>
+      <rect x="752" y="382" width="17" height="34" rx="8" fill="#000" ${R} stroke-width="2.5"/>
+      <rect x="831" y="382" width="17" height="34" rx="8" fill="#000" ${R} stroke-width="2.5"/>
+      <g class="dj-arm" style="transform-origin:732px 494px">${limb('M732 494 L668 560 L624 602',27)}</g>
+      ${limb('M868 494 L930 500 L852 418',27)}
+      <circle cx="800" cy="536" r="31" fill="none" class="dj-logo-ring" ${R}/><image class="dj-logo" href="https://s3-symbol-logo.tradingview.com/intel--big.svg" x="772" y="508" width="56" height="56" style="clip-path:circle(50%)"/></g>`;
+  }
+}
+</script>
+<style id="herox-css">
+  /* באנר ה-DJ נראה ונע כמו מצב המסיבה */
+  @media (min-width:1100px), (min-width:1000px) and (pointer:fine){
+    .hero{--cw:500px}
+    .pin .hero{min-height:204px}
+    body.yt-on .pin .hero{min-height:0}
+  }
+  .pin .hero{background:radial-gradient(34% 110% at 30% 75%,color-mix(in srgb,var(--t3) 34%,transparent),transparent 70%) padding-box,
+    radial-gradient(60% 130% at 32% 55%,color-mix(in srgb,var(--t2) 34%,transparent),transparent 75%) padding-box,
+    linear-gradient(#05020b,#05020b) padding-box,var(--neon) border-box}
+  .club{--beat:.484s}
+  .club svg>.c-booth,.club svg>g[opacity=".9"],.club svg>.c-strobe,.club svg>ellipse{display:none}
+  .club svg>g[transform^="translate("] g{stroke:#06040c!important;fill:#06040c!important}
+  .club svg>g[transform^="translate("]{filter:drop-shadow(0 0 1px color-mix(in srgb,var(--t1) 90%,#fff)) drop-shadow(0 0 6px color-mix(in srgb,var(--t2) 75%,transparent))}
+  .club .px-fan{mix-blend-mode:screen;transform-origin:300px 150px;animation:pxfan 7s ease-in-out infinite alternate}
+  .club .px-fan line{stroke-width:1.4;opacity:.75}
+  @keyframes pxfan{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  .club .px-ball{transform-box:fill-box;transform-origin:50% 0;animation:pxswing 7s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--t1) 55%,#fff))}
+  @keyframes pxswing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+  .club .px-specks circle{animation:pztw 2.2s ease-in-out infinite alternate}
+  .club .px-mini .dj-body{filter:drop-shadow(0 0 1.1px color-mix(in srgb,var(--t2) 60%,#fff)) drop-shadow(0 0 7px color-mix(in srgb,var(--t3) 55%,transparent))}
+  .club .px-mini .rim{stroke-width:5;opacity:.85}
+  .club .px-crowd{animation:pzbob calc(var(--beat)*2) ease-in-out infinite alternate;fill:#020104;filter:drop-shadow(0 -1px 2px color-mix(in srgb,var(--t3) 80%,transparent))}
+  body:not(.is-playing) .club *{animation-play-state:paused!important}
+  @media (prefers-reduced-motion:reduce){.club *{animation:none!important}}
+</style>
+<script id="herox-js">
+{ const svg=document.querySelector('.club svg'), party=document.querySelector('#party .pz-dj');
+  if(svg && party){
+    const NS='http://www.w3.org/2000/svg', C=['#ff2e88','#22e3ff','#ffc15a','#a98bff','#3df5c0','#ff4f5a','#5c8bff'];
+    const el=(html)=>{ const t=document.createElementNS(NS,'svg'); t.innerHTML=html; return t.firstElementChild; };
+    let fan='<g class="px-fan">'; for(let i=0;i<13;i++) fan+=`<line x1="300" y1="150" x2="${300+(i-6)*78}" y2="-30" stroke="${C[i%C.length]}"/>`; fan+='</g>';
+    const ball=(x,n)=>{ let g=''; for(let k=-14;k<=14;k+=5) g+=`<path d="M${x-17} ${34+k}H${x+17}M${x+k} 17V51" />`;
+      return `<g class="px-ball"><path d="M${x} -10V18" stroke="#aab" stroke-width="1"/><clipPath id="pxb${n}"><circle cx="${x}" cy="34" r="16"/></clipPath><circle cx="${x}" cy="34" r="16" fill="#6d6488"/><g clip-path="url(#pxb${n})"><g stroke="#0b0716" stroke-width="1" fill="none">${g}</g><rect x="${x-10}" y="24" width="4" height="4" fill="#fff"/><rect x="${x+5}" y="34" width="4" height="4" fill="#22e3ff"/><rect x="${x-5}" y="39" width="4" height="4" fill="#ff2e88"/><rect x="${x}" y="29" width="4" height="4" fill="#ffc15a"/></g></g>`; };
+    let sp='<g class="px-specks">'; for(let i=0;i<46;i++) sp+=`<circle cx="${(i*137)%640}" cy="${(i*71)%150}" r="${1+(i%3)*.5}" fill="${C[i%C.length]}" style="animation-delay:${-(i%11)*.2}s"/>`; sp+='</g>';
+    const beams=svg.querySelector('.c-beams'), dj=svg.querySelector('.c-dj');
+    [el(fan),el(sp),el(ball(150,1)),el(ball(455,2))].forEach(n=>svg.insertBefore(n,dj));
+    /* עוד רקדנים: שורה אחורית קטנה ושורה קדמית בצדדים, בלי להסתיר את ה-DJ */
+    const who=[...svg.querySelectorAll(':scope>g[transform^="translate("]')];
+    const add=(x,y,s,i,before)=>{ const c=who[i%who.length].cloneNode(true); c.setAttribute('transform',`translate(${x} ${y}) scale(${s})`); svg.insertBefore(c,before); };
+    if(who.length){
+      [105,135,180,215,250,350,385,420,465,495,555,45].forEach((x,i)=>add(x,150+(i%3)*3,.68,i+2,dj));
+      [112,163,437,492,548,50].forEach((x,i)=>add(x,171,.86,i*5+1,who[0]));
+    }
+    /* ה-DJ והעמדה מועתקים ממצב המסיבה */
+    const mini=document.createElementNS(NS,'g'); mini.setAttribute('class','pz-dj px-mini');
+    mini.setAttribute('transform','translate(300 124) scale(.35) translate(-800 -626)');
+    mini.innerHTML=party.innerHTML; mini.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    dj.innerHTML=''; dj.append(mini);
+    let crowd='<g class="px-crowd">'; for(let i=0;i<30;i++){ const x=i*22+((i*13)%9), y=168+((i*7)%6); crowd+=`<circle cx="${x}" cy="${y}" r="6"/><ellipse cx="${x}" cy="${y+13}" rx="11" ry="9"/>`; } crowd+='</g>';
+    svg.append(el(crowd));
+    const leds=document.getElementById('pzLeds');
+    if(leds){ const fill=()=>{ const g=mini.querySelector('.jogs'); if(leds.childElementCount && g && !mini.querySelector('.px-leds')){ const c=leds.cloneNode(true); c.removeAttribute('id'); c.setAttribute('class','px-leds'); mini.append(c); } }; fill(); setTimeout(fill,1500); }
+  }
+}
+</script>
+<style id="toplogo-css">
+  /* הלוגו גלים חוזר ללמעלה, בתוך באנר Line Team */
+  .pin .lt .logo{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:3;direction:rtl;gap:9px}
+  .pin .lt .logo b{display:inline;font-size:27px;color:#fff}
+  @media (max-width:640px){
+    .pin .lt .logo{position:relative;right:auto;top:auto;transform:none;gap:6px;justify-content:center;margin:0 auto 3px}
+    .pin .lt .logo-mark{width:27px;height:27px;border-radius:9px}
+    .pin .lt .logo-mark svg{width:17px;height:17px}
+    .pin .lt .logo b{font-size:16px}
+  }
+</style>
+<script id="toplogo-js">
+{ const l=document.querySelector('header .logo'), lt=document.querySelector('.lt'); if(l&&lt) lt.prepend(l); }
+</script>
+<style id="fx-css">
+  /* עוד אורות ואימוג'ים, באותו קצב, בלי הבהובים מהירים */
+  .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;--beat:.484s}
+  .fx b{position:absolute;font-weight:400;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+    animation:fxfloat calc(var(--beat)*4) ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+  @keyframes fxfloat{from{transform:translateY(4px) rotate(-9deg)}to{transform:translateY(-6px) rotate(9deg) scale(1.1)}}
+  .fx i{position:absolute;top:-12%;width:22%;height:125%;margin-left:-11%;transform-origin:50% 0;mix-blend-mode:screen;
+    clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(var(--c),transparent 85%);opacity:.3;animation:fxsway 7s ease-in-out infinite alternate}
+  @keyframes fxsway{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+  .fx u{position:absolute;top:3px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:fxbulb calc(var(--beat)*4) ease-in-out infinite alternate}
+  @keyframes fxbulb{from{opacity:.55}to{opacity:1}}
+  .club{overflow:hidden}
+  /* אימוג'ים שעפים ברקע, מאחורי ה-DJ והרקדנים */
+  .fx s{position:absolute;top:0;height:100%;width:0;text-decoration:none;animation:fxfly linear infinite}
+  @keyframes fxfly{0%{transform:translate(0,104%)}50%{transform:translate(18px,45%)}100%{transform:translate(-8px,-18%)}}
+  .fx.fly b{opacity:.9}
+  .club svg{position:relative;z-index:1}
+  .club .fx{z-index:2}
+  .pz-cam>.fx{z-index:3}
+  .club .fx.fly{z-index:0}
+  .pz-cam>.fx.fly{z-index:auto}
+  body:not(.is-playing) .fx *{animation-play-state:paused!important}
+  @media (max-width:700px){.fx b{font-size:13px!important}.fx u{display:none}.pz-cam>.fx:not(.fly) b{margin-top:20vh}}
+  @media (prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+</style>
+<script id="fx-js">
+{ const C=['#ff2e88','#22e3ff','#ffc15a','#a98bff','#3df5c0','#ff4f5a'];
+  const add=(host,emojis,beams,bulbs)=>{ if(!host) return; const d=document.createElement('div'); d.className='fx'; let h='';
+    beams.forEach((x,i)=>h+=`<i style="left:${x}%;--c:${C[i%C.length]};animation-delay:${-i*1.3}s"></i>`);
+    for(let k=0;k<bulbs;k++) h+=`<u style="left:${(k+.5)*100/bulbs}%;--c:${C[k%C.length]};animation-delay:${-(k%4)*.5}s"></u>`;
+    emojis.forEach(([e,x,y,s],i)=>h+=`<b style="left:${x}%;top:${y}%;font-size:${s};animation-delay:${-i*.37}s">${e}</b>`);
+    d.innerHTML=h; host.append(d); };
+  const E=['🎉','🎵','🎸','🥳','🎶','😎','🎷','✨','🎧','🎊','🕺','⚡'];
+  const fly=(host,before,n,size)=>{ if(!host) return; const d=document.createElement('div'); d.className='fx fly'; let h='';
+    for(let i=0;i<n;i++){ const sec=6+(i*7%5); h+=`<s style="left:${3+(i*94/n)}%;animation-duration:${sec}s;animation-delay:${-((i*5)%n)*sec/n}s"><b style="top:0;font-size:${size(i)}">${E[i%E.length]}</b></s>`; }
+    d.innerHTML=h; host.insertBefore(d,before||host.firstChild); };
+  /* בבאנר: בתוך הציור, מעל האורות ומאחורי ה-DJ והרקדנים */
+  const svg=document.querySelector('.club svg'), dj=svg&&svg.querySelector(':scope>.c-dj');
+  if(dj){ const g=document.createElementNS('http://www.w3.org/2000/svg','g'); let h='';
+    for(let i=0;i<18;i++){ const sec=6+(i*7%5), x=105+(i*25)%440, b=-((i*7)%18)*sec/18;
+      h+=`<g transform="translate(${x} 0)"><g><animateTransform attributeName="transform" type="translate" values="0 188;${i%2?9:-9} 90;0 -18" dur="${sec}s" begin="${b.toFixed(2)}s" repeatCount="indefinite"/><text text-anchor="middle" font-size="${13+i%3*2.5}">${E[i%E.length]}</text></g></g>`; }
+    const t=document.createElementNS('http://www.w3.org/2000/svg','svg'); t.innerHTML=h; g.append(...t.childNodes); svg.insertBefore(g,dj);
+    if(!document.body.classList.contains('is-playing')) svg.pauseAnimations(); }
+  const cam=document.querySelector('#party .pz-cam'); fly(cam,cam&&cam.querySelector('.pz-dj'),24,i=>(3+i%3*.8)+'vh');
+  /* באנר: האימוג'ים בצדדים ולמעלה, לא על ה-DJ ולא על הטקסט */
+  add(document.querySelector('.club'),[['🎉',3,10,'24px'],['🎵',13,36,'19px'],['🎧',22,6,'21px'],['✨',52,5,'19px'],['🕺',66,22,'23px'],['🎶',60,3,'20px'],['🥳',76,40,'21px'],['🎊',73,7,'23px'],['⚡',6,48,'19px'],['🔥',84,58,'19px'],['🎸',33,3,'21px'],['😎',17,16,'20px'],['🎷',88,22,'21px']],[8,26,44,62,80],0);
+  /* מצב מסיבה: בין הקופסאות בצדדים לבין ה-DJ */
+  add(document.querySelector('#party .pz-cam'),[['🎉',24,14,'5vh'],['🎵',30,34,'4vh'],['🎧',26,54,'4.5vh'],['🕺',33,12,'5vh'],['✨',21,40,'4vh'],['🎊',71,13,'5vh'],['🎶',66,32,'4vh'],['🥳',70,48,'5vh'],['⚡',65,11,'4.5vh'],['🔥',68,55,'4.5vh'],['✨',74,21,'4vh'],['🎤',31,62,'4vh'],['🎸',19,66,'4.5vh'],['😎',36,24,'4.5vh'],['🎷',63,58,'4.5vh']],[12,28,42,58,72,88],28);
+}
+</script>
 </body>
 
 
