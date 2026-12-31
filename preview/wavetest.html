@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>wavetest</title><body style="font:13px sans-serif;background:#fff;color:#000"><pre id="o">checking…</pre>
+<script>
+(async()=>{
+  const L=(await (await fetch('../new/stations.json',{cache:'no-cache'})).json()).lists;
+  const fav=['KIIS','ECO99','Trancehouse','sunshine live','Glglz','Intense','EXITOS'];
+  const all=Object.values(L).flat();
+  const set=new Map(); L.il_top.forEach(s=>set.set(s.url,{s,g:'top'}));
+  fav.forEach(f=>{ const s=all.find(x=>x.name.toLowerCase().includes(f.toLowerCase())); if(s && !set.has(s.url)) set.set(s.url,{s,g:'fav'}); else if(!s) set.set('?'+f,{s:{name:f,url:''},g:'missing'}); });
+  const one=async({s,g})=>{
+    if(g==='missing') return [g,s.name,'not found'];
+    if(s.hls||/\.m3u8(\?|$)/i.test(s.url)) return [g,s.name,'hls'];
+    if(!/^https:/.test(s.url)) return [g,s.name,'http'];
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),8000);
+    try{ const r=await fetch(s.url,{mode:'cors',cache:'no-store',signal:c.signal}); clearTimeout(t); c.abort(); return [g,s.name,r.ok?'yes':'no '+r.status]; }
+    catch(e){ clearTimeout(t); return [g,s.name,e.name==='AbortError'?'timeout':'no']; }
+  };
+  const res=await Promise.all([...set.values()].map(one));
+  document.getElementById('o').textContent='DONE '+res.length+'\n'+res.map(r=>r.join(' | ')).join('\n');
+})();
+</script>
