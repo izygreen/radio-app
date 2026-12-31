@@ -942,7 +942,7 @@ function fromApi(list){
 const playable = list => (list||[]).filter(s=>!bad.has(s.id) && (!needHttps || s.url.startsWith('https:')));
 
 const IL = [['il_top','🏆 25 המובילות בארץ'],['il_all','כל התחנות']];
-const WORLD = [['world_top','🏆 25 המובילות בעולם'],['us10','⭐ הכי טובות בארה״ב'],['gems','💎 יחידי סגולה'],
+const WORLD = [['world_top','🏆 25 המובילות בעולם'],['us10','⭐ הכי טובות בארה״ב'],
   ['US','🇺🇸 ארה״ב'],['AZ','🌵 אריזונה'],['UAE','🇦🇪 אמירויות'],['GB','🇬🇧 אנגליה'],['AR','🇦🇷 ארגנטינה'],['ES','🇪🇸 ספרד'],['MX','🇲🇽 מקסיקו'],
   ['CO','🇨🇴 קולומביה'],['CL','🇨🇱 צ׳ילה'],['CA','🇨🇦 קנדה'],['AU','🇦🇺 אוסטרליה'],['IE','🇮🇪 אירלנד']];
 const GENRES = [['pop','פופ'],['rock','רוק'],['dance','דאנס'],['80s','שנות ה-80'],['90s','שנות ה-90'],
@@ -1072,7 +1072,7 @@ async function showTab(t, sub){
     note.textContent = k==='il_top' ? 'התחנות הכי מושמעות בארץ, לפי האזנות ב-24 השעות האחרונות.' : 'כל התחנות הישראליות שבדקנו שעובדות.';
     load(async()=>(await lists())[k], k==='il_top');
   } else if (t==='world'){
-    const k = sub || store.get('world','world_top'); store.set('world', k);
+    let k = sub || store.get('world','world_top'); if(k==='gems') k='world_top'; store.set('world', k);
     title.textContent = 'עולם'; chips(WORLD, k, 'w');
     note.textContent = k==='world_top' ? 'הלהיטים של העולם: 25 התחנות הכי מבוקשות כרגע, באנגלית ובספרדית.'
       : k==='us10' ? 'התחנות הכי טובות בארה״ב: פופ ורוק משנות ה-70, 80, 90, 2000 ועד היום, וגם מוזיקה רגועה.'
@@ -1101,8 +1101,8 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='gems'){
     title.textContent = 'עוד תחנות';
-    note.textContent = 'תחנות מוזיקה: קודם ישראליות, אחריהן מהעולם.';
-    load(async()=>{ const L=await lists(); const il=['cf46c74f','e8c19fc3','80d7414f','b5b9d7ed','e77ab056','d60c0b3d','82333dc7'].map(p=>L.il_all.find(s=>String(s.id).startsWith(p))).filter(Boolean); return il.concat(L.gems.filter(s=>s.country!=='CH')); }, false);
+    note.textContent = 'תחנות מוזיקה מהעולם.';
+    load(async()=>(await lists()).gems.filter(s=>s.country!=='CH'), false);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
     note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במסך המועדפים, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
