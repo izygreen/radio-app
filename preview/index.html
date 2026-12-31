@@ -2591,7 +2591,13 @@ f(); renderSides(); syncNow();
   const fly=(host,before,n,size)=>{ if(!host) return; const d=document.createElement('div'); d.className='fx fly'; let h='';
     for(let i=0;i<n;i++){ const sec=6+(i*7%5); h+=`<s style="left:${3+(i*94/n)}%;animation-duration:${sec}s;animation-delay:${-((i*5)%n)*sec/n}s"><b style="top:0;font-size:${size(i)}">${E[i%E.length]}</b></s>`; }
     d.innerHTML=h; host.insertBefore(d,before||host.firstChild); };
-  const club=document.querySelector('.club'); fly(club,null,14,i=>(15+i%3*3)+'px');
+  /* בבאנר: בתוך הציור, מעל האורות ומאחורי ה-DJ והרקדנים */
+  const svg=document.querySelector('.club svg'), dj=svg&&svg.querySelector(':scope>.c-dj');
+  if(dj){ const g=document.createElementNS('http://www.w3.org/2000/svg','g'); let h='';
+    for(let i=0;i<18;i++){ const sec=6+(i*7%5), x=105+(i*25)%440, b=-((i*7)%18)*sec/18;
+      h+=`<g transform="translate(${x} 0)"><g><animateTransform attributeName="transform" type="translate" values="0 188;${i%2?9:-9} 90;0 -18" dur="${sec}s" begin="${b.toFixed(2)}s" repeatCount="indefinite"/><text text-anchor="middle" font-size="${13+i%3*2.5}">${E[i%E.length]}</text></g></g>`; }
+    const t=document.createElementNS('http://www.w3.org/2000/svg','svg'); t.innerHTML=h; g.append(...t.childNodes); svg.insertBefore(g,dj);
+    if(!document.body.classList.contains('is-playing')) svg.pauseAnimations(); }
   const cam=document.querySelector('#party .pz-cam'); fly(cam,cam&&cam.querySelector('.pz-dj'),24,i=>(3+i%3*.8)+'vh');
   /* באנר: האימוג'ים בצדדים ולמעלה, לא על ה-DJ ולא על הטקסט */
   add(document.querySelector('.club'),[['🎉',3,10,'24px'],['🎵',13,36,'19px'],['🎧',22,6,'21px'],['✨',52,5,'19px'],['🕺',66,22,'23px'],['🎶',60,3,'20px'],['🥳',76,40,'21px'],['🎊',73,7,'23px'],['⚡',6,48,'19px'],['🔥',84,58,'19px'],['🎸',33,3,'21px'],['😎',17,16,'20px'],['🎷',88,22,'21px']],[8,26,44,62,80],0);
