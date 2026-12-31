@@ -2097,7 +2097,7 @@ f(); renderSides(); syncNow();
     $('pLive').classList.remove('on');
     ['play','cPlay','pdPlay'].forEach(id=>{const n=$(id);if(n)n.innerHTML=isPlaying?PAUSE:PLAY});
   }
-  function playing(v){isPlaying=v;paint()}
+  function playing(v){isPlaying=v;document.body.classList.toggle('yt-playing',v);paint()}
   function stopRadio(){
     if(state==='playing'||state==='loading'||state==='reconnect')_toggle();
     else{wantPlay=false;userPause=true;clearTimeout(retryT);if(!audio.paused)audio.pause()}
@@ -2113,7 +2113,7 @@ f(); renderSides(); syncNow();
     $('ytName').textContent=s.t; $('ytCh').textContent=s.c;
     wanted=s.id;
     if(ready)player.loadVideoById(s.id); else if(window.YT?.Player)makePlayer(); else loadApi();
-    mark(); isPlaying=true; paint();
+    mark(); isPlaying=true; document.body.classList.add('yt-playing'); paint();
   }
   /* השיר הבא: באקראי מבין הנצפים ביותר בתוצאות שכבר נטענו (בלי חיפוש נוסף), ורק שיר אחר */
   function next(auto){
@@ -2133,7 +2133,7 @@ f(); renderSides(); syncNow();
   function toggleSong(){ if(!ready){return} if(isPlaying)pauseSong(); else{player.playVideo();playing(true)} }
   function close(resume){
     if(!active)return;
-    active=false; isPlaying=false; wanted=null;
+    active=false; isPlaying=false; wanted=null; document.body.classList.remove('yt-playing');
     if(ready)player.stopVideo();
     ply.hidden=true; hero.hidden=false; document.body.classList.remove('yt-on'); mark();
     document.body.classList.toggle('ep-mode',current?.kind==='ep');
@@ -2737,33 +2737,109 @@ f(); renderSides(); syncNow();
 }
 </script>
 <style id="organ-css">
-  /* אורגן אורות סביב בר הווליום: עדין, בקצב של האפליקציה, רק כשמתנגן */
+  /* אורגן אורות מחוץ למסגרת של בר הווליום. מגיב למנגינה כשהתחנה מאפשרת, אחרת קצב קבוע ועדין */
   .lo{display:none}
   @media (min-width:1400px), (min-width:1000px) and (pointer:fine){
-    .bvol{--beat:.484s}
-    .lo{display:flex;flex-direction:column-reverse;gap:4px;position:absolute;top:0;bottom:0;width:10px;pointer-events:none}
-    .lo.l{left:-16px}.lo.r{right:-16px}
-    .lo i{flex:1;min-height:0;border-radius:6px;background:var(--c);opacity:.3}
+    .bvol{--beat:.484s;left:368px}
+    .top,nav,main{max-width:min(1200px, calc(var(--lw,100vw) - 844px));left:72px}
+    .lo{display:flex;flex-direction:column-reverse;gap:4px;position:absolute;top:16px;bottom:16px;width:28px;pointer-events:none}
+    .lo.l{right:calc(100% + 5px)}.lo.r{left:calc(100% + 5px)}
+    .lo i{flex:1;min-height:0;border-radius:6px;background:var(--c);opacity:.28;transform:scaleX(.35)}
+    .lo.l i{transform-origin:right}.lo.r i{transform-origin:left}
     .bvol .bv-knob{z-index:2}
-    body.is-playing .lo i{animation:loPulse calc(var(--beat)*2) ease-in-out var(--d) infinite alternate}
-    @keyframes loPulse{0%{opacity:.16;box-shadow:0 0 0 0 transparent}100%{opacity:1;box-shadow:0 0 11px 2px var(--c)}}
-    body.is-playing .bvol:not(.meet):not(.muted){animation:loHalo calc(var(--beat)*16) linear infinite}
-    @keyframes loHalo{0%,100%{box-shadow:0 0 22px 5px rgba(255,46,136,.65)}25%{box-shadow:0 0 22px 5px rgba(255,193,90,.65)}50%{box-shadow:0 0 22px 5px rgba(34,227,255,.65)}75%{box-shadow:0 0 22px 5px rgba(169,139,255,.65)}}
+    body.is-playing .lo i,body.yt-playing .lo i{animation:loPulse calc(var(--beat)*2) ease-in-out var(--d) infinite alternate}
+    @keyframes loPulse{0%{opacity:.2;transform:scaleX(.28);box-shadow:0 0 0 0 transparent}100%{opacity:1;transform:scaleX(var(--w));box-shadow:0 0 10px 1px var(--c)}}
+    body.is-playing .bvol:not(.meet):not(.muted),body.yt-playing .bvol:not(.meet):not(.muted){animation:loHalo calc(var(--beat)*16) linear infinite}
+    @keyframes loHalo{0%,100%{box-shadow:0 0 18px 3px rgba(255,46,136,.6)}25%{box-shadow:0 0 18px 3px rgba(255,193,90,.6)}50%{box-shadow:0 0 18px 3px rgba(34,227,255,.6)}75%{box-shadow:0 0 18px 3px rgba(169,139,255,.6)}}
+    body .bvol.live .lo i{animation:none;transform:scaleX(calc(.14 + .86*var(--v,0)));opacity:calc(.22 + .78*var(--v,0));box-shadow:0 0 9px var(--c)}
+    .bvol.live .bv-tag::after{content:" ♪";color:#3df58a}
     /* בישיבה או בהשתקה האורות נכבים */
-    .bvol.meet .lo i,.bvol.muted .lo i{animation:none!important;opacity:.1;box-shadow:none}
+    body .bvol.meet .lo i,body .bvol.muted .lo i{animation:none!important;opacity:.1!important;transform:scaleX(.3)!important;box-shadow:none!important}
   }
   @media (prefers-reduced-motion:reduce){.lo i,.bvol{animation:none!important}}
 </style>
 <script id="organ-js">
 {
-  const track=document.getElementById('bvTrack');
-  if(track) ['l','r'].forEach((side,s)=>{
+  const box=document.getElementById('bvol'), a=document.getElementById('audio');
+  const wide=matchMedia('(min-width:1400px), (min-width:1000px) and (pointer:fine)');
+  const N=18, cols=[];
+  if(box) ['l','r'].forEach((side,s)=>{
     const d=document.createElement('div'); d.className='lo '+side; d.setAttribute('aria-hidden','true');
-    for(let i=0;i<14;i++){ const e=document.createElement('i');
-      e.style.setProperty('--c', i<4?'#22e3ff':i<8?'#3df58a':i<11?'#ffc15a':'#ff2e88');
-      e.style.setProperty('--d', (-((i*3+s*5)%8)*.121).toFixed(3)+'s'); d.append(e); }
-    track.prepend(d);
+    for(let i=0;i<N;i++){ const e=document.createElement('i');
+      e.style.setProperty('--c', i<5?'#22e3ff':i<10?'#3df58a':i<14?'#ffc15a':'#ff2e88');
+      e.style.setProperty('--d', (-((i*3+s*5)%8)*.121).toFixed(3)+'s');
+      e.style.setProperty('--w', (.55+((i*7+s*3)%6)*.09).toFixed(2)); d.append(e); }
+    box.append(d); cols.push([...d.children]);
   });
+
+  /* ---- תגובה לצליל עצמו ----
+     הדפדפן מרשה לקרוא את הצליל רק כשהתחנה מאשרת זאת. בודקים קודם, ורק אז טוענים במצב הזה.
+     הנגינה עצמה לא עוברת דרך שום דבר חדש, וכל תקלה חוזרת לטעינה רגילה. */
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(box && a && AC && a.captureStream && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const known={}; try{ (JSON.parse(localStorage.getItem('loCors'))||[]).forEach(u=>known[u]=true); }catch(e){}
+    const save=()=>{ try{ localStorage.setItem('loCors',JSON.stringify(Object.keys(known).filter(u=>known[u]).slice(-200))); }catch(e){} };
+    const desc=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');
+    Object.defineProperty(a,'src',{configurable:true, get(){ return desc.get.call(this); },
+      set(v){ if(wide.matches && known[v]===true) this.crossOrigin='anonymous'; else this.removeAttribute('crossorigin'); desc.set.call(this,v); }});
+
+    const busy=new Set();
+    async function probe(url){
+      if(!wide.matches || url in known || busy.has(url) || !/^https:/.test(url)) return;
+      busy.add(url); const c=new AbortController(), t=setTimeout(()=>c.abort(),5000);
+      try{ const r=await fetch(url,{mode:'cors',cache:'no-store',signal:c.signal}); known[url]=r.ok; save(); }
+      catch(e){ if(e.name!=='AbortError') known[url]=false; }
+      clearTimeout(t); c.abort(); busy.delete(url);
+      if(known[url] && a.getAttribute('src')===url && wantPlay && !userPause && current && current.kind!=='ep'){
+        a.src=url; a.play().catch(e=>{ if(e.name!=='AbortError') onFail(); }); }
+    }
+    /* אם טעינה במצב הזה נכשלת, קודם מנסים רגיל */
+    const fail=onFail; let plainUntil=0;
+    onFail=function(){
+      if(Date.now()<plainUntil) return;
+      const u=current && current.url;
+      if(u && a.hasAttribute('crossorigin') && a.getAttribute('src')===u){
+        known[u]=false; save(); plainUntil=Date.now()+800; a.src=u;
+        a.play().catch(e=>{ if(e.name!=='AbortError'){ plainUntil=0; fail(); } }); return;
+      }
+      fail();
+    };
+
+    let ctx=null, an=null, node=null, data=null, last=0, heard=0;
+    const peak=new Array(N).fill(80), lvl=new Array(N).fill(0);
+    const drop=()=>{ if(node){ node.disconnect(); node=null; } heard=0; box.classList.remove('live'); };
+    function hook(){
+      drop();
+      const src=a.getAttribute('src')||a.currentSrc||'';
+      if(!wide.matches || !(a.hasAttribute('crossorigin') || src.startsWith('blob:'))) return;
+      try{
+        if(!ctx){ ctx=new AC(); an=ctx.createAnalyser(); an.fftSize=1024; an.smoothingTimeConstant=.6; data=new Uint8Array(an.frequencyBinCount); }
+        ctx.resume();
+        const stream=a.captureStream();
+        const go=()=>{ if(!stream.getAudioTracks().length) return; if(node) node.disconnect(); node=ctx.createMediaStreamSource(stream); node.connect(an); };
+        go(); stream.onaddtrack=go;
+      }catch(e){ drop(); }
+    }
+    a.addEventListener('loadstart',()=>{ drop(); if(current && a.getAttribute('src')===current.url && !a.hasAttribute('crossorigin')) probe(current.url); });
+    a.addEventListener('playing',hook);
+    document.addEventListener('pointerdown',()=>{ if(ctx) ctx.resume(); });
+    function tick(t){
+      requestAnimationFrame(tick);
+      if(!node || t-last<33) return; last=t;
+      if(a.paused){ box.classList.remove('live'); return; }
+      an.getByteFrequencyData(data); let any=0;
+      for(let i=0;i<N;i++){
+        const lo=Math.round(Math.pow(256,i/N)), hi=Math.max(lo+1,Math.round(Math.pow(256,(i+1)/N)));
+        let v=0; for(let k=lo;k<hi;k++) v=Math.max(v,data[k]); any=Math.max(any,v);
+        peak[i]=Math.max(v,peak[i]*.995,80);
+        const n=Math.pow(v/peak[i],3); lvl[i]+=(n-lvl[i])*(n>lvl[i]?.5:.16);
+        const s=lvl[i].toFixed(3); cols[0][i].style.setProperty('--v',s); cols[1][i].style.setProperty('--v',s);
+      }
+      if(any>0) heard=t;
+      box.classList.toggle('live', heard>0 && t-heard<3000);
+    }
+    requestAnimationFrame(tick);
+  }
 }
 </script>
 </body>
