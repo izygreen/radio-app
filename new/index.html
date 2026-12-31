@@ -2726,6 +2726,16 @@ f(); renderSides(); syncNow();
   document.addEventListener('fullscreenchange',()=>setTimeout(lay,120));
 }
 </script>
+<style id="meetlbl-css">
+  /* כשהכפתור לחוץ כתוב בו "בישיבה" במקום "ישיבה ✓ פעיל" */
+  body[data-meet] :is(.bv-meet.on,.pz-bar .pz-meet.on,.player .cbtn.meet.on){font-size:0}
+  body[data-meet] :is(.bv-meet.on,.pz-bar .pz-meet.on,.player .cbtn.meet.on)::after{content:"בישיבה";font-weight:800;line-height:1.1}
+  body[data-meet] .bv-meet.on::after{font-size:18px}
+  body[data-meet] .player .cbtn.meet.on::after{font-size:15px}
+  body[data-meet] .pz-bar .pz-meet.on{gap:5px}
+  body[data-meet] .pz-bar .pz-meet.on::after{font-size:15px}
+  @media (min-width:701px){body[data-meet] .pz-bar .pz-meet.on::after{font-size:21px}}
+</style>
 </body>
 
 
