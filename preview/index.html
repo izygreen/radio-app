@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<head><script>window.__errs=[];addEventListener("error",e=>__errs.push(e.message+" @"+e.lineno))</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0620">
@@ -1101,8 +1101,8 @@ async function showTab(t, sub){
     load(async()=>(await lists())['genre_'+g] || [], true);
   } else if (t==='gems'){
     title.textContent = 'עוד תחנות';
-    note.textContent = 'תחנות מוזיקה בעברית ובאנגלית: קודם ישראליות, אחריהן מהעולם.';
-    load(async()=>{ const L=await lists(); const il=['cf46c74f','e8c19fc3','80d7414f','b5b9d7ed','e77ab056','d60c0b3d','82333dc7'].map(p=>L.il_all.find(s=>String(s.id).startsWith(p))).filter(Boolean); return il.concat(L.gems.filter(s=>!['ES','CH'].includes(s.country))); }, false);
+    note.textContent = 'תחנות מוזיקה: קודם ישראליות, אחריהן מהעולם.';
+    load(async()=>{ const L=await lists(); const il=['cf46c74f','e8c19fc3','80d7414f','b5b9d7ed','e77ab056','d60c0b3d','82333dc7'].map(p=>L.il_all.find(s=>String(s.id).startsWith(p))).filter(Boolean); return il.concat(L.gems.filter(s=>s.country!=='CH')); }, false);
   } else if (t==='favs'){
     title.textContent = 'התחנות שלי';
     note.textContent = favs.length ? `שמרת ${favs.length} תחנות. סדרו אותן עם ▲▼ – באותו סדר הן יופיעו במסך המועדפים, והכפתורים הבא/הקודם בהגה עוברים ביניהן.` : 'לחצו ♥ ליד תחנה כדי לשמור אותה כאן.';
@@ -2842,7 +2842,7 @@ f(); renderSides(); syncNow();
   }
 }
 </script>
-<script>if(location.search.includes('dbg'))setInterval(()=>{let d=document.getElementById('dbgl');if(!d){d=document.createElement('div');d.id='dbgl';d.style='position:fixed;bottom:0;right:0;left:0;z-index:9999;background:#fff;color:#000;font:14px monospace;direction:ltr';document.body.append(d)}const a=document.getElementById('audio'),b=document.getElementById('bvol');d.textContent=(current?current.name:'')+' live='+b.classList.contains('live')+' cors='+a.hasAttribute('crossorigin')+' paused='+a.paused+' t='+a.currentTime.toFixed(0)+' errs='+__errs.join(';')},1000)</script></body>
+</body>
 
 
 </html>
