@@ -2363,6 +2363,45 @@ f(); renderSides(); syncNow();
   draw();
 }
 </script>
+<style id="voice-css">
+  .ytmic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1.5px solid rgba(255,61,80,.55);color:#fff}
+  .ytmic svg{width:22px;height:22px}
+  .ytmic.on{background:#ff3d50;border-color:#ff3d50;animation:micP 1.1s ease-out infinite}
+  @keyframes micP{0%{box-shadow:0 0 0 0 rgba(255,61,80,.7)}100%{box-shadow:0 0 0 14px rgba(255,61,80,0)}}
+</style>
+<script id="voice-js">
+/* חיפוש קולי בשורת YouTube */
+{
+  const row=document.getElementById('ytRow'), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(row && SR){
+    const q=document.getElementById('ytq'), a=document.getElementById('audio'), mute=document.getElementById('mute'), ph=q.placeholder;
+    const b=document.createElement('button');
+    b.type='button'; b.className='ytmic'; b.setAttribute('aria-label','חיפוש קולי'); b.title='חיפוש קולי';
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>';
+    row.querySelector('.ytgo').before(b);
+    const WHY={'not-allowed':'אין הרשאה למיקרופון בדפדפן','service-not-allowed':'הדפדפן חוסם זיהוי דיבור','audio-capture':'לא נמצא מיקרופון','no-speech':'לא נשמע דיבור, נסו שוב','network':'זיהוי הדיבור לא זמין ברשת הזאת'};
+    let rec=null, timer=0;
+    const say=(t,ms)=>{ clearTimeout(timer); q.placeholder=t; if(ms) timer=setTimeout(()=>q.placeholder=ph, ms); };
+    b.onclick=()=>{
+      if(rec){ rec.stop(); return; }
+      const r=new SR(); let text='', err='', muted=false;
+      r.lang='he-IL'; r.interimResults=true; r.continuous=false;
+      r.onresult=e=>{ text=[...e.results].map(x=>x[0].transcript).join('').trim(); q.value=text; };
+      r.onerror=e=>{ err=e.error; };
+      r.onend=()=>{
+        rec=null; b.classList.remove('on');
+        if(muted && a.muted) mute.click();          /* מחזירים את הקול כמו שהיה */
+        if(text && !err){ say(ph); row.requestSubmit(); }
+        else if(err && err!=='aborted') say(WHY[err]||'החיפוש הקולי לא עבד, נסו שוב', 5000);
+        else say(ph);
+      };
+      try{ r.start(); }catch(e){ say('החיפוש הקולי לא עבד, נסו שוב', 5000); return; }
+      rec=r; b.classList.add('on'); q.value=''; say('אמרו עכשיו שם של שיר או זמר…');
+      if(!a.muted){ muted=true; mute.click(); }     /* משתיקים כדי שהמיקרופון לא ישמע את הרדיו */
+    };
+  }
+}
+</script>
 </body>
 
 
