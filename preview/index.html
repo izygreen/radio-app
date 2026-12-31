@@ -2555,6 +2555,38 @@ f(); renderSides(); syncNow();
 <script id="toplogo-js">
 { const l=document.querySelector('header .logo'), lt=document.querySelector('.lt'); if(l&&lt) lt.prepend(l); }
 </script>
+<style id="fx-css">
+  /* עוד אורות ואימוג'ים, באותו קצב, בלי הבהובים מהירים */
+  .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;--beat:.484s}
+  .fx b{position:absolute;font-weight:400;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+    animation:fxfloat calc(var(--beat)*4) ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+  @keyframes fxfloat{from{transform:translateY(4px) rotate(-9deg)}to{transform:translateY(-6px) rotate(9deg) scale(1.1)}}
+  .fx i{position:absolute;top:-12%;width:22%;height:125%;margin-left:-11%;transform-origin:50% 0;mix-blend-mode:screen;
+    clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(var(--c),transparent 85%);opacity:.3;animation:fxsway 7s ease-in-out infinite alternate}
+  @keyframes fxsway{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+  .fx u{position:absolute;top:3px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:fxbulb calc(var(--beat)*4) ease-in-out infinite alternate}
+  @keyframes fxbulb{from{opacity:.55}to{opacity:1}}
+  .club{overflow:hidden}
+  .club svg{position:relative;z-index:1}
+  .club .fx{z-index:2}
+  .pz-cam>.fx{z-index:3}
+  body:not(.is-playing) .fx *{animation-play-state:paused!important}
+  @media (max-width:700px){.fx b{font-size:13px!important}.fx u{display:none}}
+  @media (prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+</style>
+<script id="fx-js">
+{ const C=['#ff2e88','#22e3ff','#ffc15a','#a98bff','#3df5c0','#ff4f5a'];
+  const add=(host,emojis,beams,bulbs)=>{ if(!host) return; const d=document.createElement('div'); d.className='fx'; let h='';
+    beams.forEach((x,i)=>h+=`<i style="left:${x}%;--c:${C[i%C.length]};animation-delay:${-i*1.3}s"></i>`);
+    for(let k=0;k<bulbs;k++) h+=`<u style="left:${(k+.5)*100/bulbs}%;--c:${C[k%C.length]};animation-delay:${-(k%4)*.5}s"></u>`;
+    emojis.forEach(([e,x,y,s],i)=>h+=`<b style="left:${x}%;top:${y}%;font-size:${s};animation-delay:${-i*.37}s">${e}</b>`);
+    d.innerHTML=h; host.append(d); };
+  /* באנר: האימוג'ים בצדדים ולמעלה, לא על ה-DJ ולא על הטקסט */
+  add(document.querySelector('.club'),[['🎉',3,10,'24px'],['🎵',13,36,'19px'],['🎧',22,6,'21px'],['✨',52,5,'19px'],['🕺',66,22,'23px'],['🎶',60,3,'20px'],['💃',76,40,'21px'],['🎊',73,7,'23px'],['⚡',6,48,'19px'],['🔥',84,58,'19px']],[8,26,44,62,80],0);
+  /* מצב מסיבה: בין הקופסאות בצדדים לבין ה-DJ */
+  add(document.querySelector('#party .pz-cam'),[['🎉',24,14,'5vh'],['🎵',30,34,'4vh'],['🎧',26,54,'4.5vh'],['🕺',33,12,'5vh'],['✨',21,40,'4vh'],['🎊',71,13,'5vh'],['🎶',66,32,'4vh'],['💃',74,50,'5vh'],['⚡',65,11,'4.5vh'],['🔥',68,55,'4.5vh'],['✨',77,36,'4vh'],['🎤',31,62,'4vh']],[12,28,42,58,72,88],28);
+}
+</script>
 </body>
 
 
