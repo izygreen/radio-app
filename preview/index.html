@@ -2173,6 +2173,10 @@ f(); renderSides(); syncNow();
       background:linear-gradient(180deg,#1d0f45,#0e0722 60%,#220a30) padding-box,var(--neon) border-box;box-shadow:0 0 30px rgba(123,77,255,.4)}
     .bvol:focus-visible{box-shadow:0 0 0 3px #fff,0 0 30px rgba(123,77,255,.4)}
   }
+  .bv-meet{width:74px;height:66px;flex:none;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid rgba(255,193,90,.65);background:rgba(255,193,90,.1);color:#ffc15a;font:800 14px/1 Rubik,Arial,sans-serif;cursor:pointer;padding:0;margin-bottom:4px}
+  .bv-meet svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bv-meet:hover{background:rgba(255,193,90,.24)}
+  .bv-meet.on{background:#ffc15a;border-color:#ffc15a;color:#1a0b2e;box-shadow:0 0 20px rgba(255,193,90,.8)}
   .bv-num{font:900 40px/1 Rubik,Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;direction:ltr;text-shadow:0 0 10px #22e3ff,0 0 24px rgba(34,227,255,.8)}
   .bv-tag{font:800 13px/1 Rubik,Arial,sans-serif;color:#b9b0d8;margin-top:-6px;letter-spacing:.06em}
   .bv-track{position:relative;flex:1;width:56px;min-height:0;margin:8px 0}
@@ -2191,19 +2195,20 @@ f(); renderSides(); syncNow();
   .bvol.muted .bv-num{color:#8b84a6;text-shadow:none}
   .bvol.muted .bv-mute{background:var(--pink);border-color:var(--pink);box-shadow:0 0 18px rgba(255,46,136,.7)}
   .bvol.meet{box-shadow:0 0 30px rgba(255,193,90,.5)}
-  .bvol.meet .bv-num,.bvol.meet .bv-tag{color:#ffc15a;text-shadow:0 0 14px rgba(255,193,90,.8)}
+  .bvol.meet .bv-num{color:#ffc15a;text-shadow:0 0 14px rgba(255,193,90,.8)}
   .is-playing .bvol:not(.muted) .bv-segs i.top{animation:bvBeat .97s ease-in-out infinite}
   @keyframes bvBeat{50%{filter:brightness(1.9)}}
   @media (prefers-reduced-motion:reduce){.bv-segs i{animation:none!important}}
 </style>
 <div class="bvol" id="bvol" role="slider" tabindex="0" aria-label="עוצמת שמע" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" title="לחיצה, גרירה או גלגלת העכבר">
+  <button type="button" class="bv-meet" id="bvMeet" aria-label="מצב ישיבה: עוצמה 1%" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.6"/><circle cx="16" cy="7" r="2.6"/><path d="M3.5 15c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M11.5 15c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M2.5 18.5h19"/></svg>ישיבה</button>
   <div class="bv-num" id="bvNum">100</div>
   <div class="bv-tag" id="bvTag">ווליום</div>
   <div class="bv-track" id="bvTrack"><div class="bv-segs" id="bvSegs"></div><div class="bv-ghost" id="bvGhost"><b></b></div><div class="bv-knob" id="bvKnob"></div></div>
   <button type="button" class="bv-mute" id="bvMute" aria-label="השתקה"></button>
 </div>
 <script id="bigvol-js">
-{ const g=id=>document.getElementById(id), a=g('audio'), box=g('bvol'), track=g('bvTrack'), segs=g('bvSegs'), knob=g('bvKnob'), ghost=g('bvGhost'), mute=g('mute'), meet=g('meet'), bm=g('bvMute');
+{ const g=id=>document.getElementById(id), a=g('audio'), box=g('bvol'), track=g('bvTrack'), segs=g('bvSegs'), knob=g('bvKnob'), ghost=g('bvGhost'), mute=g('mute'), meet=g('meet'), bm=g('bvMute'), bt=g('bvMeet');
   const N=28, stops=[[34,227,255],[169,139,255],[255,90,163],[255,193,90]];
   for(let i=0;i<N;i++){ const s=document.createElement('i'), t=i/(N-1)*(stops.length-1), k=Math.min(stops.length-2,Math.floor(t)), f=t-k;
     s.style.setProperty('--c','rgb('+stops[k].map((v,j)=>Math.round(v+(stops[k+1][j]-v)*f)).join(',')+')'); segs.appendChild(s); }
@@ -2211,17 +2216,18 @@ f(); renderSides(); syncNow();
     [...segs.children].forEach((s,i)=>{ s.classList.toggle('on',i<lit); s.classList.toggle('top',i<lit&&i>=lit-3); });
     g('bvNum').textContent=v; knob.style.bottom=v+'%'; box.setAttribute('aria-valuenow',v);
     setTimeout(()=>{ const on=meet&&meet.classList.contains('on'); box.classList.toggle('muted',a.muted); box.classList.toggle('meet',!!on);
-      g('bvTag').textContent=a.muted?'מושתק':on?'ישיבה':'ווליום'; if(mute) bm.innerHTML=mute.innerHTML; },0); };
+      g('bvTag').textContent=a.muted?'מושתק':'ווליום'; bt.classList.toggle('on',!!on); bt.setAttribute('aria-pressed',!!on); if(mute) bm.innerHTML=mute.innerHTML; },0); };
   const set=v=>{ v=Math.round(Math.max(0,Math.min(1,v))*100)/100; if(a.muted&&v>0&&mute) mute.click(); a.volume=v; g('vol').value=v; try{localStorage.setItem('vol',JSON.stringify(v));}catch(e){} };
   /* the screen can be zoomed by the page, so measure both ends in the same units as the pointer */
   const at=e=>{ const r=track.getBoundingClientRect(); return Math.max(0,Math.min(1,(r.bottom-e.clientY)/r.height)); };
-  box.addEventListener('pointerdown',e=>{ if(e.target.closest('.bv-mute')) return; e.preventDefault(); box.classList.add('drag'); box.setPointerCapture(e.pointerId); set(at(e)); });
-  box.addEventListener('pointermove',e=>{ if(box.classList.contains('drag')) set(at(e)); const v=at(e); ghost.style.bottom=(v*100)+'%'; ghost.firstChild.textContent=Math.round(v*100); box.classList.toggle('hover',!e.target.closest('.bv-mute')&&Math.abs(v-a.volume)>.04); });
+  box.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; e.preventDefault(); box.classList.add('drag'); box.setPointerCapture(e.pointerId); set(at(e)); });
+  box.addEventListener('pointermove',e=>{ if(box.classList.contains('drag')) set(at(e)); const v=at(e); ghost.style.bottom=(v*100)+'%'; ghost.firstChild.textContent=Math.round(v*100); box.classList.toggle('hover',!e.target.closest('button')&&Math.abs(v-a.volume)>.04); });
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>box.addEventListener(n,()=>box.classList.remove('drag')));
   box.addEventListener('pointerleave',()=>box.classList.remove('hover'));
   box.addEventListener('wheel',e=>{ e.preventDefault(); if(e.deltaY) set(a.volume+(e.deltaY<0?.05:-.05)); },{passive:false});
   box.addEventListener('keydown',e=>{ const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[e.key]; if(d){ e.preventDefault(); set(a.volume+d); } });
   bm.onclick=()=>{ if(mute) mute.click(); draw(); };
+  bt.onclick=()=>{ if(meet) meet.click(); };
   a.addEventListener('volumechange',draw); if(meet) meet.addEventListener('click',()=>setTimeout(draw,0)); draw();
 }
 </script>
