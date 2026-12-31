@@ -2522,9 +2522,16 @@ f(); renderSides(); syncNow();
     let sp='<g class="px-specks">'; for(let i=0;i<46;i++) sp+=`<circle cx="${(i*137)%640}" cy="${(i*71)%150}" r="${1+(i%3)*.5}" fill="${C[i%C.length]}" style="animation-delay:${-(i%11)*.2}s"/>`; sp+='</g>';
     const beams=svg.querySelector('.c-beams'), dj=svg.querySelector('.c-dj');
     [el(fan),el(sp),el(ball(150,1)),el(ball(455,2))].forEach(n=>svg.insertBefore(n,dj));
+    /* עוד רקדנים: שורה אחורית קטנה ושורה קדמית בצדדים, בלי להסתיר את ה-DJ */
+    const who=[...svg.querySelectorAll(':scope>g[transform^="translate("]')];
+    const add=(x,y,s,i,before)=>{ const c=who[i%who.length].cloneNode(true); c.setAttribute('transform',`translate(${x} ${y}) scale(${s})`); svg.insertBefore(c,before); };
+    if(who.length){
+      [105,135,180,215,250,350,385,420,465,495,555,45].forEach((x,i)=>add(x,150+(i%3)*3,.68,i+2,dj));
+      [112,163,437,492,548,50].forEach((x,i)=>add(x,171,.86,i*5+1,who[0]));
+    }
     /* ה-DJ והעמדה מועתקים ממצב המסיבה */
     const mini=document.createElementNS(NS,'g'); mini.setAttribute('class','pz-dj px-mini');
-    mini.setAttribute('transform','translate(300 122) scale(.29) translate(-800 -626)');
+    mini.setAttribute('transform','translate(300 124) scale(.35) translate(-800 -626)');
     mini.innerHTML=party.innerHTML; mini.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
     dj.innerHTML=''; dj.append(mini);
     let crowd='<g class="px-crowd">'; for(let i=0;i<30;i++){ const x=i*22+((i*13)%9), y=168+((i*7)%6); crowd+=`<circle cx="${x}" cy="${y}" r="6"/><ellipse cx="${x}" cy="${y+13}" rx="11" ry="9"/>`; } crowd+='</g>';
