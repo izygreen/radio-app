@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0620">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>הדמיה: „הבא” שלא נעצר · גלים רדיו</title>
+<title>הדמיה: „הבא” בלי אותו שיר · גלים רדיו</title>
 <meta name="claude:search" content="Mockup of a radio web app called Galim in its original layout with a new neon look, an uppercase banner and a large mute button in the bottom player. Dark purple theme with pink and orange gradients. A preview of a design change before it is built.">
 
 <link rel="manifest" href="../new/manifest.webmanifest">
@@ -2048,6 +2048,16 @@ f(); renderSides(); syncNow();
     T.forEach(t=>new Set(t.filter(w=>!SMALL.has(w)&&!has(qw,w))).forEach(w=>n.set(w,(n.get(w)||0)+1)));
     return T.length>=4&&Math.max(0,...n.values())<Math.max(3,T.length*.4);
   }
+  /* חיפוש של שם שיר: כמה תוצאות שהכותרת שלהן היא רק שם השיר (מלבד שם המבצע שבערוץ) */
+  function songSearch(list,q){
+    const qw=queryWords(q); if(!qw.length)return false;
+    const art=artistsFor(list,q); if(qw.every(w=>has(art,w)))return false;
+    return list.filter(x=>{
+      if(NOTSONG.test(x.t)||long(x.l))return false;
+      const t=titleWords(x.t), c=words(x.c), rest=t.filter(w=>!SMALL.has(w)&&!has(c,w));
+      return rest.length>0&&rest.every(w=>has(qw,w))&&qw.every(w=>has(t,w));
+    }).length>=3;
+  }
   /* קרדיט למפיק או „מתוך המופע” אינם חלק משם השיר, אחרת כל שירי אותו מפיק נראים כאותו שיר */
   const bare=t=>String(t||'').replace(/[(\[][^()\[\]]*(\bprod\b|^\s*by\b|מתוך)[^()\[\]]*[)\]]/gi,' ').replace(/[(\[]\s*by\b[^()\[\]]*[)\]]/gi,' ').replace(/\bprod\b\.?\s*(by\b)?.*$/i,' ').replace(/\s[-–|]?\s*מתוך .*$/,' ');
   const titleWords=t=>words(bare(t)).filter(w=>!NOISE.has(w));
@@ -2071,7 +2081,7 @@ f(); renderSides(); syncNow();
   function popular(list,played,q=''){
     let art=artistsFor(list,q), pool=fresh(list,played,art);
     const qw=queryWords(q);
-    if(pool.length<3&&qw.length&&singerSearch(list,qw)){art=[...art,...qw];pool=fresh(list,played,art)}
+    if(pool.length<3&&qw.length&&!songSearch(list,q)&&singerSearch(list,qw)){art=[...art,...qw];pool=fresh(list,played,art)}
     const top=[], keys=[];
     for(const x of pool.sort((a,b)=>(b.v||0)-(a.v||0))){
       const k=songKey(x,art);
@@ -2138,6 +2148,7 @@ f(); renderSides(); syncNow();
   const NOTMUSIC=/ראיון|אקורדים|שיעור|קריוקי|פלייבק|karaoke|instrumental|reaction|tutorial|interview/i;
   const isMix=x=>long(x.l)||/מחרוזת|אוסף|megamix|full album|playlist|non.?stop|שעה של|שעתיים/i.test(x.t);
   function candidates(){
+    if(songSearch(items,query)&&played.some(p=>queryWords(query).every(w=>has(p.key,w))))return []; /* שאר התוצאות הן גרסאות של אותו שיר, גם באנגלית */
     const c=popular(items,played,query);
     if(c.length||!now||!isMix(now))return c;
     /* מי שמאזין למחרוזות או לאוספים ארוכים ממשיך לאוסף אחר */
@@ -2148,21 +2159,24 @@ f(); renderSides(); syncNow();
     if(!s)return '';
     const OFF=/\s*[-–|]?\s*(topic|הערוץ הרשמי|ערוץ רשמי|official( (artist )?channel)?|vevo)\s*$/i;
     if(OFF.test(s.c))return s.c.replace(OFF,'').trim();
-    const m=/^([^-–|]{2,40}?)\s*[-–]\s+\S/.exec(s.t.replace(/^[^\p{L}\p{N}]+/u,''));
-    return m?m[1].trim():'';
+    const seg=s.t.replace(/^[^\p{L}\p{N}]+/u,'').split(/\s*[-–|]\s+|\s+[-–|]\s*/).map(x=>x.replace(/["(\[].*$/,'').trim()).filter(Boolean);
+    if(seg.length<2)return '';
+    const qw=queryWords(query), song=songSearch(items,query);
+    const a=seg.find(x=>words(x).length&&!(song&&qw.every(w=>has(words(x),w))));
+    return a&&a.length<=40?a:'';
   }
   let extending=false; const tried=new Set();
   async function extend(){
     const mine=seq;
     /* 1) העמוד הבא של אותו חיפוש */
-    if(nextToken){
+    if(nextToken&&!songSearch(items,query)){
       const p=await fetchPage(query,nextToken); if(mine!==seq)return;
       nextToken=p.next; items.push(...p.list.filter(x=>!items.some(y=>y.id===x.id))); showMore();
       if(candidates().length)return;
     }
     /* 2) עוד שירים של אותו זמר */
-    const a=artistOf(now);
-    if(!a||a===query||tried.has(a))return;
+    const a=[now,...trail.slice().reverse()].map(artistOf).find(a=>a&&a!==query&&!tried.has(a));
+    if(!a)return;
     tried.add(a);
     const p=await fetchPage(a,''); if(mine!==seq||!p.list.length)return;
     ++seq; query=a; items=p.list; shown=0; nextToken=p.next;
